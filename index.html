@@ -84,22 +84,20 @@
     /* Genesis Card Showcase */
     .showcase-frame {
       background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
-      border: 1px solid rgba(245,183,0,0.45); border-radius: 16px; padding: 14px;
+      border: 1px solid rgba(245,183,0,0.5); border-radius: 16px; padding: 14px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
     .showcase-art {
       width: 100%; aspect-ratio: 4/4.3; border-radius: 12px;
-      background: radial-gradient(circle at top, rgba(245,183,0,0.22), rgba(14,12,8,0.95));
+      background: radial-gradient(circle at 50% 22%, rgba(245,183,0,0.28), rgba(14,12,8,0.96) 72%);
       border: 1px solid var(--line); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center; padding: 20px;
+      align-items: center; justify-content: space-between; text-align: center; padding: 16px;
       position: relative; overflow: hidden;
     }
-    .lion-emblem {
-      width: 118px; height: 118px; border-radius: 24px;
-      background: linear-gradient(135deg, var(--gold), #a97300);
-      color: #090805; font-weight: 900; font-size: 42px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px; box-shadow: 0 10px 30px rgba(245,183,0,0.28);
+    .cyber-lion-svg {
+      width: 100%; max-width: 235px; height: auto;
+      filter: drop-shadow(0 10px 24px rgba(245,183,0,0.25));
+      margin: auto 0;
     }
     .showcase-foot {
       display: flex; justify-content: space-between; align-items: center;
@@ -145,6 +143,7 @@
         <a href="#utility">Utility</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#waitlist">Waitlist</a>
+        <a href="#leaderboard">Ranks</a>
       </div>
       <div class="nav-actions">
         <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a>
@@ -160,7 +159,7 @@
         <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
         <p class="lead">
           2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea.
-          Complete tasks, earn Pride Points with referrals, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
+          Complete tasks, climb referral ranks, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
         </p>
         <div class="hero-cta">
           <a class="btn" href="#waitlist">Join Waitlist</a>
@@ -175,11 +174,42 @@
 
       <div class="showcase-frame">
         <div class="showcase-art">
-          <div class="lion-emblem">HL</div>
-          <div style="font-size:11px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
-          <div style="font-size:20px; font-weight:900; margin-top:4px;">CYBER-LION #0001</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:6px;">BNB Chain × OpenSea Allowlist Pass</div>
+          <div style="font-size:10px; letter-spacing:1.3px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
+
+          <svg class="cyber-lion-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cyber-Lion Genesis #0001">
+            <defs>
+              <linearGradient id="maneGold" x1="20" y1="15" x2="220" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE066" />
+                <stop offset="55%" stop-color="#F5B700" />
+                <stop offset="100%" stop-color="#9A6700" />
+              </linearGradient>
+              <linearGradient id="faceGold" x1="65" y1="55" x2="175" y2="175" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFD43B" />
+                <stop offset="100%" stop-color="#C98A00" />
+              </linearGradient>
+            </defs>
+
+            <polygon points="120,10 144,40 180,26 178,64 216,74 196,108 224,136 190,158 202,194 166,192 152,226 120,206 88,226 74,192 38,194 50,158 16,136 44,108 24,74 62,64 60,26 96,40" fill="url(#maneGold)" stroke="#282317" stroke-width="3"/>
+            <polygon points="66,76 84,48 98,78" fill="#17140d" stroke="#FFD43B" stroke-width="2.5"/>
+            <polygon points="174,76 156,48 142,78" fill="#17140d" stroke="#FFD43B" stroke-width="2.5"/>
+            <path d="M68 88C68 68 90 58 120 58C150 58 172 68 172 88V134C172 162 146 184 120 184C94 184 68 162 68 134V88Z" fill="url(#faceGold)" stroke="#17140d" stroke-width="3"/>
+            <rect x="80" y="96" width="32" height="16" rx="4" fill="#0B0A07" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="128" y="96" width="32" height="16" rx="4" fill="#0B0A07" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="96" cy="104" r="4" fill="#38BDF8"/>
+            <circle cx="144" cy="104" r="4" fill="#38BDF8"/>
+            <line x1="112" y1="104" x2="128" y2="104" stroke="#38BDF8" stroke-width="2.5"/>
+            <path d="M96 126C96 118 144 118 144 126V146C144 158 132 166 120 166C108 166 96 158 96 146V126Z" fill="#FFF3BF" stroke="#17140d" stroke-width="2.5"/>
+            <polygon points="110,125 130,125 120,137" fill="#17140d"/>
+            <path d="M120 137V147M108 151C113 156 118 154 120 147C122 154 127 156 132 151" stroke="#17140d" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M74 176L120 198L166 176" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <div>
+            <div style="font-size:17px; font-weight:900; letter-spacing:0.4px;">CYBER-LION #0001</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">BNB Chain × OpenSea Allowlist Pass</div>
+          </div>
         </div>
+
         <div class="showcase-foot">
           <div><strong>GENESIS PRIDE #0001</strong><span>Cyber-Lion Collection</span></div>
           <div style="text-align:right;"><strong>2,222 Supply</strong><span>BNB Chain</span></div>
@@ -192,17 +222,17 @@
     <div class="container">
       <div class="sec-tag">01 / ALLOWLIST PHASES</div>
       <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
-      <p class="sec-sub">Fair distribution rewarding early supporters, active raiders, top Pride Points referrers, and BNB Chain collectors.</p>
+      <p class="sec-sub">Fair distribution rewarding early supporters, active raiders, top referrers, and BNB Chain collectors.</p>
       <div class="grid-3">
         <div class="box">
           <span class="mini-tag">PHASE 01 • GTD</span>
           <h3>Alpha Pride (Guaranteed)</h3>
-          <p>Reserved for early contributors, giveaway winners, top Pride Points referrers, and partner collaborations.</p>
+          <p>Reserved for early contributors, giveaway winners, top referrers, and partner collaborations.</p>
         </div>
         <div class="box">
           <span class="mini-tag">PHASE 02 • FCFS</span>
           <h3>Pride Waitlist</h3>
-          <p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and earn Pride Points.</p>
+          <p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and invite friends.</p>
         </div>
         <div class="box">
           <span class="mini-tag">PHASE 03 • PUBLIC</span>
@@ -215,28 +245,28 @@
 
   <section class="sec" id="utility">
     <div class="container">
-      <div class="sec-tag">02 / HOLDER UTILITY & PRIDE POINTS</div>
+      <div class="sec-tag">02 / HOLDER UTILITY &amp; REFERRALS</div>
       <h2 class="sec-title">BUILT FOR THE PRIDE</h2>
-      <p class="sec-sub">Every HexLion serves as your digital identity—while Pride Points reward top referrers and active community members.</p>
+      <p class="sec-sub">Every HexLion serves as your digital identity—while referral ranks reward top community inviters.</p>
       <div class="grid-2">
         <div class="box">
           <span class="mini-tag">UTILITY 01</span>
-          <h3>Pride Points & Referral Rewards</h3>
-          <p>Earn Pride Points for completing tasks and inviting friends via your referral link. Higher Pride Points boost priority for GTD/FCFS spots, leaderboard perks, and future ecosystem drops.</p>
+          <h3>Referral Ranks &amp; Invites</h3>
+          <p>Invite friends via your personal referral link to climb the applicants leaderboard. Higher referral counts boost your visibility for GTD/FCFS spots.</p>
         </div>
         <div class="box">
           <span class="mini-tag">UTILITY 02</span>
-          <h3>Partner Allowlists & Collab Hub</h3>
+          <h3>Partner Allowlists &amp; Collab Hub</h3>
           <p>Priority access to WL spots, free-mint allocations, and curated collaborations across BNB Chain and EVM projects.</p>
         </div>
         <div class="box">
           <span class="mini-tag">UTILITY 03</span>
-          <h3>Private Pride Alpha & Community</h3>
+          <h3>Private Pride Alpha &amp; Community</h3>
           <p>Access to holder-only channels, market calls, mint alerts, and community voting on upcoming drops.</p>
         </div>
         <div class="box">
           <span class="mini-tag">UTILITY 04</span>
-          <h3>Future Drops & Creator Grants</h3>
+          <h3>Future Drops &amp; Creator Grants</h3>
           <p>Priority access to future seasonal expansions, companion drops, and community grants for raiders, artists, and builders.</p>
         </div>
       </div>
@@ -247,36 +277,36 @@
     <div class="container">
       <div class="sec-tag">03 / EXECUTION PLAN</div>
       <h2 class="sec-title">ROADMAP</h2>
-      <p class="sec-sub">Milestones covering waitlist tasks, Pride Points referrals, eligibility tiers, and BNB Chain × OpenSea launch.</p>
+      <p class="sec-sub">Milestones covering waitlist tasks, referral ranks, eligibility tiers, and BNB Chain × OpenSea launch.</p>
       <div class="grid-2">
         <div class="box">
           <span class="mini-tag">01</span>
-          <h3>Pride Awakening, Tasks & Pride Points</h3>
-          <p>Website & Waitlisted Card launch, task completion, referral tracking, Pride Points growth, and initial GTD campaigns & collabs.</p>
+          <h3>Pride Awakening, Tasks &amp; Referrals</h3>
+          <p>Website &amp; Waitlisted Card launch, task completion, referral rank tracking, and initial GTD campaigns &amp; collabs.</p>
           <div class="phase-foot">LIVE NOW</div>
         </div>
         <div class="box">
           <span class="mini-tag">02</span>
-          <h3>Tier Selection & BNB Chain × OpenSea Mint</h3>
-          <p>Final GTD, FCFS, and Public tier eligibility on cards & checker, top Pride Points perks, and 2,222 Free Mint on OpenSea.</p>
+          <h3>Tier Selection &amp; BNB Chain × OpenSea Mint</h3>
+          <p>Final GTD, FCFS, and Public tier eligibility on cards &amp; checker, top referrer perks, and 2,222 Free Mint on OpenSea.</p>
           <div class="phase-foot">UPCOMING</div>
         </div>
         <div class="box">
           <span class="mini-tag">03</span>
-          <h3>Holder Verification & Collab Flow</h3>
-          <p>Holder role activation, weekly partner WL raffles, Pride Points utility expansion, raid rewards, and secondary momentum.</p>
+          <h3>Holder Verification &amp; Collab Flow</h3>
+          <p>Holder role activation, weekly partner WL raffles, raid rewards, and secondary momentum.</p>
           <div class="phase-foot">POST-MINT</div>
         </div>
         <div class="box">
           <span class="mini-tag">04</span>
           <h3>Pride Expansion</h3>
-          <p>Full-body 3D reveals, ecosystem partnerships on BNB Chain, Pride Points redemptions, and holder-voted next-chapter utility.</p>
+          <p>Full-body 3D reveals, ecosystem partnerships on BNB Chain, and holder-voted next-chapter utility.</p>
           <div class="phase-foot">PHASE 04</div>
         </div>
       </div>
     </div>
-  </section>
-    <style>
+                                                               </section>
+       <style>
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
     .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     .f-group { margin-bottom: 14px; }
@@ -293,7 +323,6 @@
     }
     .task-item:last-child { border-bottom: none; }
     .task-left { display: flex; align-items: center; gap: 8px; }
-    .task-pts { color: var(--gold); font-weight: 800; font-size: 11px; white-space: nowrap; }
     .task-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
     .note-tiny { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
@@ -321,6 +350,19 @@
     }
     .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
+    .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .rank-table-wrap { overflow-x: auto; }
+    .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .rank-table th, .rank-table td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .rank-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .rank-num { font-weight: 900; color: var(--gold); }
+    .ref-badge {
+      display: inline-block; background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(245,183,0,0.35); padding: 3px 9px; border-radius: 999px;
+      font-weight: 800; font-size: 12px;
+    }
+
     .admin-box {
       background: var(--panel); border: 1px solid rgba(245,183,0,0.5); border-radius: 14px; padding: 18px;
     }
@@ -346,14 +388,13 @@
 
   <section class="sec" id="waitlist">
     <div class="container">
-      <div class="sec-tag">04 / WAITLIST PASS, REFERRALS & ELIGIBILITY</div>
+      <div class="sec-tag">04 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
       <h2 class="sec-title">CLAIM YOUR WAITLISTED CARD.</h2>
       <p class="sec-sub">
         Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check GTD, FCFS, or Public status.
       </p>
 
       <div class="waitlist-grid">
-        <!-- Left Column: Form + Eligibility Checker -->
         <div>
           <div class="form-card">
             <div class="f-group">
@@ -373,21 +414,18 @@
                   <input type="checkbox" id="taskFollow" onchange="updateTaskPreview()" />
                   <span>Follow <a class="task-link" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a> on X</span>
                 </div>
-                <span class="task-pts">+25 PTS</span>
               </div>
               <div class="task-item">
                 <div class="task-left">
                   <input type="checkbox" id="taskRepost" onchange="updateTaskPreview()" />
                   <span>Like &amp; Repost <a class="task-link" href="https://x.com/HexLionBNB" target="_blank">Announcement Post</a></span>
                 </div>
-                <span class="task-pts">+25 PTS</span>
               </div>
               <div class="task-item">
                 <div class="task-left">
                   <input type="checkbox" id="taskComment" onchange="updateTaskPreview()" />
                   <span>Comment &amp; Tag 1–2 friends on <a class="task-link" href="https://x.com/HexLionBNB" target="_blank">Announcement Post</a></span>
                 </div>
-                <span class="task-pts">+25 PTS</span>
               </div>
             </div>
 
@@ -411,7 +449,6 @@
           </div>
         </div>
 
-        <!-- Right Column: Waitlisted Card + Admin Tier Selector (Admin Only) -->
         <div>
           <div class="pass-preview" id="passPreviewBox">
             <div class="pass-head">
@@ -425,9 +462,9 @@
                 <div style="font-size:12px; color:var(--muted);" id="cardWallet">0x0000...0000</div>
               </div>
             </div>
-            <div class="pass-meta" id="cardStats">PASS #HL-0000 • 0 PRIDE PTS • 0 REFS • 0/3 TASKS</div>
+            <div class="pass-meta" id="cardStats">PASS #HL-0000 • RANK #— • 0 REFS • 0/3 TASKS</div>
             <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.6px; margin-top:10px;">
-              INVITE YOUR FRIENDS (+50 PRIDE POINTS PER REFERRAL)
+              INVITE YOUR FRIENDS TO CLIMB REFERRAL RANKS
             </div>
             <div class="ref-box" id="cardRefLink">https://hexlionbnb.vercel.app/?ref=YourXHandle</div>
             <div class="card-btns">
@@ -463,6 +500,45 @@
     </div>
   </section>
 
+  <section class="sec" id="leaderboard">
+    <div class="container">
+      <div class="sec-tag">05 / APPLICANTS REFERRAL RANKS</div>
+      <h2 class="sec-title">APPLICANTS &amp; REFERRAL RANKS</h2>
+      <p class="sec-sub">
+        Applicants ranked by total referrals. Search your @handle or 0x wallet below to check your current rank.
+      </p>
+
+      <div class="rank-card">
+        <div class="rank-top">
+          <div style="flex:1; min-width:220px;">
+            <input id="rankSearchInput" class="f-input" type="text" placeholder="Search applicant by @handle or 0x wallet..." oninput="renderRankTable()" />
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="ref-badge" id="totalApplicantsBadge">0 Applicants</span>
+            <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="syncFromSheet()">Refresh Ranks</button>
+          </div>
+        </div>
+
+        <div class="rank-table-wrap">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Applicant (@Handle)</th>
+                <th>Wallet</th>
+                <th>Referrals</th>
+                <th>Tier</th>
+              </tr>
+            </thead>
+            <tbody id="rankTableBody">
+              <tr><td colspan="5" style="color:var(--muted);">Loading applicants...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="foot">
     <div class="container foot-inner">
       <div>© 2026 HexLion. All rights reserved.</div>
@@ -472,7 +548,7 @@
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-  </footer>
+                </footer>
     <script>
     const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
     const ADMIN_CODE = 'hexlion2026';
@@ -506,19 +582,39 @@
       return c;
     }
 
+    function getRankedEntries() {
+      const sorted = entriesCache.slice().sort((a, b) => {
+        const refDiff = Number(b.referrals || 0) - Number(a.referrals || 0);
+        if (refDiff !== 0) return refDiff;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
+      return sorted.map((item, idx) => ({ ...item, rank: idx + 1 }));
+    }
+
+    function findRankForEntry(walletOrHandle) {
+      const q = String(walletOrHandle || '').trim().toLowerCase();
+      if (!q) return '—';
+      const ranked = getRankedEntries();
+      const hit = ranked.find(r =>
+        String(r.wallet || '').toLowerCase() === q ||
+        String(r.handle || '').toLowerCase() === q ||
+        String(r.handle || '').toLowerCase() === '@' + q.replace(/^@+/, '')
+      );
+      return hit ? hit.rank : '—';
+    }
+
     function updateTaskPreview() {
       const done = countCheckedTasks();
-      const pts = done * 25;
       const h = normHandle(document.getElementById('wlHandle').value) || '@YourXHandle';
       const w = document.getElementById('wlWallet').value.trim();
       const passId = currentCardEntry ? currentCardEntry.id : 'HL-0000';
       const refs = currentCardEntry ? Number(currentCardEntry.referrals || 0) : 0;
-      const totalPts = currentCardEntry ? Math.max(pts + refs * 50, Number(currentCardEntry.points || 0)) : pts;
+      const rankVal = currentCardEntry ? findRankForEntry(currentCardEntry.wallet || currentCardEntry.handle) : '—';
 
       document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
       document.getElementById('cardHandle').textContent = h;
       document.getElementById('cardWallet').textContent = shortWallet(w);
-      document.getElementById('cardStats').textContent = `PASS #${passId} • ${totalPts} PRIDE PTS • ${refs} REFS • ${done}/3 TASKS`;
+      document.getElementById('cardStats').textContent = `PASS #${passId} • RANK #${rankVal} • ${refs} REFS • ${done}/3 TASKS`;
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
     }
@@ -536,26 +632,62 @@
       currentCardEntry = e;
       const h = e.handle || '@YourXHandle';
       const t = e.tier || 'Public';
-      const pts = Number(e.points || 0);
       const refs = Number(e.referrals || 0);
       const tasks = Number(e.tasksDone || 3);
+      const rankVal = findRankForEntry(e.wallet || e.handle);
 
       document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
       document.getElementById('cardHandle').textContent = h;
       document.getElementById('cardWallet').textContent = shortWallet(e.wallet);
-      document.getElementById('cardStats').textContent = `PASS #${e.id || 'HL-0001'} • ${pts} PRIDE PTS • ${refs} REFS • ${tasks}/3 TASKS`;
+      document.getElementById('cardStats').textContent = `PASS #${e.id || 'HL-0001'} • RANK #${rankVal} • ${refs} REFS • ${tasks}/3 TASKS`;
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
       applyTierBadge(t);
     }
 
+    function renderRankTable() {
+      const tbody = document.getElementById('rankTableBody');
+      const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase();
+      const ranked = getRankedEntries();
+
+      document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants`;
+
+      const filtered = query
+        ? ranked.filter(r =>
+            String(r.handle || '').toLowerCase().includes(query) ||
+            String(r.wallet || '').toLowerCase().includes(query) ||
+            String(r.id || '').toLowerCase().includes(query)
+          )
+        : ranked;
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicants found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const t = r.tier || 'Public';
+        const refs = Number(r.referrals || 0);
+        return `
+          <tr>
+            <td class="rank-num">#${r.rank}</td>
+            <td><b>${r.handle || '-'}</b> <span style="color:var(--muted); font-size:11px;">(${r.id || ''})</span></td>
+            <td style="font-family:monospace; font-size:12px;">${shortWallet(r.wallet)}</td>
+            <td><span class="ref-badge">${refs} ${refs === 1 ? 'Ref' : 'Refs'}</span></td>
+            <td><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     async function syncFromSheet() {
       try {
-        const res = await fetch(SHEETDB_URL);
+        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`);
         const data = await res.json();
         entriesCache = Array.isArray(data) ? data.filter(r => r.wallet || r.handle) : [];
         populateAdminDropdown();
         renderAdminList();
+        renderRankTable();
 
         const lastWallet = localStorage.getItem('hexlion_last_wallet');
         if (lastWallet) {
@@ -588,13 +720,27 @@
         return `
           <div class="admin-row">
             <div>
-              <b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)})</span>
+              <b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>
               ${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}
             </div>
             <span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span>
           </div>
         `;
       }).join('');
+    }
+
+    async function creditReferrerIfNeeded(newHandle) {
+      if (!refFromUrl) return;
+      const refTag = normHandle(refFromUrl);
+      if (!refTag || refTag.toLowerCase() === newHandle.toLowerCase()) return;
+      const inviter = entriesCache.find(r => String(r.handle || '').toLowerCase() === refTag.toLowerCase());
+      if (!inviter || !inviter.id) return;
+      const nextRefs = Number(inviter.referrals || 0) + 1;
+      await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(inviter.id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: { referrals: String(nextRefs) } })
+      });
     }
 
     async function generateWaitlistedCard() {
@@ -651,7 +797,7 @@
           wallet: wallet,
           proofUrl: proofUrl,
           tier: 'Public',
-          points: '75',
+          points: '0',
           referrals: '0',
           tasksDone: '3',
           referredBy: refFromUrl ? normHandle(refFromUrl) : '',
@@ -665,8 +811,11 @@
         });
         if (!res.ok) throw new Error('POST failed');
 
+        await creditReferrerIfNeeded(handle);
         localStorage.setItem('hexlion_last_wallet', wallet);
+        entriesCache.push(newRow);
         renderPassFromEntry(newRow);
+        renderRankTable();
         toast.innerHTML = '<div class="toast ok">Card generated &amp; saved to Google Sheet (Public tier by default).</div>';
         await syncFromSheet();
       } catch (err) {
@@ -703,19 +852,23 @@
     }
 
     async function checkEligibility() {
-      const q = document.getElementById('checkQuery').value.trim().toLowerCase();
+      const rawQ = document.getElementById('checkQuery').value.trim().toLowerCase();
       const box = document.getElementById('checkResult');
-      if (!q) return;
+      if (!rawQ) return;
       await syncFromSheet();
-      const found = entriesCache.find(r =>
-        String(r.wallet || '').toLowerCase() === q ||
-        String(r.handle || '').toLowerCase() === q ||
-        String(r.handle || '').toLowerCase() === '@' + q.replace(/^@+/, '')
-      );
+
+      const cleanQ = rawQ.replace(/^@+/, '');
+      const found = entriesCache.find(r => {
+        const w = String(r.wallet || '').trim().toLowerCase();
+        const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
+        return w === rawQ || h === cleanQ;
+      });
+
       if (found) {
         const t = found.tier || 'Public';
+        const rankVal = findRankForEntry(found.wallet || found.handle);
         renderPassFromEntry(found);
-        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Status: <b>${t}</b></div>`;
+        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${rankVal}</b> • Status: <b>${t}</b></div>`;
       } else {
         box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
       }
@@ -771,8 +924,9 @@
     }
 
     function exportCsv() {
-      const rows = [['id', 'handle', 'wallet', 'tier', 'proofUrl', 'points', 'referrals', 'createdAt']];
-      entriesCache.forEach(r => rows.push([r.id, r.handle, r.wallet, r.tier || 'Public', r.proofUrl, r.points, r.referrals, r.createdAt]));
+      const ranked = getRankedEntries();
+      const rows = [['rank', 'id', 'handle', 'wallet', 'tier', 'referrals', 'proofUrl', 'createdAt']];
+      ranked.forEach(r => rows.push([r.rank, r.id, r.handle, r.wallet, r.tier || 'Public', r.referrals || 0, r.proofUrl, r.createdAt]));
       const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv' });
       const a = document.createElement('a');
