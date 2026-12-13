@@ -238,14 +238,14 @@
         <div class="sec-head">
           <div class="sec-tag">04 / Waitlist Pass, Referrals &amp; Eligibility</div>
           <h2>CLAIM YOUR WAITLISTED CARD.</h2>
-          <p class="sec-desc">Complete tasks, submit your X handle and EVM wallet, get your referral link, share on X with your card, and check GTD, FCFS, or Public status.</p>
+          <p class="sec-desc">Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check GTD, FCFS, or Public status.</p>
         </div>
         <div class="portal-grid">
           <div>
             <form id="waitlistForm" class="portal-box" novalidate>
               <div class="field"><label for="xHandle">X Username</label><input id="xHandle" type="text" placeholder="@YourXHandle" required /></div>
               <div class="field"><label for="evmWallet">EVM Wallet Address</label><input id="evmWallet" type="text" placeholder="0x..." required /></div>
-              <div style="font-size:0.82rem; font-weight:700; margin-bottom:8px;">Complete Waitlist Tasks</div>
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:8px;">Complete All Required Tasks</div>
               <div class="task-list">
                 <label class="task-item">
                   <span class="task-left"><input type="checkbox" class="task-cb" data-pts="25" /><span>Follow <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">@HexLionBNB</a> on X</span></span>
@@ -256,9 +256,13 @@
                   <span class="task-pts">+25 PTS</span>
                 </label>
                 <label class="task-item">
-                  <span class="task-left"><input type="checkbox" class="task-cb" data-pts="25" /><span>Tag 1–2 friends on the <a href="https://x.com/HexLionBNB/status/2131714675096060388?s=19" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">Announcement Post</a></span></span>
+                  <span class="task-left"><input type="checkbox" class="task-cb" data-pts="25" /><span>Comment &amp; Tag 1–2 friends on <a href="https://x.com/HexLionBNB/status/2131714675096060388?s=19" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">Announcement Post</a></span></span>
                   <span class="task-pts">+25 PTS</span>
                 </label>
+              </div>
+              <div class="field">
+                <label for="proofLink">Your X Comment / Repost Link (Required)</label>
+                <input id="proofLink" type="url" placeholder="https://x.com/yourhandle/status/..." required />
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%;">Generate Waitlisted Card</button>
               <div id="formMsg" class="msg"></div>
@@ -344,8 +348,8 @@
       </div>
       <div id="mMsg" class="msg"></div>
     </div>
-            </div>
-              <footer>
+  </div>
+    <footer>
     <div class="container footer-inner">
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="footer-links">
@@ -359,17 +363,18 @@
   <canvas id="passCanvas" width="1080" height="620" style="display:none;"></canvas>
 
   <script>
-    const STORAGE_KEY = 'hexlion_waitlist_v4';
+    const STORAGE_KEY = 'hexlion_waitlist_v5';
     const ADMIN_KEY = 'hexlion2026';
     const BASE_URL = window.location.origin + window.location.pathname;
     const loadEntries = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } };
     const saveEntries = (list) => localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     const normHandle = (raw) => { const c = raw.trim().replace(/^@+/, ''); return c ? '@' + c : ''; };
     const isEvm = (addr) => /^0x[a-fA-F0-9]{40}$/.test(addr.trim());
+    const isXStatus = (url) => /^https?:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]{1,15}\/status\/\d+/i.test(url.trim());
     const fmtId = (n) => 'HL-' + String(n).padStart(4, '0');
     const getRef = () => (new URLSearchParams(window.location.search).get('ref') || '').trim().replace(/^@+/, '');
 
-    let currentPass = { id: 'HL-0001', handle: '@YourXHandle', wallet: '0x0000...0000', tier: 'PENDING TIER', points: 0, referrals: 0, tasksDone: 0 };
+    let currentPass = { id: 'HL-0001', handle: '@YourXHandle', wallet: '0x0000...0000', proofUrl: '', tier: 'PENDING TIER', points: 0, referrals: 0, tasksDone: 0 };
 
     function checkAdminAccess() {
       const p = new URLSearchParams(window.location.search);
@@ -433,7 +438,7 @@
       list.forEach((item) => {
         const opt = document.createElement('option'); opt.value = item.id; opt.textContent = `${item.id} • ${item.handle} • ${item.tier} (${item.points} pts)`; sel.appendChild(opt);
         const row = document.createElement('div'); row.className = 'entry-row';
-        row.innerHTML = `<div><strong>${item.handle}</strong> (${item.id})<br/><span style="color:var(--muted);font-family:monospace;">${item.wallet}</span> • <span style="color:var(--gold);font-weight:700;">${item.points} PTS</span> • ${item.tasksDone}/3 tasks</div><span class="pill">${item.tier}</span>`;
+        row.innerHTML = `<div><strong>${item.handle}</strong> (${item.id})<br/><span style="color:var(--muted);font-family:monospace;">${item.wallet}</span> • <span style="color:var(--gold);font-weight:700;">${item.points} PTS</span> • ${item.tasksDone}/3 tasks<br/><span style="color:var(--muted);word-break:break-all;">${item.proofUrl || ''}</span></div><span class="pill">${item.tier}</span>`;
         box.appendChild(row);
       });
       if (prev) sel.value = prev;
@@ -450,15 +455,23 @@
     const form = document.getElementById('waitlistForm'), formMsg = document.getElementById('formMsg'), cardMsg = document.getElementById('cardMsg');
     form.addEventListener('submit', (ev) => {
       ev.preventDefault(); formMsg.className = 'msg'; cardMsg.textContent = '';
-      const handle = normHandle(document.getElementById('xHandle').value), wallet = document.getElementById('evmWallet').value.trim();
+      const handle = normHandle(document.getElementById('xHandle').value);
+      const wallet = document.getElementById('evmWallet').value.trim();
+      const proofUrl = document.getElementById('proofLink').value.trim();
       const cbs = Array.from(document.querySelectorAll('.task-cb'));
+      const allChecked = cbs.every((c) => c.checked);
       const tasksDone = cbs.filter((c) => c.checked).length;
       const taskPts = cbs.reduce((s, c) => s + (c.checked ? Number(c.dataset.pts || 0) : 0), 0);
+
       if (!handle || handle.length < 2) { formMsg.classList.add('err'); formMsg.textContent = 'Enter a valid X username.'; return; }
       if (!isEvm(wallet)) { formMsg.classList.add('err'); formMsg.textContent = 'Enter a valid EVM wallet address (0x...).'; return; }
+      if (!allChecked) { formMsg.classList.add('err'); formMsg.textContent = 'Check all 3 tasks (Follow, Like & Repost, Comment & Tag) first.'; return; }
+      if (!isXStatus(proofUrl)) { formMsg.classList.add('err'); formMsg.textContent = 'Paste a valid X comment/repost link (https://x.com/.../status/...).'; return; }
+
       const list = loadEntries();
       const ex = list.find((i) => i.wallet.toLowerCase() === wallet.toLowerCase() || i.handle.toLowerCase() === handle.toLowerCase());
       if (ex) {
+        ex.proofUrl = proofUrl;
         ex.tasksDone = Math.max(ex.tasksDone || 0, tasksDone);
         ex.points = Math.max(ex.points || 0, taskPts + (ex.referrals || 0) * 50);
         saveEntries(list); renderPass(ex); refreshAdminUI();
@@ -467,7 +480,7 @@
         return;
       }
       const refBy = creditRef(handle), fresh = loadEntries();
-      const entry = { id: fmtId(fresh.length + 1), handle, wallet, tier: 'PENDING TIER', points: taskPts, referrals: 0, tasksDone, referredBy: refBy || '', createdAt: new Date().toISOString() };
+      const entry = { id: fmtId(fresh.length + 1), handle, wallet, proofUrl, tier: 'PENDING TIER', points: taskPts, referrals: 0, tasksDone, referredBy: refBy || '', createdAt: new Date().toISOString() };
       fresh.push(entry); saveEntries(fresh); renderPass(entry); refreshAdminUI();
       formMsg.classList.add('ok'); formMsg.textContent = refBy ? `Waitlisted! Pass #${entry.id} (+50 pts to ${refBy}).` : `Waitlisted! Pass #${entry.id} (${entry.points} Pride Points).`;
       openMiniCard('YOU ARE WAITLISTED!');
@@ -537,8 +550,8 @@
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
       const list = loadEntries(); if (!list.length) { alert('No entries yet.'); return; }
-      const rows = ['Pass ID,X Handle,EVM Wallet,Eligibility Tier,Pride Points,Referrals,Tasks Done,Referred By,Created At'];
-      list.forEach((r) => rows.push(`${r.id},"${r.handle}","${r.wallet}","${r.tier}",${r.points},${r.referrals},${r.tasksDone},"${r.referredBy || ''}",${r.createdAt}`));
+      const rows = ['Pass ID,X Handle,EVM Wallet,Proof Link,Eligibility Tier,Pride Points,Referrals,Tasks Done,Referred By,Created At'];
+      list.forEach((r) => rows.push(`${r.id},"${r.handle}","${r.wallet}","${r.proofUrl || ''}","${r.tier}",${r.points},${r.referrals},${r.tasksDone},"${r.referredBy || ''}",${r.createdAt}`));
       const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = 'hexlion-waitlist-data.csv'; a.click(); URL.revokeObjectURL(url);
     });
