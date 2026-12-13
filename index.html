@@ -7,14 +7,14 @@
   <meta name="description" content="A new breed. A new pride. 2,222 3D Cyber-Lion NFTs launching on BNB Chain × OpenSea. Free Mint — Join the waitlist." />
   <style>
     :root {
-      --bg: #0a0a0c;
+      --bg: #09090b;
       --surface: #121216;
-      --surface-2: #18181e;
-      --border: #26262f;
+      --surface-2: #18181f;
+      --border: #262630;
       --gold: #f5c542;
       --gold-hover: #ffd45e;
       --text: #f4f4f6;
-      --muted: #9a9aa6;
+      --muted: #9a9aa8;
     }
 
     * {
@@ -42,7 +42,7 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -52,7 +52,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 10, 12, 0.85);
+      background: rgba(9, 9, 11, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -62,6 +62,7 @@
       align-items: center;
       justify-content: space-between;
       height: 68px;
+      gap: 12px;
     }
 
     .brand {
@@ -69,7 +70,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -79,17 +80,30 @@
       height: 34px;
       border-radius: 8px;
       background: linear-gradient(135deg, #f5c542, #b8860b);
-      color: #0a0a0c;
+      color: #09090b;
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 0.85rem;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
@@ -97,17 +111,17 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
       cursor: pointer;
     }
 
     .btn-primary {
       background: var(--gold);
-      color: #0a0a0c;
+      color: #09090b;
       box-shadow: 0 0 24px rgba(245, 197, 66, 0.22);
     }
 
@@ -129,13 +143,13 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 64px;
-      background: radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.12), transparent 60%);
+      padding: 64px 0 60px;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.13), transparent 60%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 40px;
       align-items: center;
     }
@@ -147,17 +161,17 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(245, 197, 66, 0.1);
-      border: 1px solid rgba(245, 197, 66, 0.3);
+      border: 1px solid rgba(245, 197, 66, 0.32);
       color: var(--gold);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -0.02em;
@@ -171,16 +185,16 @@
 
     .hero-desc {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       max-width: 520px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
+      gap: 12px;
+      margin-bottom: 34px;
     }
 
     .stats {
@@ -188,18 +202,18 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
       border-top: 1px solid var(--border);
-      padding-top: 24px;
+      padding-top: 22px;
     }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
     }
 
     .stat-value {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text);
       margin-top: 2px;
@@ -211,52 +225,43 @@
 
     .hero-card {
       background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
+      border: 1px solid rgba(245, 197, 66, 0.3);
       border-radius: 20px;
-      padding: 24px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-art-wrap {
       position: relative;
-      overflow: hidden;
-    }
-
-    .lion-emblem {
-      aspect-ratio: 1 / 1;
       border-radius: 14px;
-      background: radial-gradient(circle at 50% 35%, #2a2210 0%, #0d0d10 75%);
-      border: 1px solid rgba(245, 197, 66, 0.25);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #0e0e12;
+      border: 1px solid var(--border);
+    }
+
+    .hero-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-caption {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      justify-content: space-between;
+      padding: 14px 4px 4px;
+      font-size: 0.85rem;
     }
 
-    .lion-hex {
-      width: 110px;
-      height: 110px;
-      border-radius: 24px;
-      border: 2px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 2.6rem;
-      font-weight: 900;
+    .art-caption strong {
       color: var(--gold);
-      box-shadow: 0 0 40px rgba(245, 197, 66, 0.18);
-      margin-bottom: 16px;
+      letter-spacing: 0.05em;
     }
 
-    .lion-tag {
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .lion-sub {
-      font-size: 0.9rem;
+    .art-caption span {
       color: var(--muted);
-      margin-top: 6px;
     }
 
     /* Sections */
@@ -267,19 +272,25 @@
 
     .eyebrow {
       color: var(--gold);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.01em;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 0.98rem;
     }
 
     .grid-3 {
@@ -289,16 +300,28 @@
       margin-top: 28px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 24px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 197, 66, 0.4);
     }
 
     .card-tier {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--gold);
       letter-spacing: 0.08em;
@@ -316,20 +339,60 @@
       font-size: 0.92rem;
     }
 
+    /* Roadmap */
+    .roadmap-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .phase-badge {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .status-pill.live {
+      background: rgba(245, 197, 66, 0.14);
+      border-color: rgba(245, 197, 66, 0.4);
+      color: var(--gold);
+    }
+
     /* Waitlist CTA Box */
     .waitlist-box {
       background: linear-gradient(180deg, var(--surface-2), var(--surface));
-      border: 1px solid rgba(245, 197, 66, 0.35);
+      border: 1px solid rgba(245, 197, 66, 0.38);
       border-radius: 22px;
-      padding: 40px 28px;
+      padding: 42px 28px;
       text-align: center;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
     }
 
     .waitlist-box p {
       color: var(--muted);
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto 14px;
     }
 
@@ -355,14 +418,19 @@
       gap: 14px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .hero-grid,
-      .grid-3 {
+      .grid-3,
+      .grid-2 {
         grid-template-columns: 1fr;
       }
 
+      .nav-links {
+        display: none;
+      }
+
       .hero {
-        padding: 48px 0;
+        padding: 44px 0;
       }
     }
   </style>
@@ -374,6 +442,12 @@
         <span class="brand-badge">HL</span>
         <span>HEXLION</span>
       </a>
+      <nav class="nav-links">
+        <a href="#mint">Mint Phases</a>
+        <a href="#utility">Utility</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
       <div class="nav-actions">
         <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" class="btn btn-outline">@HexLionBNB</a>
         <a href="https://tally.so/r/q5bKqO" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Join Waitlist</a>
@@ -388,7 +462,7 @@
           <div class="pill">BNB Chain × OpenSea</div>
           <h1>A NEW BREED.<br /><span>A NEW PRIDE.</span></h1>
           <p class="hero-desc">
-            2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea. Claim your early spot in the pride before public mint opens.
+            2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea. Secure your early allowlist spot before public mint opens.
           </p>
           <div class="hero-cta">
             <a href="https://tally.so/r/q5bKqO" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Join Waitlist</a>
@@ -404,31 +478,36 @@
               <div class="stat-value gold">FREE MINT</div>
             </div>
             <div>
-              <div class="stat-label">Network</div>
-              <div class="stat-value">BNB Chain</div>
+              <div class="stat-label">Marketplace</div>
+              <div class="stat-value">OpenSea</div>
             </div>
           </div>
         </div>
 
         <div class="hero-card">
-          <div class="lion-emblem">
-            <div class="lion-hex">HL</div>
-            <div class="lion-tag">GENESIS PRIDE PASS</div>
-            <div class="lion-sub">2,222 Supply • OpenSea Launch • Free Mint</div>
+          <div class="hero-art-wrap">
+            <img src="./1797127357315.jpg" alt="HexLion 3D Cyber-Lion Genesis NFT" />
+          </div>
+          <div class="art-caption">
+            <strong>GENESIS PRIDE #0001</strong>
+            <span>2,222 Supply • BNB Chain</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="mint">
       <div class="container">
         <div class="eyebrow">01 / ALLOWLIST PHASES</div>
         <h2>MEET THE PRIDE TIERS</h2>
+        <p class="section-sub">
+          Fair, community-first distribution designed to reward early supporters and active BNB Chain collectors.
+        </p>
         <div class="grid-3">
           <div class="card">
             <span class="card-tier">PHASE 01 • GTD</span>
             <h3>Alpha Pride (Guaranteed)</h3>
-            <p>Reserved for early supporters, active community members, and core partner collaborations. Guaranteed mint allocation.</p>
+            <p>Reserved for early contributors, giveaway winners, and partner collaborations. Guaranteed free mint allocation.</p>
           </div>
           <div class="card">
             <span class="card-tier">PHASE 02 • FCFS</span>
@@ -438,7 +517,83 @@
           <div class="card">
             <span class="card-tier">PHASE 03 • PUBLIC</span>
             <h3>OpenSea Launch</h3>
-            <p>Remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Cyber-Lions are claimed.</p>
+            <p>Any remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Cyber-Lions are minted.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="utility">
+      <div class="container">
+        <div class="eyebrow">02 / HOLDER UTILITY</div>
+        <h2>BUILT FOR THE PRIDE</h2>
+        <p class="section-sub">
+          Every HexLion serves as your digital identity and membership pass inside our growing Web3 collective.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tier">UTILITY 01</span>
+            <h3>Partner Allowlists & Collab Hub</h3>
+            <p>Holders get priority access to WL spots, free-mint allocations, and curated collaborations across BNB Chain and EVM partner projects.</p>
+          </div>
+          <div class="card">
+            <span class="card-tier">UTILITY 02</span>
+            <h3>Private Pride Alpha & Community</h3>
+            <p>Access to holder-only channels, market calls, mint alerts, and direct community voting on future art drops and partnerships.</p>
+          </div>
+          <div class="card">
+            <span class="card-tier">UTILITY 03</span>
+            <h3>Future Drops & Companion Access</h3>
+            <p>Genesis HexLion holders receive guaranteed or discounted access to future seasonal expansions, 3D avatars, and special edition drops.</p>
+          </div>
+          <div class="card">
+            <span class="card-tier">UTILITY 04</span>
+            <h3>Creator & Community Grants</h3>
+            <p>Dedicated community pool to reward active raiders, artists, thread writers, and builders helping grow the HexLion ecosystem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container">
+        <div class="eyebrow">03 / EXECUTION PLAN</div>
+        <h2>ROADMAP</h2>
+        <p class="section-sub">
+          Clear, step-by-step milestones from community formation to post-mint expansion.
+        </p>
+        <div class="grid-2">
+          <div class="card roadmap-item">
+            <div class="phase-badge">01</div>
+            <div>
+              <h3>Pride Awakening & Waitlist</h3>
+              <p>Brand reveal, 3D artwork showcase, official waitlist launch, and initial GTD allowlist campaigns & project collabs.</p>
+              <span class="status-pill live">LIVE NOW</span>
+            </div>
+          </div>
+          <div class="card roadmap-item">
+            <div class="phase-badge">02</div>
+            <div>
+              <h3>BNB Chain × OpenSea Mint</h3>
+              <p>Final allowlist snapshot, wallet checker release, and 2,222 Genesis Cyber-Lion Free Mint live on OpenSea.</p>
+              <span class="status-pill">UPCOMING</span>
+            </div>
+          </div>
+          <div class="card roadmap-item">
+            <div class="phase-badge">03</div>
+            <div>
+              <h3>Holder Verification & Collab Flow</h3>
+              <p>Holder role activation, weekly partner WL raffles, community raid rewards, and secondary market momentum.</p>
+              <span class="status-pill">POST-MINT</span>
+            </div>
+          </div>
+          <div class="card roadmap-item">
+            <div class="phase-badge">04</div>
+            <div>
+              <h3>Pride Expansion</h3>
+              <p>Full-body 3D character reveals, ecosystem partnerships on BNB Chain, and holder-voted next-chapter utility.</p>
+              <span class="status-pill">PHASE 04</span>
+            </div>
           </div>
         </div>
       </div>
@@ -447,10 +602,10 @@
     <section id="waitlist">
       <div class="container">
         <div class="waitlist-box">
-          <div class="eyebrow">02 / EARLY ACCESS</div>
+          <div class="eyebrow">04 / EARLY ACCESS</div>
           <h2>FIND YOUR PLACE IN THE PRIDE.</h2>
           <p>
-            The next evolution starts here. Apply for the HexLion waitlist with your X username and EVM wallet address.
+            Apply for the HexLion waitlist now using your X username and EVM wallet address.
           </p>
           <p class="safety-note">
             No wallet connection. No signature. Never share your seed phrase.
@@ -470,5 +625,4 @@
     </div>
   </footer>
 </body>
-  </html>
-  
+</html>
