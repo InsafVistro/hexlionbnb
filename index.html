@@ -3,66 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HexLion — 2,222 Cyber-Lions on BNB Chain × OpenSea</title>
-  <meta name="description" content="A new breed. A new pride. 2,222 3D Cyber-Lion NFTs launching on BNB Chain × OpenSea. Free Mint — Join the waitlist." />
+  <title>HexLion (@HexLionBNB) — 2,222 Cyber-Lions on BNB Chain × OpenSea</title>
+  <meta name="description" content="HexLion is a 2,222 3D Cyber-Lion NFT collection on BNB Chain launching on OpenSea. Claim your waitlist pass, earn Pride Points via referrals, and check GTD, FCFS, or Public eligibility." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #09090b;
       --surface: #121216;
       --surface-2: #18181f;
-      --border: #262630;
-      --gold: #f5c542;
-      --gold-hover: #ffd45e;
-      --text: #f4f4f6;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 197, 66, 0.34);
+      --text: #f5f5f7;
       --muted: #9a9aa8;
+      --gold: #f5c542;
+      --gold-2: #e0a818;
+      --gold-soft: rgba(245, 197, 66, 0.12);
+      --ok: #34d399;
+      --err: #f87171;
+      --max: 1140px;
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(245, 197, 66, 0.08), transparent 36%),
+        var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.6;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: var(--max);
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Navbar */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(9, 9, 11, 0.88);
-      backdrop-filter: blur(12px);
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 9, 11, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand {
@@ -70,169 +71,117 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
     }
 
     .brand-badge {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #f5c542, #b8860b);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
       color: #09090b;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
 
     .nav-links {
-      display: flex;
-      align-items: center;
+      display: none;
       gap: 22px;
       font-size: 0.9rem;
       color: var(--muted);
-      font-weight: 600;
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
-    }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
+      height: 40px;
+      padding: 0 15px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: 0.18s ease;
+      white-space: nowrap;
     }
+
+    .btn-sm { height: 34px; padding: 0 12px; font-size: 0.8rem; }
 
     .btn-primary {
-      background: var(--gold);
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
       color: #09090b;
-      box-shadow: 0 0 24px rgba(245, 197, 66, 0.22);
     }
 
-    .btn-primary:hover {
-      background: var(--gold-hover);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .btn-outline {
-      border: 1px solid var(--border);
+    .btn-ghost {
       background: var(--surface);
+      border-color: var(--border);
       color: var(--text);
     }
 
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+
+    .hero { padding: 56px 0 44px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+
+    @media (min-width: 900px) {
+      .hero { padding: 72px 0 56px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 44px; }
     }
 
-    /* Hero */
-    .hero {
-      padding: 64px 0 60px;
-      background: radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.13), transparent 60%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(245, 197, 66, 0.1);
-      border: 1px solid rgba(245, 197, 66, 0.32);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
       color: var(--gold);
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    h1 span {
-      color: var(--gold);
-    }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 56ch; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
 
-    .hero-desc {
-      color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 520px;
-      margin-bottom: 26px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 520px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat-value { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 22px;
-    }
-
-    .stat-label {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
-    }
-
-    .stat-value.gold {
-      color: var(--gold);
-    }
-
-    .hero-card {
-      background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid rgba(245, 197, 66, 0.3);
+    .art-card {
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.10), rgba(18, 18, 22, 0.95));
+      border: 1px solid var(--border-gold);
       border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .hero-art-wrap {
-      position: relative;
+    .art-frame {
       border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 1 / 1;
@@ -240,257 +189,298 @@
       border: 1px solid var(--border);
     }
 
-    .hero-art-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .art-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .art-meta { display: flex; align-items: center; justify-content: space-between; padding: 14px 6px 4px; gap: 12px; }
+    .art-title { font-weight: 800; font-size: 0.95rem; }
+    .art-sub { font-size: 0.8rem; color: var(--muted); }
 
-    .art-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 4px 4px;
-      font-size: 0.85rem;
-    }
-
-    .art-caption strong {
-      color: var(--gold);
-      letter-spacing: 0.05em;
-    }
-
-    .art-caption span {
-      color: var(--muted);
-    }
-
-    /* Sections */
-    section {
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .eyebrow {
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 28px; }
+    .sec-tag {
       color: var(--gold);
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      max-width: 620px;
-      font-size: 0.98rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 28px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 28px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      transition: border-color 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(245, 197, 66, 0.4);
-    }
-
-    .card-tier {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--gold);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
+    h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
+    .sec-desc { color: var(--muted); max-width: 64ch; font-size: 0.96rem; }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+    @media (min-width: 760px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* Roadmap */
-    .roadmap-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
     }
 
-    .phase-badge {
-      min-width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 
-    .status-pill {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 3px 10px;
-      border-radius: 999px;
+    .pill {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+
+    .card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .status-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .portal-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 940px) {
+      .portal-grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+    }
+
+    .portal-box {
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.07), var(--surface));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .field input {
+      width: 100%;
+      height: 43px;
+      padding: 0 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      color: var(--muted);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--gold); }
+
+    .task-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .task-left { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .task-left input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+    .task-pts { font-size: 0.75rem; font-weight: 700; color: var(--gold); }
+
+    .msg { margin-top: 10px; font-size: 0.84rem; min-height: 20px; }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--err); }
+
+    .pass-card {
+      background: linear-gradient(145deg, #17171d, #0b0b0e);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     }
 
-    .status-pill.live {
-      background: rgba(245, 197, 66, 0.14);
-      border-color: rgba(245, 197, 66, 0.4);
+    .pass-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
       color: var(--gold);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    /* Waitlist CTA Box */
-    .waitlist-box {
-      background: linear-gradient(180deg, var(--surface-2), var(--surface));
-      border: 1px solid rgba(245, 197, 66, 0.38);
-      border-radius: 22px;
-      padding: 42px 28px;
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .waitlist-box p {
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 14px;
-    }
-
-    .safety-note {
-      font-size: 0.82rem;
+    .elig-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
       color: var(--gold);
-      margin-bottom: 24px !important;
+      font-size: 0.72rem;
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      color: var(--muted);
+    .pass-body { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .pass-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-gold);
+      flex-shrink: 0;
+      background: #0e0e12;
+    }
+
+    .pass-handle { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .pass-wallet { font-size: 0.8rem; color: var(--muted); word-break: break-all; margin-top: 3px; }
+    .pass-meta { font-size: 0.76rem; color: var(--gold); margin-top: 6px; font-weight: 700; }
+
+    .ref-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .ref-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ref-link { font-size: 0.82rem; color: var(--text); word-break: break-all; margin-top: 4px; font-family: monospace; }
+
+    .pass-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .checker-box, .admin-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .checker-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .checker-row input, .checker-row select {
+      flex: 1 1 180px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
       font-size: 0.88rem;
     }
 
-    .footer-inner {
+    .entry-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+    .entry-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
     }
 
-    @media (max-width: 860px) {
-      .hero-grid,
-      .grid-3,
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .safety-note { margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
 
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        padding: 44px 0;
-      }
-    }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; gap: 18px; align-items: center; }
+    .link-btn { background: none; border: none; color: var(--muted); font-family: inherit; font-size: 0.85rem; cursor: pointer; padding: 0; }
+    .link-btn:hover, .footer-links a:hover { color: var(--text); }
   </style>
 </head>
 <body>
+
   <header>
     <div class="container nav">
       <a href="#" class="brand">
         <span class="brand-badge">HL</span>
         <span>HEXLION</span>
       </a>
-      <nav class="nav-links">
+
+      <nav class="nav-links" aria-label="Primary">
         <a href="#mint">Mint Phases</a>
         <a href="#utility">Utility</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#waitlist">Waitlist</a>
       </nav>
+
       <div class="nav-actions">
-        <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" class="btn btn-outline">@HexLionBNB</a>
-        <a href="https://tally.so/r/q5bKqO" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Join Waitlist</a>
+        <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">@HexLionBNB</a>
+        <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="border-top: none;">
+    <section class="hero" style="border-top:none;">
       <div class="container hero-grid">
         <div>
-          <div class="pill">BNB Chain × OpenSea</div>
-          <h1>A NEW BREED.<br /><span>A NEW PRIDE.</span></h1>
-          <p class="hero-desc">
-            2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea. Secure your early allowlist spot before public mint opens.
+          <div class="eyebrow">BNB Chain • OpenSea</div>
+          <h1>A NEW BREED.<br />A NEW PRIDE.</h1>
+          <p>
+            2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea. Complete tasks, earn Pride Points with referrals, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
           </p>
+
           <div class="hero-cta">
-            <a href="https://tally.so/r/q5bKqO" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Join Waitlist</a>
-            <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Follow on X</a>
+            <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+            <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Follow on X</a>
           </div>
+
           <div class="stats">
-            <div>
-              <div class="stat-label">Total Supply</div>
+            <div class="stat">
               <div class="stat-value">2,222</div>
+              <div class="stat-label">Total Supply</div>
             </div>
-            <div>
+            <div class="stat">
+              <div class="stat-value" style="color:var(--gold);">FREE MINT</div>
               <div class="stat-label">Mint Price</div>
-              <div class="stat-value gold">FREE MINT</div>
             </div>
-            <div>
-              <div class="stat-label">Marketplace</div>
+            <div class="stat">
               <div class="stat-value">OpenSea</div>
+              <div class="stat-label">Marketplace</div>
             </div>
           </div>
         </div>
 
-        <div class="hero-card">
-          <div class="hero-art-wrap">
-            <img src="./lion.jpg" alt="HexLion 3D Cyber-Lion Genesis NFT" />
+        <div class="art-card">
+          <div class="art-frame">
+            <img
+              id="heroLionImg"
+              src="./lion.jpg"
+              alt="HexLion 3D Cyber-Lion Genesis NFT"
+              onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
+            />
+            <div id="heroFallback" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:8px; padding:20px; text-align:center;">
+              <div style="font-weight:800; color:var(--gold);">HEXLION GENESIS</div>
+              <div style="font-size:0.85rem; color:var(--muted);">2,222 Cyber-Lions • BNB Chain</div>
+            </div>
           </div>
-          <div class="art-caption">
-            <strong>GENESIS PRIDE #0001</strong>
-            <span>2,222 Supply • BNB Chain</span>
+          <div class="art-meta">
+            <div>
+              <div class="art-title">GENESIS PRIDE #0001</div>
+              <div class="art-sub">Cyber-Lion Collection</div>
+            </div>
+            <div class="art-sub">2,222 Supply • BNB Chain</div>
           </div>
         </div>
       </div>
@@ -498,24 +488,25 @@
 
     <section id="mint">
       <div class="container">
-        <div class="eyebrow">01 / ALLOWLIST PHASES</div>
-        <h2>MEET THE PRIDE TIERS</h2>
-        <p class="section-sub">
-          Fair, community-first distribution designed to reward early supporters and active BNB Chain collectors.
-        </p>
+        <div class="sec-head">
+          <div class="sec-tag">01 / Allowlist Phases</div>
+          <h2>MEET THE PRIDE TIERS</h2>
+          <p class="sec-desc">Fair, community-first distribution designed to reward early supporters, active raiders, top referrers, and BNB Chain collectors.</p>
+        </div>
+
         <div class="grid-3">
           <div class="card">
-            <span class="card-tier">PHASE 01 • GTD</span>
+            <div class="card-top"><span class="pill">Phase 01 • GTD</span></div>
             <h3>Alpha Pride (Guaranteed)</h3>
-            <p>Reserved for early contributors, giveaway winners, and partner collaborations. Guaranteed free mint allocation.</p>
+            <p>Reserved for early contributors, giveaway winners, top Pride Points referrers, and partner collaborations. Guaranteed free mint allocation.</p>
           </div>
           <div class="card">
-            <span class="card-tier">PHASE 02 • FCFS</span>
+            <div class="card-top"><span class="pill">Phase 02 • FCFS</span></div>
             <h3>Pride Waitlist</h3>
-            <p>Open to verified waitlist applicants who complete social tasks and submit their EVM wallet address.</p>
+            <p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and build Pride Points.</p>
           </div>
           <div class="card">
-            <span class="card-tier">PHASE 03 • PUBLIC</span>
+            <div class="card-top"><span class="pill">Phase 03 • Public</span></div>
             <h3>OpenSea Launch</h3>
             <p>Any remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Cyber-Lions are minted.</p>
           </div>
@@ -525,31 +516,32 @@
 
     <section id="utility">
       <div class="container">
-        <div class="eyebrow">02 / HOLDER UTILITY</div>
-        <h2>BUILT FOR THE PRIDE</h2>
-        <p class="section-sub">
-          Every HexLion serves as your digital identity and membership pass inside our growing Web3 collective.
-        </p>
+        <div class="sec-head">
+          <div class="sec-tag">02 / Holder Utility &amp; Pride Points</div>
+          <h2>BUILT FOR THE PRIDE</h2>
+          <p class="sec-desc">Every HexLion serves as your digital identity and pass—while Pride Points reward top referrers and active community members.</p>
+        </div>
+
         <div class="grid-2">
           <div class="card">
-            <span class="card-tier">UTILITY 01</span>
-            <h3>Partner Allowlists & Collab Hub</h3>
-            <p>Holders get priority access to WL spots, free-mint allocations, and curated collaborations across BNB Chain and EVM partner projects.</p>
+            <div class="card-top"><span class="pill">Utility 01</span></div>
+            <h3>Pride Points &amp; Referral Rewards</h3>
+            <p>Earn Pride Points for completing onboarding tasks and inviting friends via your referral link. Higher Pride Points unlock priority consideration for GTD/FCFS spots, leaderboard perks, and future ecosystem drops.</p>
           </div>
           <div class="card">
-            <span class="card-tier">UTILITY 02</span>
-            <h3>Private Pride Alpha & Community</h3>
-            <p>Access to holder-only channels, market calls, mint alerts, and direct community voting on future art drops and partnerships.</p>
+            <div class="card-top"><span class="pill">Utility 02</span></div>
+            <h3>Partner Allowlists &amp; Collab Hub</h3>
+            <p>Holders and high-point members get priority access to WL spots, free-mint allocations, and curated collaborations across BNB Chain and EVM partner projects.</p>
           </div>
           <div class="card">
-            <span class="card-tier">UTILITY 03</span>
-            <h3>Future Drops & Companion Access</h3>
-            <p>Genesis HexLion holders receive guaranteed or discounted access to future seasonal expansions, 3D avatars, and special edition drops.</p>
+            <div class="card-top"><span class="pill">Utility 03</span></div>
+            <h3>Private Pride Alpha &amp; Community</h3>
+            <p>Access to holder-only channels, market calls, mint alerts, and community voting on upcoming drops and collaborations.</p>
           </div>
           <div class="card">
-            <span class="card-tier">UTILITY 04</span>
-            <h3>Creator & Community Grants</h3>
-            <p>Dedicated community pool to reward active raiders, artists, thread writers, and builders helping grow the HexLion ecosystem.</p>
+            <div class="card-top"><span class="pill">Utility 04</span></div>
+            <h3>Future Drops &amp; Creator Grants</h3>
+            <p>Priority access to future seasonal expansions, companion drops, and community grants for active raiders, artists, and builders.</p>
           </div>
         </div>
       </div>
@@ -557,43 +549,37 @@
 
     <section id="roadmap">
       <div class="container">
-        <div class="eyebrow">03 / EXECUTION PLAN</div>
-        <h2>ROADMAP</h2>
-        <p class="section-sub">
-          Clear, step-by-step milestones from community formation to post-mint expansion.
-        </p>
+        <div class="sec-head">
+          <div class="sec-tag">03 / Execution Plan</div>
+          <h2>ROADMAP</h2>
+          <p class="sec-desc">Clear milestones covering waitlist tasks, Pride Points referrals, eligibility tiers, and BNB Chain × OpenSea launch.</p>
+        </div>
+
         <div class="grid-2">
-          <div class="card roadmap-item">
-            <div class="phase-badge">01</div>
-            <div>
-              <h3>Pride Awakening & Waitlist</h3>
-              <p>Brand reveal, 3D artwork showcase, official waitlist launch, and initial GTD allowlist campaigns & project collabs.</p>
-              <span class="status-pill live">LIVE NOW</span>
-            </div>
+          <div class="card">
+            <div class="card-top"><span class="pill">01</span></div>
+            <h3>Pride Awakening, Tasks &amp; Pride Points</h3>
+            <p>Website &amp; Waitlisted Card launch, task completion, referral link tracking, Pride Points accumulation, and initial GTD allowlist campaigns &amp; project collabs.</p>
+            <span class="status-tag">Live Now</span>
           </div>
-          <div class="card roadmap-item">
-            <div class="phase-badge">02</div>
-            <div>
-              <h3>BNB Chain × OpenSea Mint</h3>
-              <p>Final allowlist snapshot, wallet checker release, and 2,222 Genesis Cyber-Lion Free Mint live on OpenSea.</p>
-              <span class="status-pill">UPCOMING</span>
-            </div>
+          <div class="card">
+            <div class="card-top"><span class="pill">02</span></div>
+            <h3>Tier Selection &amp; BNB Chain × OpenSea Mint</h3>
+            <p>Final GTD, FCFS, and Public tier eligibility
+      updates on cards &amp; checker, top Pride Points perks, and 2,222 Genesis Cyber-Lion Free Mint on OpenSea.</p>
+            <span class="status-tag">Upcoming</span>
           </div>
-          <div class="card roadmap-item">
-            <div class="phase-badge">03</div>
-            <div>
-              <h3>Holder Verification & Collab Flow</h3>
-              <p>Holder role activation, weekly partner WL raffles, community raid rewards, and secondary market momentum.</p>
-              <span class="status-pill">POST-MINT</span>
-            </div>
+          <div class="card">
+            <div class="card-top"><span class="pill">03</span></div>
+            <h3>Holder Verification &amp; Collab Flow</h3>
+            <p>Holder role activation, weekly partner WL raffles, Pride Points utility expansion, community raid rewards, and secondary market momentum.</p>
+            <span class="status-tag">Post-Mint</span>
           </div>
-          <div class="card roadmap-item">
-            <div class="phase-badge">04</div>
-            <div>
-              <h3>Pride Expansion</h3>
-              <p>Full-body 3D character reveals, ecosystem partnerships on BNB Chain, and holder-voted next-chapter utility.</p>
-              <span class="status-pill">PHASE 04</span>
-            </div>
+          <div class="card">
+            <div class="card-top"><span class="pill">04</span></div>
+            <h3>Pride Expansion</h3>
+            <p>Full-body 3D character reveals, ecosystem partnerships on BNB Chain, Pride Points redemptions, and holder-voted next-chapter utility.</p>
+            <span class="status-tag">Phase 04</span>
           </div>
         </div>
       </div>
@@ -601,16 +587,120 @@
 
     <section id="waitlist">
       <div class="container">
-        <div class="waitlist-box">
-          <div class="eyebrow">04 / EARLY ACCESS</div>
-          <h2>FIND YOUR PLACE IN THE PRIDE.</h2>
-          <p>
-            Apply for the HexLion waitlist now using your X username and EVM wallet address.
-          </p>
-          <p class="safety-note">
-            No wallet connection. No signature. Never share your seed phrase.
-          </p>
-          <a href="https://tally.so/r/q5bKqO" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Apply for Waitlist</a>
+        <div class="sec-head">
+          <div class="sec-tag">04 / Waitlist Pass, Referrals &amp; Eligibility</div>
+          <h2>CLAIM YOUR WAITLISTED CARD.</h2>
+          <p class="sec-desc">Complete the tasks, submit your X handle and EVM wallet, get your referral link, share on X with your card, and check your GTD, FCFS, or Public status.</p>
+        </div>
+
+        <div class="portal-grid">
+          <div>
+            <form id="waitlistForm" class="portal-box" novalidate>
+              <div class="field">
+                <label for="xHandle">X Username</label>
+                <input id="xHandle" type="text" placeholder="@YourXHandle" required />
+              </div>
+              <div class="field">
+                <label for="evmWallet">EVM Wallet Address</label>
+                <input id="evmWallet" type="text" placeholder="0x..." required />
+              </div>
+
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:8px;">Complete Waitlist Tasks</div>
+              <div class="task-list">
+                <label class="task-item">
+                  <span class="task-left">
+                    <input type="checkbox" class="task-cb" data-pts="25" />
+                    <span>Follow <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">@HexLionBNB</a> on X</span>
+                  </span>
+                  <span class="task-pts">+25 PTS</span>
+                </label>
+                <label class="task-item">
+                  <span class="task-left">
+                    <input type="checkbox" class="task-cb" data-pts="25" />
+                    <span>Like &amp; Repost the HexLion announcement post</span>
+                  </span>
+                  <span class="task-pts">+25 PTS</span>
+                </label>
+                <label class="task-item">
+                  <span class="task-left">
+                    <input type="checkbox" class="task-cb" data-pts="25" />
+                    <span>Tag 1–2 Web3 / BNB friends in post replies</span>
+                  </span>
+                  <span class="task-pts">+25 PTS</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Generate Waitlisted Card</button>
+              <div id="formMsg" class="msg"></div>
+              <div class="safety-note">No wallet connection. No signature. Never share your seed phrase.</div>
+            </form>
+
+            <div class="checker-box">
+              <div style="font-weight:800; font-size:0.98rem;">Eligibility &amp; Tier Checker</div>
+              <p style="color:var(--muted); font-size:0.84rem; margin-top:4px;">Check any EVM address or @handle to view GTD, FCFS, or Public status and load the pass card.</p>
+              <div class="checker-row">
+                <input id="checkInput" type="text" placeholder="Enter 0x address or @handle" />
+                <button type="button" id="checkBtn" class="btn btn-ghost">Check Eligibility</button>
+              </div>
+              <div id="checkMsg" class="msg"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="pass-card" id="passPreview">
+              <div class="pass-head">
+                <span>HEXLION • WAITLISTED CARD</span>
+                <span class="elig-badge" id="passStatusBadge">PENDING TIER</span>
+              </div>
+
+              <div class="pass-body">
+                <img
+                  src="./lion.jpg"
+                  alt="HexLion Pass Avatar"
+                  class="pass-avatar"
+                  onerror="this.style.display='none';"
+                />
+                <div>
+                  <div class="pass-handle" id="cardHandle">@YourXHandle</div>
+                  <div class="pass-wallet" id="cardWallet">0x0000...0000</div>
+                  <div class="pass-meta" id="cardMeta">PASS #HL-0001 • 0 PRIDE POINTS • 0 REFERRALS</div>
+                </div>
+              </div>
+
+              <div class="ref-box">
+                <div class="ref-label">Your Referral Link (+50 Pride Points per referral)</div>
+                <div class="ref-link" id="refLinkText">https://hexlionbnb.vercel.app/?ref=HEXLION</div>
+              </div>
+
+              <div class="pass-actions">
+                <button type="button" id="downloadCardBtn" class="btn btn-primary btn-sm">Download Card (PNG)</button>
+                <a id="shareXBtn" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Share Card on X</a>
+                <button type="button" id="copyRefBtn" class="btn btn-ghost btn-sm">Copy Referral Link</button>
+              </div>
+              <div id="cardMsg" class="msg"></div>
+            </div>
+
+            <div class="admin-box">
+              <div style="font-weight:800; font-size:0.95rem;">Project Tier Selector (GTD / FCFS / Public)</div>
+              <p style="color:var(--muted); font-size:0.82rem; margin-top:4px;">Select a registered wallet or handle and assign its eligibility tier for the card &amp; checker.</p>
+
+              <div class="checker-row">
+                <select id="adminEntrySelect">
+                  <option value="">-- Select registered entry --</option>
+                </select>
+                <select id="adminTierSelect">
+                  <option value="PENDING TIER">Pending Tier</option>
+                  <option value="ELIGIBLE FOR GTD">Eligible for GTD</option>
+                  <option value="ELIGIBLE FOR FCFS">Eligible for FCFS</option>
+                  <option value="ELIGIBLE FOR PUBLIC">Eligible for Public</option>
+                </select>
+                <button type="button" id="saveTierBtn" class="btn btn-primary btn-sm">Set Tier</button>
+              </div>
+              <div id="adminMsg" class="msg"></div>
+
+              <div class="entry-list" id="entryList"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -619,10 +709,357 @@
   <footer>
     <div class="container footer-inner">
       <div>© 2026 HexLion. All rights reserved.</div>
-      <div>
+      <div class="footer-links">
         <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer">@HexLionBNB on X</a>
+        <button type="button" id="exportCsvBtn" class="link-btn">Export Data (CSV)</button>
       </div>
     </div>
   </footer>
+
+  <canvas id="passCanvas" width="1080" height="620" style="display:none;"></canvas>
+
+  <script>
+    const STORAGE_KEY = 'hexlion_waitlist_v2';
+    const BASE_URL = window.location.origin + window.location.pathname;
+
+    function loadEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function normalizeHandle(raw) {
+      const clean = raw.trim().replace(/^@+/, '');
+      return clean ? '@' + clean : '';
+    }
+
+    function isValidEvm(addr) {
+      return /^0x[a-fA-F0-9]{40}$/.test(addr.trim());
+    }
+
+    function formatId(num) {
+      return 'HL-' + String(num).padStart(4, '0');
+    }
+
+    function getRefParam() {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('ref') || '').trim().replace(/^@+/, '');
+    }
+
+    let currentPass = {
+      id: 'HL-0001',
+      handle: '@YourXHandle',
+      wallet: '0x0000...0000',
+      tier: 'PENDING TIER',
+      points: 0,
+      referrals: 0,
+      tasksDone: 0
+    };
+
+    function buildShareUrl(entry) {
+      const code = entry.handle.replace(/^@+/, '') || entry.id;
+      const refUrl = `${BASE_URL}?ref=${encodeURIComponent(code)}`;
+      const text =
+        `Just claimed my @HexLionBNB (${entry.id}) Waitlisted Card!\n` +
+        `2,222 3D Cyber-Lions on BNB Chain × OpenSea (Free Mint).\n` +
+        `Status: ${entry.tier} | Pride Points: ${entry.points}\n` +
+        `Join via my ref link: ${refUrl}\n` +
+        `#HexLion #BNBChain #OpenSea`;
+      return 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+    }
+
+    function renderPass(entry) {
+      currentPass = entry;
+      const code = entry.handle.replace(/^@+/, '') || entry.id;
+      const refUrl = `${BASE_URL}?ref=${encodeURIComponent(code)}`;
+
+      document.getElementById('cardHandle').textContent = entry.handle;
+      document.getElementById('cardWallet').textContent = entry.wallet;
+      document.getElementById('cardMeta').textContent =
+        `PASS #${entry.id} • ${entry.points} PRIDE PTS • ${entry.referrals} REFS • ${entry.tasksDone}/3 TASKS`;
+      document.getElementById('passStatusBadge').textContent = entry.tier;
+      document.getElementById('refLinkText').textContent = refUrl;
+      document.getElementById('shareXBtn').href = buildShareUrl(entry);
+    }
+
+    function refreshAdminUI() {
+      const list = loadEntries();
+      const select = document.getElementById('adminEntrySelect');
+      const container = document.getElementById('entryList');
+      const prevVal = select.value;
+
+      select.innerHTML = '<option value="">-- Select registered entry --</option>';
+      container.innerHTML = '';
+
+      if (!list.length) {
+        container.innerHTML = '<div style="color:var(--muted); font-size:0.82rem;">No waitlist entries recorded yet.</div>';
+        return;
+      }
+
+      list.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.id} • ${item.handle} • ${item.tier} (${item.points} pts)`;
+        select.appendChild(opt);
+
+        const row = document.createElement('div');
+        row.className = 'entry-row';
+        row.innerHTML = `
+          <div>
+            <strong>${item.handle}</strong> <span style="color:var(--muted);">(${item.id})</span><br/>
+            <span style="color:var(--muted); font-family:monospace;">${item.wallet}</span> •
+            <span style="color:var(--gold); font-weight:700;">${item.points} PTS</span> •
+            <span>${item.tasksDone}/3 tasks</span>
+          </div>
+          <span class="pill">${item.tier}</span>
+        `;
+        container.appendChild(row);
+      });
+
+      if (prevVal) select.value = prevVal;
+    }
+
+    function creditReferrerIfAny(newHandle) {
+      const refCode = getRefParam().toLowerCase();
+      if (!refCode) return null;
+      const list = loadEntries();
+      const referrer = list.find(
+        (u) => u.handle.toLowerCase().replace(/^@+/, '') === refCode && u.handle.toLowerCase().replace(/^@+/, '') !== newHandle.toLowerCase().replace(/^@+/, '')
+      );
+      if (!referrer) return null;
+      referrer.referrals = (referrer.referrals || 0) + 1;
+      referrer.points = (referrer.points || 0) + 50;
+      saveEntries(list);
+      return referrer.handle;
+    }
+
+    const form = document.getElementById('waitlistForm');
+    const formMsg = document.getElementById('formMsg');
+    const cardMsg = document.getElementById('cardMsg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMsg.className = 'msg';
+      cardMsg.textContent = '';
+
+      const handle = normalizeHandle(document.getElementById('xHandle').value);
+      const wallet = document.getElementById('evmWallet').value.trim();
+      const checkboxes = Array.from(document.querySelectorAll('.task-cb'));
+      const tasksDone = checkboxes.filter((cb) => cb.checked).length;
+      const taskPts = checkboxes.reduce((sum, cb) => sum + (cb.checked ? Number(cb.dataset.pts || 0) : 0), 0);
+
+      if (!handle || handle.length < 2) {
+        formMsg.classList.add('err');
+        formMsg.textContent = 'Please enter a valid X username.';
+        return;
+      }
+
+      if (!isValidEvm(wallet)) {
+        formMsg.classList.add('err');
+        formMsg.textContent = 'Please enter a valid EVM wallet address (0x followed by 40 hex characters).';
+        return;
+      }
+
+      const list = loadEntries();
+      const existing = list.find(
+        (item) => item.wallet.toLowerCase() === wallet.toLowerCase() || item.handle.toLowerCase() === handle.toLowerCase()
+      );
+
+      if (existing) {
+        existing.tasksDone = Math.max(existing.tasksDone || 0, tasksDone);
+        const baseRefPts = (existing.referrals || 0) * 50;
+        existing.points = Math.max(existing.points || 0, taskPts + baseRefPts);
+        saveEntries(list);
+        renderPass(existing);
+        refreshAdminUI();
+        formMsg.classList.add('ok');
+        formMsg.textContent = `Updated ${existing.id} (${existing.tier}). Card ready.`;
+        return;
+      }
+
+      const refBy = creditReferrerIfAny(handle);
+      const freshList = loadEntries();
+
+      const newEntry = {
+        id: formatId(freshList.length + 1),
+        handle,
+        wallet,
+        tier: 'PENDING TIER',
+        points: taskPts,
+        referrals: 0,
+        tasksDone,
+        referredBy: refBy || '',
+        createdAt: new Date().toISOString()
+      };
+
+      freshList.push(newEntry);
+      saveEntries(freshList);
+      renderPass(newEntry);
+      refreshAdminUI();
+
+      formMsg.classList.add('ok');
+      formMsg.textContent = refBy
+        ? `Waitlisted! Pass #${newEntry.id} created (+50 Pride Points credited to ${refBy}).`
+        : `Waitlisted! Pass #${newEntry.id} created with ${newEntry.points} Pride Points.`;
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const q = document.getElementById('checkInput').value.trim().toLowerCase();
+      const checkMsg = document.getElementById('checkMsg');
+      checkMsg.className = 'msg';
+
+      if (!q) {
+        checkMsg.classList.add('err');
+        checkMsg.textContent = 'Enter an EVM address or @handle to check eligibility.';
+        return;
+      }
+
+      const cleanQ = q.replace(/^@+/, '');
+      const list = loadEntries();
+      const match = list.find(
+        (item) =>
+          item.wallet.toLowerCase() === q ||
+          item.handle.toLowerCase().replace(/^@+/, '') === cleanQ
+      );
+
+      if (match) {
+        renderPass(match);
+        checkMsg.classList.add('ok');
+        checkMsg.textContent = `${match.handle} (${match.id}): ${match.tier} • ${match.points} Pride Points.`;
+      } else {
+        checkMsg.classList.add('err');
+        checkMsg.textContent = 'Wallet or handle not found. Claim your Waitlisted Card above.';
+      }
+    });
+
+    document.getElementById('copyRefBtn').addEventListener('click', async () => {
+      const refText = document.getElementById('refLinkText').textContent;
+      try {
+        await navigator.clipboard.writeText(refText);
+        cardMsg.className = 'msg ok';
+        cardMsg.textContent = 'Referral link copied.';
+      } catch {
+        cardMsg.className = 'msg err';
+        cardMsg.textContent = 'Could not copy automatically.';
+      }
+    });
+
+    document.getElementById('downloadCardBtn').addEventListener('click', () => {
+      const canvas = document.getElementById('passCanvas');
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0c0c10';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#f5c542';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.fillStyle = '#f5c542';
+      ctx.font = 'bold 25px Inter, sans-serif';
+      ctx.fillText('HEXLION • GENESIS WAITLISTED CARD', 70, 90);
+
+      ctx.fillStyle = '#9a9aa8';
+      ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillText('2,222 3D CYBER-LIONS • BNB CHAIN × OPENSEA • FREE MINT', 70, 128);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 44px Inter, sans-serif';
+      ctx.fillText(currentPass.handle, 70, 230);
+
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '500 22px monospace';
+      const shortWallet = currentPass.wallet.length > 22
+        ? currentPass.wallet.slice(0, 12) + '...' + currentPass.wallet.slice(-10)
+        : currentPass.wallet;
+      ctx.fillText('WALLET: ' + shortWallet, 70, 285);
+
+      ctx.fillStyle = '#f5c542';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText(`STATUS: ${currentPass.tier}`, 70, 350);
+
+      ctx.fillStyle = '#f5f5f7';
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.fillText(`PASS: ${currentPass.id}   •   PRIDE POINTS: ${currentPass.points}   •   REFS: ${currentPass.referrals}`, 70, 405);
+
+      ctx.fillStyle = '#9a9aa8';
+      ctx.font = '500 20px Inter, sans-serif';
+      ctx.fillText('hexlionbnb.vercel.app   •   @HexLionBNB', 70, 540);
+
+      const imgEl = document.getElementById('heroLionImg');
+      if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(745, 165, 245, 245, 24);
+        ctx.clip();
+        ctx.drawImage(imgEl, 745, 165, 245, 245);
+        ctx.restore();
+      }
+
+      const link = document.createElement('a');
+      link.download = `HexLion-Card-${currentPass.id}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      cardMsg.className = 'msg ok';
+      cardMsg.textContent = 'Waitlisted Card PNG downloaded.';
+    });
+
+    document.getElementById('saveTierBtn').addEventListener('click', () => {
+      const selectedId = document.getElementById('adminEntrySelect').value;
+      const chosenTier = document.getElementById('adminTierSelect').value;
+      const adminMsg = document.getElementById('adminMsg');
+      adminMsg.className = 'msg';
+
+      if (!selectedId) {
+        adminMsg.classList.add('err');
+        adminMsg.textContent = 'Select a registered wallet/handle first.';
+        return;
+      }
+
+      const list = loadEntries();
+      const target = list.find((u) => u.id === selectedId);
+      if (!target) return;
+
+      target.tier = chosenTier;
+      saveEntries(list);
+      refreshAdminUI();
+
+      if (currentPass.id === target.id) {
+        renderPass(target);
+      }
+
+      adminMsg.classList.add('ok');
+      adminMsg.textContent = `Updated ${target.handle} to "${chosenTier}".`;
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const list = loadEntries();
+      if (!list.length) {
+        alert('No waitlist entries recorded yet.');
+        return;
+      }
+      const rows = ['Pass ID,X Handle,EVM Wallet,Eligibility Tier,Pride Points,Referrals,Tasks Done,Referred By,Created At'];
+      list.forEach((r) => {
+        rows.push(`${r.id},"${r.handle}","${r.wallet}","${r.tier}",${r.points},${r.referrals},${r.tasksDone},"${r.referredBy || ''}",${r.createdAt}`);
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hexlion-waitlist-data.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    refreshAdminUI();
+    renderPass(currentPass);
+  </script>
 </body>
 </html>
