@@ -89,15 +89,18 @@
     }
     .showcase-art {
       width: 100%; aspect-ratio: 4/4.3; border-radius: 12px;
-      background: radial-gradient(circle at 50% 22%, rgba(245,183,0,0.28), rgba(14,12,8,0.96) 72%);
-      border: 1px solid var(--line); display: flex; flex-direction: column;
-      align-items: center; justify-content: space-between; text-align: center; padding: 16px;
+      background: #0d0c09;
+      border: 1px solid var(--line);
       position: relative; overflow: hidden;
     }
-    .cyber-lion-svg {
-      width: 100%; max-width: 235px; height: auto;
-      filter: drop-shadow(0 10px 24px rgba(245,183,0,0.25));
-      margin: auto 0;
+    .showcase-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .showcase-overlay {
+      position: absolute; inset: auto 0 0 0;
+      padding: 18px 14px 12px;
+      background: linear-gradient(to top, rgba(7,7,6,0.94), rgba(7,7,6,0.55) 65%, transparent);
+      text-align: left;
     }
     .showcase-foot {
       display: flex; justify-content: space-between; align-items: center;
@@ -174,39 +177,15 @@
 
       <div class="showcase-frame">
         <div class="showcase-art">
-          <div style="font-size:10px; letter-spacing:1.3px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
-
-          <svg class="cyber-lion-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cyber-Lion Genesis #0001">
-            <defs>
-              <linearGradient id="maneGold" x1="20" y1="15" x2="220" y2="225" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFE066" />
-                <stop offset="55%" stop-color="#F5B700" />
-                <stop offset="100%" stop-color="#9A6700" />
-              </linearGradient>
-              <linearGradient id="faceGold" x1="65" y1="55" x2="175" y2="175" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFD43B" />
-                <stop offset="100%" stop-color="#C98A00" />
-              </linearGradient>
-            </defs>
-
-            <polygon points="120,10 144,40 180,26 178,64 216,74 196,108 224,136 190,158 202,194 166,192 152,226 120,206 88,226 74,192 38,194 50,158 16,136 44,108 24,74 62,64 60,26 96,40" fill="url(#maneGold)" stroke="#282317" stroke-width="3"/>
-            <polygon points="66,76 84,48 98,78" fill="#17140d" stroke="#FFD43B" stroke-width="2.5"/>
-            <polygon points="174,76 156,48 142,78" fill="#17140d" stroke="#FFD43B" stroke-width="2.5"/>
-            <path d="M68 88C68 68 90 58 120 58C150 58 172 68 172 88V134C172 162 146 184 120 184C94 184 68 162 68 134V88Z" fill="url(#faceGold)" stroke="#17140d" stroke-width="3"/>
-            <rect x="80" y="96" width="32" height="16" rx="4" fill="#0B0A07" stroke="#38BDF8" stroke-width="2"/>
-            <rect x="128" y="96" width="32" height="16" rx="4" fill="#0B0A07" stroke="#38BDF8" stroke-width="2"/>
-            <circle cx="96" cy="104" r="4" fill="#38BDF8"/>
-            <circle cx="144" cy="104" r="4" fill="#38BDF8"/>
-            <line x1="112" y1="104" x2="128" y2="104" stroke="#38BDF8" stroke-width="2.5"/>
-            <path d="M96 126C96 118 144 118 144 126V146C144 158 132 166 120 166C108 166 96 158 96 146V126Z" fill="#FFF3BF" stroke="#17140d" stroke-width="2.5"/>
-            <polygon points="110,125 130,125 120,137" fill="#17140d"/>
-            <path d="M120 137V147M108 151C113 156 118 154 120 147C122 154 127 156 132 151" stroke="#17140d" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M74 176L120 198L166 176" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-
-          <div>
-            <div style="font-size:17px; font-weight:900; letter-spacing:0.4px;">CYBER-LION #0001</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:2px;">BNB Chain × OpenSea Allowlist Pass</div>
+          <img
+            src="lion.jpg"
+            alt="Genesis Pride #0001 Cyber-Lion"
+            class="showcase-img"
+            onerror="this.onerror=null; this.src='./lion.jpg';"
+          />
+          <div class="showcase-overlay">
+            <div style="font-size:10px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
+            <div style="font-size:17px; font-weight:900; margin-top:2px;">CYBER-LION #0001</div>
           </div>
         </div>
 
@@ -305,8 +284,8 @@
         </div>
       </div>
     </div>
-                                                               </section>
-       <style>
+  </section>
+    <style>
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
     .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     .f-group { margin-bottom: 14px; }
@@ -548,8 +527,8 @@
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-                </footer>
-    <script>
+                                                                 </footer>
+                                                                   <script>
     const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
     const ADMIN_CODE = 'hexlion2026';
     let entriesCache = [];
