@@ -322,7 +322,7 @@
     .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .admin-box {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+      background: var(--panel); border: 1px solid rgba(245,183,0,0.5); border-radius: 14px; padding: 18px;
     }
     .admin-list { max-height: 220px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
     .admin-row {
@@ -411,7 +411,7 @@
           </div>
         </div>
 
-        <!-- Right Column: Waitlisted Card + Admin Tier Selector -->
+        <!-- Right Column: Waitlisted Card + Admin Tier Selector (Admin Only) -->
         <div>
           <div class="pass-preview" id="passPreviewBox">
             <div class="pass-head">
@@ -437,7 +437,7 @@
             </div>
           </div>
 
-          <div class="admin-box">
+          <div class="admin-box" id="adminBox" style="display:none;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <strong style="font-size:14px;">Admin Tier Selector (GTD / FCFS / Public)</strong>
               <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet()">Sync Sheet</button>
@@ -468,7 +468,7 @@
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="foot-links">
         <a href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB on X</a>
-        <a href="javascript:void(0)" onclick="exportCsv()">Export Data (CSV)</a>
+        <a href="javascript:void(0)" id="adminCsvLink" style="display:none;" onclick="exportCsv()">Export Data (CSV)</a>
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
@@ -781,15 +781,34 @@
       a.click();
     }
 
+    function unlockAdminBox() {
+      sessionStorage.setItem('hexlion_admin_unlocked', '1');
+      document.getElementById('adminBox').style.display = 'block';
+      document.getElementById('adminCsvLink').style.display = 'inline';
+      syncFromSheet();
+      document.getElementById('adminBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
     function focusAdmin() {
-      document.getElementById('adminEntrySelect').scrollIntoView({ behavior: 'smooth' });
+      const unlocked = isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1';
+      if (unlocked) {
+        unlockAdminBox();
+        return;
+      }
+      const pin = prompt('Enter HexLion Admin PIN:');
+      if (pin === ADMIN_CODE) {
+        unlockAdminBox();
+      } else if (pin !== null) {
+        alert('Incorrect Admin PIN.');
+      }
     }
 
     document.getElementById('wlHandle').addEventListener('input', updateTaskPreview);
     document.getElementById('wlWallet').addEventListener('input', updateTaskPreview);
 
-    if (isAdminQuery) {
-      setTimeout(focusAdmin, 400);
+    if (isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1') {
+      document.getElementById('adminBox').style.display = 'block';
+      document.getElementById('adminCsvLink').style.display = 'inline';
     }
 
     updateTaskPreview();
