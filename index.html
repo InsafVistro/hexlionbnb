@@ -105,8 +105,7 @@
     .msg { margin-top: 10px; font-size: 0.84rem; min-height: 20px; }
     .msg.ok { color: var(--ok); }
     .msg.err { color: var(--err); }
-    .pass-card { background: linear-gradient(145deg, #17171d, #0b0b0e); border: 1px solid var(--border-gold); border-radius: 18px; padding: 20px; transition: box-shadow 0.25s ease; }
-    .pass-card.highlight { box-shadow: 0 0 0 2px var(--gold), 0 18px 44px rgba(245,197,66,0.2); }
+    .pass-card { background: linear-gradient(145deg, #17171d, #0b0b0e); border: 1px solid var(--border-gold); border-radius: 18px; padding: 20px; }
     .pass-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--gold); padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
     .elig-badge { padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--border-gold); color: var(--gold); font-size: 0.72rem; }
     .pass-body { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
@@ -124,6 +123,18 @@
     .entry-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
     .entry-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 0.8rem; }
     .safety-note { margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(0,0,0,0.78); backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 460px; background: #131318;
+      border: 1px solid var(--border-gold); border-radius: 20px; padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.85rem; }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .footer-links { display: flex; gap: 18px; align-items: center; }
@@ -153,7 +164,7 @@
         <div>
           <div class="eyebrow">BNB Chain • OpenSea</div>
           <h1>A NEW BREED.<br />A NEW PRIDE.</h1>
-          <p>2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea. Complete tasks, earn Pride Points with referrals and X shares, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.</p>
+          <p>2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea. Complete tasks, earn Pride Points with referrals, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.</p>
           <div class="hero-cta">
             <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
             <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Follow on X</a>
@@ -196,38 +207,38 @@
         <div class="sec-head">
           <div class="sec-tag">02 / Holder Utility &amp; Pride Points</div>
           <h2>BUILT FOR THE PRIDE</h2>
-          <p class="sec-desc">Every HexLion serves as your digital identity—while Pride Points reward top referrers, X sharers, and active members.</p>
+          <p class="sec-desc">Every HexLion serves as your digital identity—while Pride Points reward top referrers and active community members.</p>
         </div>
         <div class="grid-2">
-          <div class="card"><div class="card-top"><span class="pill">Utility 01</span></div><h3>Pride Points &amp; Referral Rewards</h3><p>Earn Pride Points for tasks (+25 each), sharing your card on X (+30), and inviting friends (+50 per referral). Higher Pride Points boost priority for GTD/FCFS spots, leaderboard perks, and future ecosystem drops.</p></div>
+          <div class="card"><div class="card-top"><span class="pill">Utility 01</span></div><h3>Pride Points &amp; Referral Rewards</h3><p>Earn Pride Points for completing tasks and inviting friends via your referral link. Higher Pride Points boost priority for GTD/FCFS spots, leaderboard perks, and future ecosystem drops.</p></div>
           <div class="card"><div class="card-top"><span class="pill">Utility 02</span></div><h3>Partner Allowlists &amp; Collab Hub</h3><p>Priority access to WL spots, free-mint allocations, and curated collaborations across BNB Chain and EVM projects.</p></div>
           <div class="card"><div class="card-top"><span class="pill">Utility 03</span></div><h3>Private Pride Alpha &amp; Community</h3><p>Access to holder-only channels, market calls, mint alerts, and community voting on upcoming drops.</p></div>
           <div class="card"><div class="card-top"><span class="pill">Utility 04</span></div><h3>Future Drops &amp; Creator Grants</h3><p>Priority access to future seasonal expansions, companion drops, and community grants for raiders, artists, and builders.</p></div>
         </div>
       </div>
     </section>
-
-    <section id="roadmap">
+        <section id="roadmap">
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">03 / Execution Plan</div>
           <h2>ROADMAP</h2>
-          <p class="sec-desc">Milestones covering waitlist tasks, Pride Points referrals &amp; X shares, eligibility tiers, and BNB Chain × OpenSea launch.</p>
+          <p class="sec-desc">Milestones covering waitlist tasks, Pride Points referrals, eligibility tiers, and BNB Chain × OpenSea launch.</p>
         </div>
         <div class="grid-2">
-          <div class="card"><div class="card-top"><span class="pill">01</span></div><h3>Pride Awakening, Tasks &amp; Pride Points</h3><p>Website &amp; Waitlisted Card launch, task completion, X card sharing, referral tracking, Pride Points growth, and initial GTD campaigns &amp; collabs.</p><span class="status-tag">Live Now</span></div>
+          <div class="card"><div class="card-top"><span class="pill">01</span></div><h3>Pride Awakening, Tasks &amp; Pride Points</h3><p>Website &amp; Waitlisted Card launch, task completion, referral tracking, Pride Points growth, and initial GTD campaigns &amp; collabs.</p><span class="status-tag">Live Now</span></div>
           <div class="card"><div class="card-top"><span class="pill">02</span></div><h3>Tier Selection &amp; BNB Chain × OpenSea Mint</h3><p>Final GTD, FCFS, and Public tier eligibility on cards &amp; checker, top Pride Points perks, and 2,222 Free Mint on OpenSea.</p><span class="status-tag">Upcoming</span></div>
           <div class="card"><div class="card-top"><span class="pill">03</span></div><h3>Holder Verification &amp; Collab Flow</h3><p>Holder role activation, weekly partner WL raffles, Pride Points utility expansion, raid rewards, and secondary momentum.</p><span class="status-tag">Post-Mint</span></div>
           <div class="card"><div class="card-top"><span class="pill">04</span></div><h3>Pride Expansion</h3><p>Full-body 3D reveals, ecosystem partnerships on BNB Chain, Pride Points redemptions, and holder-voted next-chapter utility.</p><span class="status-tag">Phase 04</span></div>
         </div>
       </div>
-  </section>
-      <section id="waitlist">
+    </section>
+
+    <section id="waitlist">
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">04 / Waitlist Pass, Referrals &amp; Eligibility</div>
           <h2>CLAIM YOUR WAITLISTED CARD.</h2>
-          <p class="sec-desc">Complete tasks, submit your X handle and EVM wallet, get your referral link, share on X for extra Pride Points, and check GTD, FCFS, or Public status.</p>
+          <p class="sec-desc">Complete tasks, submit your X handle and EVM wallet, get your referral link, share on X with your card, and check GTD, FCFS, or Public status.</p>
         </div>
         <div class="portal-grid">
           <div>
@@ -276,19 +287,19 @@
                 </div>
               </div>
               <div class="ref-box">
-                <div class="ref-label">Your Referral Link (+50 Pride Points per referral)</div>
+                <div class="ref-label">Invite Your Friends (+50 Pride Points per referral)</div>
                 <div class="ref-link" id="refLinkText">https://hexlionbnb.vercel.app/?ref=HEXLION</div>
               </div>
               <div class="pass-actions">
                 <button type="button" id="downloadCardBtn" class="btn btn-primary btn-sm">Download Card (PNG)</button>
-                <button type="button" id="shareXBtn" class="btn btn-ghost btn-sm">Share on X (+30 PTS)</button>
-                <button type="button" id="copyRefBtn" class="btn btn-ghost btn-sm">Copy Ref Link</button>
+                <a id="shareXBtn" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Share Card on X</a>
+                <button type="button" id="copyRefBtn" class="btn btn-ghost btn-sm">Invite Friends (Copy Link)</button>
               </div>
               <div id="cardMsg" class="msg"></div>
             </div>
 
-            <div class="admin-box">
-              <div style="font-weight:800; font-size:0.95rem;">Project Tier Selector (GTD / FCFS / Public)</div>
+            <div class="admin-box" id="adminPanel" style="display:none;">
+              <div style="font-weight:800; font-size:0.95rem;">Admin Tier Selector (GTD / FCFS / Public)</div>
               <div class="checker-row">
                 <select id="adminEntrySelect"><option value="">-- Select entry --</option></select>
                 <select id="adminTierSelect">
@@ -308,12 +319,39 @@
     </section>
   </main>
 
-  <footer>
+  <div class="modal-backdrop" id="miniCardModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span style="font-weight:800; color:var(--gold); font-size:0.9rem;" id="modalTitle">YOUR WAITLISTED CARD</span>
+        <button type="button" id="closeModalBtn" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <div class="pass-body">
+        <img src="./lion.jpg" alt="HexLion Mini Pass Avatar" class="pass-avatar" onerror="this.style.display='none';" />
+        <div>
+          <div class="pass-handle" id="mHandle">@YourXHandle</div>
+          <div class="pass-wallet" id="mWallet">0x0000...0000</div>
+          <div class="pass-meta" id="mMeta">PENDING TIER • 0 PRIDE PTS • 0 REFS</div>
+        </div>
+      </div>
+      <div class="ref-box">
+        <div class="ref-label">Invite Your Friends (+50 Pride Points each)</div>
+        <div class="ref-link" id="mRefLink">https://hexlionbnb.vercel.app/?ref=HEXLION</div>
+      </div>
+      <div class="pass-actions">
+        <a id="mShareX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Share Card on X</a>
+        <button type="button" id="mCopyRef" class="btn btn-ghost btn-sm">Invite Friends (Copy)</button>
+        <button type="button" id="mDownload" class="btn btn-ghost btn-sm">Download PNG</button>
+      </div>
+      <div id="mMsg" class="msg"></div>
+    </div>
+            </div>
+              <footer>
     <div class="container footer-inner">
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="footer-links">
         <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener noreferrer">@HexLionBNB on X</a>
         <button type="button" id="exportCsvBtn" class="link-btn">Export Data (CSV)</button>
+        <button type="button" id="adminUnlockBtn" class="link-btn">Admin</button>
       </div>
     </div>
   </footer>
@@ -322,6 +360,7 @@
 
   <script>
     const STORAGE_KEY = 'hexlion_waitlist_v4';
+    const ADMIN_KEY = 'hexlion2026';
     const BASE_URL = window.location.origin + window.location.pathname;
     const loadEntries = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } };
     const saveEntries = (list) => localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
@@ -330,25 +369,62 @@
     const fmtId = (n) => 'HL-' + String(n).padStart(4, '0');
     const getRef = () => (new URLSearchParams(window.location.search).get('ref') || '').trim().replace(/^@+/, '');
 
-    let currentPass = {
-      id: 'HL-0001', handle: '@YourXHandle', wallet: '0x0000...0000',
-      tier: 'PENDING TIER', points: 0, referrals: 0, tasksDone: 0, sharedOnX: false, isReal: false
-    };
+    let currentPass = { id: 'HL-0001', handle: '@YourXHandle', wallet: '0x0000...0000', tier: 'PENDING TIER', points: 0, referrals: 0, tasksDone: 0 };
 
-    function renderPass(e, highlight = false) {
-      currentPass = e;
-      const code = e.handle.replace(/^@+/, '') || e.id;
-      document.getElementById('cardHandle').textContent = e.handle;
-      document.getElementById('cardWallet').textContent = e.wallet;
-      document.getElementById('cardMeta').textContent = `PASS #${e.id} • ${e.points} PRIDE PTS • ${e.referrals} REFS • ${e.tasksDone}/3 TASKS`;
-      document.getElementById('passStatusBadge').textContent = e.tier;
-      document.getElementById('refLinkText').textContent = `${BASE_URL}?ref=${encodeURIComponent(code)}`;
-      const cardEl = document.getElementById('passPreview');
-      if (highlight) {
-        cardEl.classList.add('highlight');
-        setTimeout(() => cardEl.classList.remove('highlight'), 1400);
+    function checkAdminAccess() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('admin') === ADMIN_KEY || sessionStorage.getItem('hl_admin_ok') === '1') {
+        sessionStorage.setItem('hl_admin_ok', '1');
+        document.getElementById('adminPanel').style.display = 'block';
       }
     }
+
+    document.getElementById('adminUnlockBtn').addEventListener('click', () => {
+      const pin = prompt('Enter Admin Key:');
+      if (pin === ADMIN_KEY) {
+        sessionStorage.setItem('hl_admin_ok', '1');
+        document.getElementById('adminPanel').style.display = 'block';
+      } else if (pin !== null) {
+        alert('Invalid Admin Key.');
+      }
+    });
+
+    function buildShareUrl(e) {
+      const code = e.handle.replace(/^@+/, '') || e.id;
+      const refUrl = `${BASE_URL}?ref=${encodeURIComponent(code)}`;
+      const msg = `Just claimed my @HexLionBNB (${e.id}) Waitlisted Card!\n2,222 3D Cyber-Lions on BNB Chain × OpenSea (Free Mint).\nStatus: ${e.tier} | Pride Points: ${e.points}\nInvite link (+50 Pride Points): ${refUrl}\n#HexLion #BNBChain #OpenSea`;
+      return 'https://x.com/intent/tweet?text=' + encodeURIComponent(msg);
+    }
+
+    function renderPass(e) {
+      currentPass = e;
+      const code = e.handle.replace(/^@+/, '') || e.id;
+      const refUrl = `${BASE_URL}?ref=${encodeURIComponent(code)}`;
+      const metaText = `PASS #${e.id} • ${e.points} PRIDE PTS • ${e.referrals} REFS • ${e.tasksDone}/3 TASKS`;
+
+      document.getElementById('cardHandle').textContent = e.handle;
+      document.getElementById('cardWallet').textContent = e.wallet;
+      document.getElementById('cardMeta').textContent = metaText;
+      document.getElementById('passStatusBadge').textContent = e.tier;
+      document.getElementById('refLinkText').textContent = refUrl;
+      document.getElementById('shareXBtn').href = buildShareUrl(e);
+
+      document.getElementById('mHandle').textContent = e.handle;
+      document.getElementById('mWallet').textContent = e.wallet;
+      document.getElementById('mMeta').textContent = `${e.tier} • ${e.points} PRIDE PTS • ${e.referrals} REFS`;
+      document.getElementById('mRefLink').textContent = refUrl;
+      document.getElementById('mShareX').href = buildShareUrl(e);
+    }
+
+    function openMiniCard(titleText) {
+      document.getElementById('modalTitle').textContent = titleText;
+      document.getElementById('mMsg').textContent = '';
+      document.getElementById('miniCardModal').classList.add('open');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('miniCardModal').classList.remove('open');
+    });
 
     function refreshAdminUI() {
       const list = loadEntries(), sel = document.getElementById('adminEntrySelect'), box = document.getElementById('entryList'), prev = sel.value;
@@ -379,33 +455,22 @@
       const tasksDone = cbs.filter((c) => c.checked).length;
       const taskPts = cbs.reduce((s, c) => s + (c.checked ? Number(c.dataset.pts || 0) : 0), 0);
       if (!handle || handle.length < 2) { formMsg.classList.add('err'); formMsg.textContent = 'Enter a valid X username.'; return; }
-      if (!isEvm(wallet)) { formMsg.classList.add('err'); formMsg.textContent = 'Enter a valid EVM wallet address (0x + 40 hex chars).'; return; }
-
+      if (!isEvm(wallet)) { formMsg.classList.add('err'); formMsg.textContent = 'Enter a valid EVM wallet address (0x...).'; return; }
       const list = loadEntries();
       const ex = list.find((i) => i.wallet.toLowerCase() === wallet.toLowerCase() || i.handle.toLowerCase() === handle.toLowerCase());
       if (ex) {
         ex.tasksDone = Math.max(ex.tasksDone || 0, tasksDone);
-        const shareBonus = ex.sharedOnX ? 30 : 0;
-        const refBonus = (ex.referrals || 0) * 50;
-        ex.points = Math.max(ex.points || 0, taskPts + shareBonus + refBonus);
-        ex.isReal = true;
-        saveEntries(list); renderPass(ex, true); refreshAdminUI();
-        document.getElementById('checkInput').value = ex.wallet;
-        formMsg.classList.add('ok'); formMsg.textContent = `Waitlisted Card updated (${ex.id} • ${ex.tier}). Share on X below for +30 PTS!`; return;
+        ex.points = Math.max(ex.points || 0, taskPts + (ex.referrals || 0) * 50);
+        saveEntries(list); renderPass(ex); refreshAdminUI();
+        formMsg.classList.add('ok'); formMsg.textContent = `Updated ${ex.id} (${ex.tier}).`;
+        openMiniCard('WAITLISTED PASS UPDATED');
+        return;
       }
-
       const refBy = creditRef(handle), fresh = loadEntries();
-      const entry = {
-        id: fmtId(fresh.length + 1), handle, wallet, tier: 'PENDING TIER',
-        points: taskPts, referrals: 0, tasksDone, sharedOnX: false, isReal: true,
-        referredBy: refBy || '', createdAt: new Date().toISOString()
-      };
-      fresh.push(entry); saveEntries(fresh); renderPass(entry, true); refreshAdminUI();
-      document.getElementById('checkInput').value = entry.wallet;
-      formMsg.classList.add('ok');
-      formMsg.textContent = refBy
-        ? `Waitlisted! Card #${entry.id} ready (+50 PTS sent to ${refBy}). Share on X below for +30 PTS!`
-        : `Waitlisted! Card #${entry.id} ready (${entry.points} PTS). Share on X below for +30 PTS!`;
+      const entry = { id: fmtId(fresh.length + 1), handle, wallet, tier: 'PENDING TIER', points: taskPts, referrals: 0, tasksDone, referredBy: refBy || '', createdAt: new Date().toISOString() };
+      fresh.push(entry); saveEntries(fresh); renderPass(entry); refreshAdminUI();
+      formMsg.classList.add('ok'); formMsg.textContent = refBy ? `Waitlisted! Pass #${entry.id} (+50 pts to ${refBy}).` : `Waitlisted! Pass #${entry.id} (${entry.points} Pride Points).`;
+      openMiniCard('YOU ARE WAITLISTED!');
     });
 
     document.getElementById('checkBtn').addEventListener('click', () => {
@@ -413,49 +478,31 @@
       if (!q) { msg.classList.add('err'); msg.textContent = 'Enter a 0x address or @handle.'; return; }
       const clean = q.replace(/^@+/, ''), match = loadEntries().find((i) => i.wallet.toLowerCase() === q || i.handle.toLowerCase().replace(/^@+/, '') === clean);
       if (match) {
-        renderPass({ ...match, isReal: true }, true);
-        msg.classList.add('ok'); msg.textContent = `${match.handle} (${match.id}): ${match.tier} • ${match.points} Pride Points.`;
+        renderPass(match);
+        msg.classList.add('ok');
+        msg.textContent = `${match.handle} (${match.id}): ${match.tier} • ${match.points} Pride Points.`;
+        openMiniCard('ELIGIBILITY & STATUS PASS');
       } else {
-        msg.classList.add('err'); msg.textContent = 'Not found in waitlist yet. Join above first.';
+        msg.classList.add('err');
+        msg.textContent = 'Not found in waitlist.';
       }
     });
 
-    document.getElementById('shareXBtn').addEventListener('click', () => {
-      const code = currentPass.handle.replace(/^@+/, '') || currentPass.id;
-      const refUrl = `${BASE_URL}?ref=${encodeURIComponent(code)}`;
-      if (currentPass.isReal && !currentPass.sharedOnX) {
-        const list = loadEntries();
-        const item = list.find((u) => u.id === currentPass.id);
-        if (item) {
-          item.sharedOnX = true;
-          item.points = (item.points || 0) + 30;
-          saveEntries(list);
-          renderPass({ ...item, isReal: true }, true);
-          refreshAdminUI();
-          cardMsg.className = 'msg ok';
-          cardMsg.textContent = '+30 Pride Points added for sharing on X! Attach your downloaded card PNG to the tweet.';
-        }
+    async function copyInvite() {
+      const text = document.getElementById('refLinkText').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        cardMsg.className = 'msg ok'; cardMsg.textContent = 'Referral link copied.';
+        document.getElementById('mMsg').className = 'msg ok'; document.getElementById('mMsg').textContent = 'Referral link copied! Share with friends for +50 Pride Points.';
+      } catch {
+        cardMsg.className = 'msg err'; cardMsg.textContent = 'Copy failed.';
       }
-      const tweet = `Just claimed my @HexLionBNB (${currentPass.id}) Waitlisted Card!\n2,222 3D Cyber-Lions on BNB Chain × OpenSea (Free Mint).\nStatus: ${currentPass.tier} | Pride Points: ${currentPass.points}\nJoin via my ref: ${refUrl}\n#HexLion #BNBChain #OpenSea`;
-      window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(tweet), '_blank', 'noopener,noreferrer');
-    });
-
-    document.getElementById('copyRefBtn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(document.getElementById('refLinkText').textContent); cardMsg.className = 'msg ok'; cardMsg.textContent = 'Referral link copied.'; }
-      catch { cardMsg.className = 'msg err'; cardMsg.textContent = 'Copy failed.'; }
-    });
-
-    function drawBox(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
     }
 
-    document.getElementById('downloadCardBtn').addEventListener('click', () => {
+    document.getElementById('copyRefBtn').addEventListener('click', copyInvite);
+    document.getElementById('mCopyRef').addEventListener('click', copyInvite);
+
+    function downloadCardPng() {
       const c = document.getElementById('passCanvas'), ctx = c.getContext('2d');
       ctx.fillStyle = '#0c0c10'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.strokeStyle = '#f5c542'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
@@ -470,30 +517,33 @@
       ctx.fillStyle = '#9a9aa8'; ctx.font = '500 20px Inter, sans-serif'; ctx.fillText('hexlionbnb.vercel.app • @HexLionBNB', 70, 540);
       const img = document.getElementById('heroLionImg');
       if (img && img.complete && img.naturalWidth > 0) {
-        ctx.save(); drawBox(ctx, 745, 165, 245, 245, 24); ctx.clip(); ctx.drawImage(img, 745, 165, 245, 245); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.roundRect(745, 165, 245, 245, 24); ctx.clip(); ctx.drawImage(img, 745, 165, 245, 245); ctx.restore();
       }
       const a = document.createElement('a'); a.download = `HexLion-Card-${currentPass.id}.png`; a.href = c.toDataURL('image/png'); a.click();
       cardMsg.className = 'msg ok'; cardMsg.textContent = 'Card PNG downloaded.';
-    });
+      document.getElementById('mMsg').className = 'msg ok'; document.getElementById('mMsg').textContent = 'Card PNG downloaded.';
+    }
+
+    document.getElementById('downloadCardBtn').addEventListener('click', downloadCardPng);
+    document.getElementById('mDownload').addEventListener('click', downloadCardPng);
 
     document.getElementById('saveTierBtn').addEventListener('click', () => {
       const id = document.getElementById('adminEntrySelect').value, tier = document.getElementById('adminTierSelect').value, msg = document.getElementById('adminMsg'); msg.className = 'msg';
       if (!id) { msg.classList.add('err'); msg.textContent = 'Select an entry first.'; return; }
       const list = loadEntries(), u = list.find((x) => x.id === id); if (!u) return;
-      u.tier = tier; saveEntries(list); refreshAdminUI();
-      if (currentPass.id === u.id) renderPass({ ...u, isReal: true }, true);
+      u.tier = tier; saveEntries(list); refreshAdminUI(); if (currentPass.id === u.id) renderPass(u);
       msg.classList.add('ok'); msg.textContent = `Updated ${u.handle} -> ${tier}.`;
     });
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
       const list = loadEntries(); if (!list.length) { alert('No entries yet.'); return; }
-      const rows = ['Pass ID,X Handle,EVM Wallet,Eligibility Tier,Pride Points,Referrals,Tasks Done,Shared On X,Referred By,Created At'];
-      list.forEach((r) => rows.push(`${r.id},"${r.handle}","${r.wallet}","${r.tier}",${r.points},${r.referrals},${r.tasksDone},${r.sharedOnX ? 'Yes' : 'No'},"${r.referredBy || ''}",${r.createdAt}`));
+      const rows = ['Pass ID,X Handle,EVM Wallet,Eligibility Tier,Pride Points,Referrals,Tasks Done,Referred By,Created At'];
+      list.forEach((r) => rows.push(`${r.id},"${r.handle}","${r.wallet}","${r.tier}",${r.points},${r.referrals},${r.tasksDone},"${r.referredBy || ''}",${r.createdAt}`));
       const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = 'hexlion-waitlist-data.csv'; a.click(); URL.revokeObjectURL(url);
     });
 
-    refreshAdminUI(); renderPass(currentPass);
+    checkAdminAccess(); refreshAdminUI(); renderPass(currentPass);
   </script>
 </body>
 </html>
