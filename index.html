@@ -178,6 +178,7 @@
       <div class="showcase-frame">
         <div class="showcase-art">
           <img
+            id="genesisLionImg"
             src="lion.jpg"
             alt="Genesis Pride #0001 Cyber-Lion"
             class="showcase-img"
@@ -527,8 +528,8 @@
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-                                                                 </footer>
-                                                                   <script>
+  </footer>
+    <script>
     const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
     const ADMIN_CODE = 'hexlion2026';
     let entriesCache = [];
@@ -573,12 +574,13 @@
     function findRankForEntry(walletOrHandle) {
       const q = String(walletOrHandle || '').trim().toLowerCase();
       if (!q) return '—';
+      const cleanQ = q.replace(/^@+/, '');
       const ranked = getRankedEntries();
-      const hit = ranked.find(r =>
-        String(r.wallet || '').toLowerCase() === q ||
-        String(r.handle || '').toLowerCase() === q ||
-        String(r.handle || '').toLowerCase() === '@' + q.replace(/^@+/, '')
-      );
+      const hit = ranked.find(r => {
+        const w = String(r.wallet || '').trim().toLowerCase();
+        const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
+        return w === q || h === cleanQ;
+      });
       return hit ? hit.rank : '—';
     }
 
@@ -626,14 +628,14 @@
 
     function renderRankTable() {
       const tbody = document.getElementById('rankTableBody');
-      const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase();
+      const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase().replace(/^@+/, '');
       const ranked = getRankedEntries();
 
       document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants`;
 
       const filtered = query
         ? ranked.filter(r =>
-            String(r.handle || '').toLowerCase().includes(query) ||
+            String(r.handle || '').toLowerCase().replace(/^@+/, '').includes(query) ||
             String(r.wallet || '').toLowerCase().includes(query) ||
             String(r.id || '').toLowerCase().includes(query)
           )
@@ -855,37 +857,55 @@
 
     function downloadPassCard() {
       const canvas = document.createElement('canvas');
-      canvas.width = 900;
-      canvas.height = 500;
+      canvas.width = 960;
+      canvas.height = 520;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#0d0b07';
-      ctx.fillRect(0, 0, 900, 500);
+      ctx.fillRect(0, 0, 960, 520);
       ctx.strokeStyle = '#f5b700';
       ctx.lineWidth = 4;
-      ctx.strokeRect(20, 20, 860, 460);
+      ctx.strokeRect(20, 20, 920, 480);
 
-      ctx.fillStyle = '#f5b700';
-      ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (2,222 FREE MINT)', 50, 75);
+      const drawTextAndSave = (imgEl) => {
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(690, 65, 210, 230, 16);
+          ctx.clip();
+          ctx.drawImage(imgEl, 690, 65, 210, 230);
+          ctx.restore();
+        }
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 38px sans-serif';
-      ctx.fillText(document.getElementById('cardHandle').textContent, 50, 155);
+        ctx.fillStyle = '#f5b700';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (2,222 FREE MINT)', 50, 75);
 
-      ctx.fillStyle = '#b8b09c';
-      ctx.font = '22px monospace';
-      ctx.fillText(currentCardEntry ? currentCardEntry.wallet : document.getElementById('cardWallet').textContent, 50, 205);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px sans-serif';
+        ctx.fillText(document.getElementById('cardHandle').textContent, 50, 155);
 
-      ctx.fillStyle = '#f5b700';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(document.getElementById('cardStats').textContent, 50, 275);
-      ctx.fillText('TIER: ' + document.getElementById('cardTierBadge').textContent, 50, 325);
+        ctx.fillStyle = '#b8b09c';
+        ctx.font = '22px monospace';
+        ctx.fillText(currentCardEntry ? currentCardEntry.wallet : document.getElementById('cardWallet').textContent, 50, 205);
 
-      const link = document.createElement('a');
-      link.download = 'hexlion-waitlist-card.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+        ctx.fillStyle = '#f5b700';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(document.getElementById('cardStats').textContent, 50, 275);
+        ctx.fillText('TIER: ' + document.getElementById('cardTierBadge').textContent, 50, 325);
+
+        ctx.fillStyle = '#a69e8a';
+        ctx.font = '16px sans-serif';
+        ctx.fillText(document.getElementById('cardRefLink').textContent, 50, 445);
+
+        const link = document.createElement('a');
+        link.download = 'hexlion-waitlist-card.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      const lionImg = document.getElementById('genesisLionImg');
+      drawTextAndSave(lionImg);
     }
 
     function shareCardOnX() {
