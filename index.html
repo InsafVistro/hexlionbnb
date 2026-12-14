@@ -125,7 +125,7 @@
     .box h3 { font-size: 16px; margin-bottom: 6px; }
     .box p { font-size: 13px; color: var(--muted); }
 
-    /* Waitlist, Card, Collab & Admin */
+    /* Waitlist, Card, Collab & Ranks */
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
     .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     .f-group { margin-bottom: 14px; }
@@ -220,15 +220,6 @@
       font-weight: 800; font-size: 12px;
     }
 
-    .admin-box {
-      background: var(--panel); border: 1px solid rgba(245,183,0,0.65); border-radius: 14px; padding: 18px;
-      margin-top: 14px;
-    }
-    .admin-list { max-height: 240px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
-    .admin-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
     .toast {
       margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
     }
@@ -427,40 +418,12 @@
             </div>
           </div>
 
-          <!-- Separate Collab CM Option Below Waitlisted Card -->
           <div class="collab-subcard">
             <div>
               <b>Partnership &amp; Collab Inquiries</b>
               <span>Contact our CM @Hexlion_cm on Telegram</span>
             </div>
             <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank">Collab CM (@Hexlion_cm)</a>
-          </div>
-
-          <!-- Admin User Selection & Tier Box -->
-          <div class="admin-box" id="adminBox" style="display:none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-              <strong style="font-size:14px; color:var(--gold);">Admin: Select Waitlisted User &amp; Tier</strong>
-              <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet(true)">Sync Sheet</button>
-            </div>
-            <div class="f-group" style="margin-bottom:10px;">
-              <label for="adminSearchInput">Filter Users by @Handle or 0x Wallet</label>
-              <input id="adminSearchInput" class="f-input" type="text" placeholder="Search applicant in admin list..." oninput="populateAdminDropdown(); renderAdminList();" />
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <select id="adminEntrySelect" class="f-select" style="flex:1; min-width:170px;">
-                <option value="">-- Select waitlisted user --</option>
-              </select>
-              <select id="adminTierSelect" class="f-select" style="width:120px;">
-                <option value="GTD">GTD</option>
-                <option value="FCFS">FCFS</option>
-                <option value="Public">Public</option>
-              </select>
-              <button class="btn" style="padding:10px 14px;" onclick="applyAdminTier()">Set Tier</button>
-            </div>
-            <div id="adminToast"></div>
-            <div class="admin-list" id="adminEntriesList">
-              <div style="color:var(--muted);">Loading waitlisted users...</div>
-            </div>
           </div>
         </div>
       </div>
@@ -537,7 +500,7 @@
               </tr>
             </thead>
             <tbody id="rankTableBody">
-              <tr><td colspan="5" style="color:var(--muted);">Checking live applicants...</td></tr>
+              <tr><td colspan="5" style="color:var(--muted);">Loading live applicants...</td></tr>
             </tbody>
           </table>
         </div>
@@ -550,22 +513,34 @@
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="foot-links">
         <a href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB on X</a>
-        <a href="javascript:void(0)" id="adminCsvLink" style="display:none;" onclick="exportCsv()">Export Data (CSV)</a>
-        <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-  </footer>
-    <script>
+                                                             </footer>
+                                                               <script>
     const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
-    const ADMIN_CODE = 'hexlion2026';
+    const LOCAL_CACHE_KEY = 'hexlion_entries_mirror_v1';
     const TOP_REFERRAL_GTD_LIMIT = 250;
-    let entriesCache = [];
+    let entriesCache = loadLocalMirror();
     let currentCardEntry = null;
-    let sheetSyncStatus = 'loading';
 
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
-    const isAdminQuery = urlParams.get('admin') === ADMIN_CODE;
+
+    function loadLocalMirror() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalMirror(list) {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
 
     function pickField(row, keys) {
       if (!row || typeof row !== 'object') return '';
@@ -580,6 +555,11 @@
         }
       }
       return '';
+    }
+
+    function normHandle(raw) {
+      const s = String(raw || '').trim().replace(/^@+/, '');
+      return s ? '@' + s : '';
     }
 
     function normalizeSheetRow(raw, idx) {
@@ -606,11 +586,6 @@
         referredBy,
         createdAt
       };
-    }
-
-    function normHandle(raw) {
-      const s = String(raw || '').trim().replace(/^@+/, '');
-      return s ? '@' + s : '';
     }
 
     function shortWallet(w) {
@@ -769,8 +744,6 @@
       if (!filtered.length) {
         if (query) {
           tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicant found for your search.</td></tr>';
-        } else if (sheetSyncStatus === 'error') {
-          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--red);">Could not load sheet ranks right now. Tap Refresh Ranks or check SheetDB API access.</td></tr>';
         } else {
           tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">0 applicants joined yet. Submit your wallet above to claim Rank #1!</td></tr>';
         }
@@ -793,28 +766,21 @@
       }).join('');
     }
 
-    function getFilteredAdminEntries() {
-      const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase().replace(/^@+/, '');
-      if (!q) return entriesCache;
-      return entriesCache.filter(r =>
-        String(r.handle || '').toLowerCase().replace(/^@+/, '').includes(q) ||
-        String(r.wallet || '').toLowerCase().includes(q) ||
-        String(r.id || '').toLowerCase().includes(q)
-      );
-    }
-
     async function syncFromSheet(showFeedback = false) {
       try {
-        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6500);
+        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`, { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(timer);
         if (!res.ok) throw new Error('SheetDB GET failed');
         const data = await res.json();
         const rows = Array.isArray(data) ? data : [];
-        entriesCache = rows
+        const normalized = rows
           .map((r, i) => normalizeSheetRow(r, i))
           .filter(r => r.wallet || r.handle);
-        sheetSyncStatus = 'ok';
-        populateAdminDropdown();
-        renderAdminList();
+
+        entriesCache = normalized;
+        saveLocalMirror(entriesCache);
         renderRankTable();
 
         const lastWallet = localStorage.getItem('hexlion_last_wallet');
@@ -826,61 +792,9 @@
           document.getElementById('totalApplicantsBadge').textContent = `${entriesCache.length} Applicants • Synced`;
         }
       } catch (err) {
-        console.error('Sheet sync error:', err);
-        sheetSyncStatus = 'error';
-        populateAdminDropdown();
-        renderAdminList();
+        console.warn('Sheet sync fallback to local cache:', err);
         renderRankTable();
       }
-    }
-
-    function populateAdminDropdown() {
-      const sel = document.getElementById('adminEntrySelect');
-      if (!sel) return;
-      const prev = sel.value;
-      const list = getFilteredAdminEntries();
-      sel.innerHTML = '<option value="">-- Select waitlisted user --</option>' + list.map(r => {
-        const tier = r.tier || 'Public';
-        return `<option value="${r.id}">${r.id} • ${r.handle || shortWallet(r.wallet)} (${tier})</option>`;
-      }).join('');
-      if (prev && list.some(x => x.id === prev)) sel.value = prev;
-    }
-
-    function selectUserInAdmin(id) {
-      const sel = document.getElementById('adminEntrySelect');
-      const target = entriesCache.find(r => r.id === id);
-      if (sel && target) {
-        sel.value = target.id;
-        const currentTier = (target.tier || 'Public');
-        if (['GTD', 'FCFS', 'Public'].includes(currentTier)) {
-          document.getElementById('adminTierSelect').value = currentTier;
-        }
-      }
-    }
-
-    function renderAdminList() {
-      const box = document.getElementById('adminEntriesList');
-      if (!box) return;
-      const list = getFilteredAdminEntries();
-      if (!list.length) {
-        box.innerHTML = `<div style="color:var(--muted);">${sheetSyncStatus === 'error' ? 'Could not load entries from SheetDB.' : 'No waitlisted users found.'}</div>`;
-        return;
-      }
-      box.innerHTML = list.slice().reverse().map(r => {
-        const t = r.tier || 'Public';
-        return `
-          <div class="admin-row">
-            <div style="cursor:pointer;" onclick="selectUserInAdmin('${r.id}')">
-              <b>${r.handle || r.id}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>
-              ${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" onclick="event.stopPropagation();" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span>
-              <button class="btn btn-ghost" style="padding:3px 8px; font-size:11px;" onclick="selectUserInAdmin('${r.id}')">Select</button>
-            </div>
-          </div>
-        `;
-      }).join('');
     }
 
     async function creditReferrerIfNeeded(newHandle) {
@@ -890,11 +804,15 @@
       const inviter = entriesCache.find(r => String(r.handle || '').toLowerCase() === refTag.toLowerCase());
       if (!inviter || !inviter.id) return;
       const nextRefs = Number(inviter.referrals || 0) + 1;
-      await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(inviter.id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: { referrals: String(nextRefs) } })
-      });
+      inviter.referrals = String(nextRefs);
+      saveLocalMirror(entriesCache);
+      try {
+        await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(inviter.id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: { referrals: String(nextRefs) } })
+        });
+      } catch (e) {}
     }
 
     async function generateWaitlistedCard() {
@@ -925,90 +843,159 @@
 
       const btn = document.getElementById('generateCardBtn');
       btn.disabled = true;
-      btn.textContent = 'Saving to Sheet...';
+      btn.textContent = 'Generating Card...';
 
+      await syncFromSheet();
+
+      const existing = entriesCache.find(r =>
+        String(r.wallet || '').toLowerCase() === wallet.toLowerCase() ||
+        String(r.handle || '').toLowerCase() === handle.toLowerCase()
+      );
+
+      if (existing) {
+        localStorage.setItem('hexlion_last_wallet', existing.wallet);
+        const rec = findRankedRecord(existing.wallet || existing.handle);
+        renderPassFromEntry(existing);
+        openMiniModal();
+        toast.innerHTML = '<div class="toast ok">Waitlisted card loaded! Status: ' + (rec ? rec.effectiveTier : (existing.tier || 'Public')) + '</div>';
+        btn.disabled = false;
+        btn.textContent = 'Generate Waitlisted Card';
+        return;
+      }
+
+      const nextNum = entriesCache.length + 1;
+      const newId = 'HL-' + String(nextNum).padStart(4, '0');
+      const newRow = {
+        id: newId,
+        handle: handle,
+        wallet: wallet,
+        proofUrl: proofUrl,
+        tier: 'Public',
+        points: '0',
+        referrals: '0',
+        tasksDone: '3',
+        referredBy: refFromUrl ? normHandle(refFromUrl) : '',
+        createdAt: new Date().toISOString()
+      };
+
+      let savedToSheet = false;
       try {
-        await syncFromSheet();
-        const existing = entriesCache.find(r =>
-          String(r.wallet || '').toLowerCase() === wallet.toLowerCase() ||
-          String(r.handle || '').toLowerCase() === handle.toLowerCase()
-        );
-
-        if (existing) {
-          localStorage.setItem('hexlion_last_wallet', existing.wallet);
-          const rec = findRankedRecord(existing.wallet || existing.handle);
-          renderPassFromEntry(existing);
-          openMiniModal();
-          toast.innerHTML = '<div class="toast ok">Waitlisted card loaded! Current status: ' + (rec ? rec.effectiveTier : (existing.tier || 'Public')) + '</div>';
-          btn.disabled = false;
-          btn.textContent = 'Generate Waitlisted Card';
-          return;
-        }
-
-        const nextNum = entriesCache.length + 1;
-        const newId = 'HL-' + String(nextNum).padStart(4, '0');
-        const newRow = {
-          id: newId,
-          handle: handle,
-          wallet: wallet,
-          proofUrl: proofUrl,
-          tier: 'Public',
-          points: '0',
-          referrals: '0',
-          tasksDone: '3',
-          referredBy: refFromUrl ? normHandle(refFromUrl) : '',
-          createdAt: new Date().toISOString()
-        };
-
         const res = await fetch(SHEETDB_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ data: [newRow] })
         });
-        if (!res.ok) throw new Error('POST failed');
-
-        await creditReferrerIfNeeded(handle);
-        localStorage.setItem('hexlion_last_wallet', wallet);
-        entriesCache.push(newRow);
-        renderPassFromEntry(newRow);
-        renderRankTable();
-        openMiniModal();
-        toast.innerHTML = '<div class="toast ok">Card generated &amp; saved to Google Sheet (Top 250 referrals lock in GTD).</div>';
-        await syncFromSheet();
+        savedToSheet = res.ok;
       } catch (err) {
-        toast.innerHTML = '<div class="toast err">Could not save to Google Sheet. Check Sheet permissions &amp; SheetDB.</div>';
+        savedToSheet = false;
       }
+
+      entriesCache.push(newRow);
+      saveLocalMirror(entriesCache);
+      await creditReferrerIfNeeded(handle);
+      localStorage.setItem('hexlion_last_wallet', wallet);
+      renderPassFromEntry(newRow);
+      renderRankTable();
+      openMiniModal();
+
+      toast.innerHTML = savedToSheet
+        ? '<div class="toast ok">Waitlisted Card generated &amp; synced to Google Sheet!</div>'
+        : '<div class="toast ok">Waitlisted Card generated! (Saved locally; verify SheetDB write permission if Sheet row is missing.)</div>';
 
       btn.disabled = false;
       btn.textContent = 'Generate Waitlisted Card';
-    }
-
-    async function applyAdminTier() {
-      const adminToast = document.getElementById('adminToast');
-      const id = document.getElementById('adminEntrySelect').value;
-      const tier = document.getElementById('adminTierSelect').value;
-
-      if (!id) {
-        adminToast.innerHTML = '<div class="toast err">Please select a waitlisted user first.</div>';
-        return;
-      }
-
-      adminToast.innerHTML = `<div class="toast ok">Updating ${id} to ${tier} in Google Sheet...</div>`;
-      try {
-        const res = await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(id)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: { tier: tier } })
-        });
-        if (!res.ok) throw new Error('PATCH failed');
-        adminToast.innerHTML = `<div class="toast ok">Updated ${id} → <b>${tier}</b> in Google Sheet!</div>`;
-        await syncFromSheet();
-      } catch (err) {
-        adminToast.innerHTML = '<div class="toast err">Failed to update tier in Google Sheet.</div>';
-      }
+      if (savedToSheet) syncFromSheet();
     }
 
     async function checkEligibility() {
       const rawQ = document.getElementById('checkQuery').value.trim().toLowerCase();
       const box = document.getElementById('checkResult');
-      
+      if (!rawQ) {
+        box.innerHTML = '<div class="toast err">Please enter a 0x wallet address or @handle.</div>';
+        return;
+      }
+
+      box.innerHTML = '<div class="toast ok">Checking status...</div>';
+      await syncFromSheet();
+
+      const cleanQ = rawQ.replace(/^@+/, '');
+      const found = entriesCache.find(r => {
+        const w = String(r.wallet || '').trim().toLowerCase();
+        const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
+        return w === rawQ || h === cleanQ;
+      });
+
+      if (found) {
+        const rec = findRankedRecord(found.wallet || found.handle);
+        const t = rec ? rec.effectiveTier : (found.tier || 'Public');
+        const rankVal = rec ? rec.rank : '—';
+        renderPassFromEntry(found);
+        box.innerHTML = `<div class="toast ok">Eligible • <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${rankVal}</b> • Tier: <b>${t}</b></div>`;
+      } else {
+        box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
+      }
+    }
+
+    function downloadPassCard() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0d0b07';
+      ctx.fillRect(0, 0, 960, 520);
+      ctx.strokeStyle = '#f5b700';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, 920, 480);
+
+      const drawTextAndSave = (imgEl) => {
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(690, 65, 210, 230, 16);
+          ctx.clip();
+          ctx.drawImage(imgEl, 690, 65, 210, 230);
+          ctx.restore();
+        }
+
+        ctx.fillStyle = '#f5b700';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (TOP 250 REFS = GTD)', 50, 75);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px sans-serif';
+        ctx.fillText(document.getElementById('cardHandle').textContent, 50, 155);
+
+        ctx.fillStyle = '#b8b09c';
+        ctx.font = '22px monospace';
+        ctx.fillText(currentCardEntry ? currentCardEntry.wallet : document.getElementById('cardWallet').textContent, 50, 205);
+
+        ctx.fillStyle = '#f5b700';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(document.getElementById('cardStats').textContent, 50, 275);
+        ctx.fillText('TIER: ' + document.getElementById('cardTierBadge').textContent, 50, 325);
+
+        ctx.fillStyle = '#a69e8a';
+        ctx.font = '16px sans-serif';
+        ctx.fillText(document.getElementById('cardRefLink').textContent, 50, 445);
+
+        const link = document.createElement('a');
+        link.download = 'hexlion-waitlist-card.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      const lionImg = document.getElementById('genesisLionImg');
+      drawTextAndSave(lionImg);
+    }
+
+    function shareCardOnX() {
+      const h = document.getElementById('cardHandle').textContent;
+      const tier = document.getElementById('cardTierBadge').textContent;
+      const ref = document.getElementById('cardRefLink').textContent;
+      const txt = encodeURIComponent(`Claimed my HexLion Waitlisted Card (${h}) — Status: ${tier}! Top 250 referrers lock in GTD on BNB Chain × OpenSea @HexLionBNB\n${ref}`);
+      window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
+    }
+
+    function copyInviteLink() {
+      const ref = document.getElement
