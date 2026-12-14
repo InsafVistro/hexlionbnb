@@ -148,10 +148,9 @@
         <a href="#phases">Mint Phases</a>
         <a href="#waitlist">Waitlist</a>
         <a href="#leaderboard">Top 250 Ranks</a>
-        <a href="https://t.me/Hexlion_cm" target="_blank">Collab CM</a>
       </div>
       <div class="nav-actions">
-        <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank">Collab (@Hexlion_cm)</a>
+        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a>
         <a class="btn" href="#waitlist">Join Waitlist</a>
       </div>
     </div>
@@ -164,12 +163,10 @@
         <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
         <p class="lead">
           The HexLion waitlist is officially LIVE. Top 250 on the referral leaderboard lock in GTD.
-          Join now, climb the ranks, claim your Waitlisted Card, and reach out to our CM
-          <a href="https://t.me/Hexlion_cm" target="_blank" style="color:var(--gold); text-decoration:underline; font-weight:700;">@Hexlion_cm</a> on Telegram for collabs.
+          Join now, climb the ranks, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
         </p>
         <div class="hero-cta">
           <a class="btn" href="#waitlist">Join Waitlist</a>
-          <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank">Collab on Telegram (@Hexlion_cm)</a>
           <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">Follow on X</a>
         </div>
         <div class="kpi-row">
@@ -270,6 +267,14 @@
     }
     .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
+    .collab-subcard {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .collab-subcard b { display: block; font-size: 13px; color: var(--text); }
+    .collab-subcard span { font-size: 12px; color: var(--muted); }
+
     /* Mini Pop-Up Page After Join */
     .mini-modal-backdrop {
       position: fixed; inset: 0; z-index: 90;
@@ -293,6 +298,14 @@
     .mini-close:hover { border-color: var(--gold); color: var(--gold); }
 
     .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .rank-summary-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .rank-stat-pill {
+      background: #0c0b08; border: 1px solid var(--line); border-radius: 9px;
+      padding: 8px 12px; font-size: 12px; color: var(--muted);
+    }
+    .rank-stat-pill b { color: var(--gold); }
     .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .rank-table-wrap { overflow-x: auto; }
     .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -416,6 +429,15 @@
             </div>
           </div>
 
+          <!-- Separate Collab CM Option Below Waitlisted Card -->
+          <div class="collab-subcard">
+            <div>
+              <b>Partnership &amp; Collab Inquiries</b>
+              <span>Contact our CM @Hexlion_cm on Telegram</span>
+            </div>
+            <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank">Collab CM (@Hexlion_cm)</a>
+          </div>
+
           <div class="admin-box" id="adminBox" style="display:none;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <strong style="font-size:14px;">Admin Tier Selector (GTD / FCFS / Public)</strong>
@@ -480,17 +502,23 @@
       <div class="sec-tag">03 / TOP 250 REFERRAL RANKS = GTD</div>
       <h2 class="sec-title">APPLICANTS &amp; REFERRAL RANKS</h2>
       <p class="sec-sub">
-        Top 250 on the referral leaderboard lock in GTD. Search your @handle or 0x wallet below to check your current rank.
+        Top 250 on the referral leaderboard lock in GTD. Search your @handle or 0x wallet below to check your rank and see who is at #1.
       </p>
 
       <div class="rank-card">
+        <div class="rank-summary-bar">
+          <div class="rank-stat-pill">Total Joined: <b id="totalJoinedStat">0</b></div>
+          <div class="rank-stat-pill">Top #1 Referrer: <b id="topReferrerStat">None yet</b></div>
+          <div class="rank-stat-pill">Your Rank: <b id="myRankStat">—</b></div>
+        </div>
+
         <div class="rank-top">
           <div style="flex:1; min-width:220px;">
             <input id="rankSearchInput" class="f-input" type="text" placeholder="Search applicant by @handle or 0x wallet..." oninput="renderRankTable()" />
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <span class="ref-badge" id="totalApplicantsBadge">0 Applicants</span>
-            <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="syncFromSheet()">Refresh Ranks</button>
+            <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="syncFromSheet(true)">Refresh Ranks</button>
           </div>
         </div>
 
@@ -506,7 +534,7 @@
               </tr>
             </thead>
             <tbody id="rankTableBody">
-              <tr><td colspan="5" style="color:var(--muted);">Loading applicants...</td></tr>
+              <tr><td colspan="5" style="color:var(--muted);">Checking live applicants...</td></tr>
             </tbody>
           </table>
         </div>
@@ -516,21 +544,21 @@
 
   <footer class="foot">
     <div class="container foot-inner">
-      <div>© 2026 HexLion. All rights reserved. • Collabs: <a href="https://t.me/Hexlion_cm" target="_blank" style="color:var(--gold); text-decoration:underline;">@Hexlion_cm (Telegram)</a></div>
+      <div>© 2026 HexLion. All rights reserved.</div>
       <div class="foot-links">
-        <a href="https://t.me/Hexlion_cm" target="_blank">Collab CM (@Hexlion_cm)</a>
         <a href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB on X</a>
         <a href="javascript:void(0)" id="adminCsvLink" style="display:none;" onclick="exportCsv()">Export Data (CSV)</a>
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-            </footer>
-              <script>
+  </footer>
+    <script>
     const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
     const ADMIN_CODE = 'hexlion2026';
     const TOP_REFERRAL_GTD_LIMIT = 250;
     let entriesCache = [];
     let currentCardEntry = null;
+    let sheetSyncStatus = 'loading';
 
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
@@ -588,9 +616,26 @@
       }) || null;
     }
 
-    function findRankForEntry(walletOrHandle) {
-      const rec = findRankedRecord(walletOrHandle);
-      return rec ? rec.rank : '—';
+    function updateSummaryStats(ranked) {
+      document.getElementById('totalJoinedStat').textContent = String(ranked.length);
+      document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants • Top 250 = GTD`;
+
+      if (ranked.length > 0) {
+        const top1 = ranked[0];
+        const topRefs = Number(top1.referrals || 0);
+        document.getElementById('topReferrerStat').textContent = `${top1.handle || top1.id} (${topRefs} ${topRefs === 1 ? 'Ref' : 'Refs'})`;
+      } else {
+        document.getElementById('topReferrerStat').textContent = 'No entries yet';
+      }
+
+      const lastWallet = localStorage.getItem('hexlion_last_wallet') || '';
+      const typedHandle = normHandle(document.getElementById('wlHandle').value);
+      const myRec = findRankedRecord(lastWallet || typedHandle);
+      if (myRec) {
+        document.getElementById('myRankStat').textContent = `#${myRec.rank} (${myRec.effectiveTier})`;
+      } else {
+        document.getElementById('myRankStat').textContent = '—';
+      }
     }
 
     function openMiniModal() {
@@ -630,6 +675,7 @@
       document.getElementById('cardStats').textContent = `PASS #${passId} • RANK #${rankVal} • ${refs} REFS • ${done}/3 TASKS`;
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
+      updateSummaryStats(getRankedEntries());
       syncMiniModalWithCard();
     }
 
@@ -659,14 +705,14 @@
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
       applyTierBadge(t);
+      updateSummaryStats(getRankedEntries());
     }
 
     function renderRankTable() {
       const tbody = document.getElementById('rankTableBody');
       const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase().replace(/^@+/, '');
       const ranked = getRankedEntries();
-
-      document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants • Top 250 = GTD`;
+      updateSummaryStats(ranked);
 
       const filtered = query
         ? ranked.filter(r =>
@@ -677,7 +723,13 @@
         : ranked;
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicants found.</td></tr>';
+        if (query) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicant found for your search.</td></tr>';
+        } else if (sheetSyncStatus === 'error') {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--red);">Could not load sheet ranks right now. Tap Refresh Ranks or check SheetDB API access.</td></tr>';
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">0 applicants joined yet. Submit your wallet above to claim Rank #1!</td></tr>';
+        }
         return;
       }
 
@@ -697,11 +749,13 @@
       }).join('');
     }
 
-    async function syncFromSheet() {
+    async function syncFromSheet(showFeedback = false) {
       try {
-        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`);
+        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('SheetDB GET failed');
         const data = await res.json();
         entriesCache = Array.isArray(data) ? data.filter(r => r.wallet || r.handle) : [];
+        sheetSyncStatus = 'ok';
         populateAdminDropdown();
         renderAdminList();
         renderRankTable();
@@ -711,8 +765,13 @@
           const mine = entriesCache.find(r => String(r.wallet || '').toLowerCase() === lastWallet.toLowerCase());
           if (mine) renderPassFromEntry(mine);
         }
+        if (showFeedback) {
+          document.getElementById('totalApplicantsBadge').textContent = `${entriesCache.length} Applicants • Synced`;
+        }
       } catch (err) {
         console.error('Sheet sync error:', err);
+        sheetSyncStatus = 'error';
+        renderRankTable();
       }
     }
 
@@ -957,46 +1016,4 @@
     }
 
     function copyInviteLink() {
-      const ref = document.getElementById('cardRefLink').textContent;
-      navigator.clipboard.writeText(ref);
-      alert('Referral link copied!');
-    }
-
-    function exportCsv() {
-      const ranked = getRankedEntries();
-      const rows = [['rank', 'id', 'handle', 'wallet', 'statusTier', 'sheetTier', 'referrals', 'proofUrl', 'createdAt']];
-      ranked.forEach(r => rows.push([r.rank, r.id, r.handle, r.wallet, r.effectiveTier, r.tier || 'Public', r.referrals || 0, r.proofUrl, r.createdAt]));
-      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'hexlion-waitlist.csv';
-      a.click();
-    }
-
-    function unlockAdminBox() {
-      sessionStorage.setItem('hexlion_admin_unlocked', '1');
-      document.getElementById('adminBox').style.display = 'block';
-      document.getElementById('adminCsvLink').style.display = 'inline';
-      syncFromSheet();
-      document.getElementById('adminBox').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function focusAdmin() {
-      const unlocked = isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1';
-      if (unlocked) {
-        unlockAdminBox();
-        return;
-      }
-      const pin = prompt('Enter HexLion Admin PIN:');
-      if (pin === ADMIN_CODE) {
-        unlockAdminBox();
-      } else if (pin !== null) {
-        alert('Incorrect Admin PIN.');
-      }
-    }
-
-    document.getElementById('wlHandle').addEventListener('input', updateTaskPreview);
-    document.getElementById('wlWallet').addEventListener('input', updateTaskPreview);
-
-    if (isAdminQuery || sessionStorage.getItem('hexlion_ad
+      const ref = document.getElementById('ca
