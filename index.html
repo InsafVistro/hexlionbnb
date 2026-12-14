@@ -41,9 +41,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.6px; }
-    .brand-logo {
-      width: 30px; height: 30px; border-radius: 7px; object-fit: cover;
-      border: 1px solid rgba(245,183,0,0.55); background: #14110a; display: block;
+    .brand-badge {
+      background: var(--gold); color: #090805; font-weight: 900; font-size: 13px;
+      padding: 5px 8px; border-radius: 6px;
     }
     .nav-links { display: flex; gap: 20px; font-size: 13px; color: var(--muted); }
     .nav-links a:hover { color: var(--gold); }
@@ -115,6 +115,7 @@
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 680px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .box {
       background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
     }
@@ -124,8 +125,168 @@
     }
     .box h3 { font-size: 16px; margin-bottom: 6px; }
     .box p { font-size: 13px; color: var(--muted); }
+    .phase-foot { margin-top: 14px; font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.6px; }
 
-    /* Waitlist, Card, Collab & Ranks */
+    @media (max-width: 820px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge">HL</span>
+        <span>HEXLION</span>
+      </a>
+      <div class="nav-links">
+        <a href="#phases">Mint Phases</a>
+        <a href="#utility">Utility</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#waitlist">Waitlist</a>
+        <a href="#leaderboard">Ranks</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a>
+        <a class="btn" href="#waitlist">Join Waitlist</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">BNB CHAIN × OPENSEA</span>
+        <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
+        <p class="lead">
+          2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea.
+          Complete tasks, climb referral ranks, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#waitlist">Join Waitlist</a>
+          <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">Follow on X</a>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><b>2,222</b><span>Total Supply</span></div>
+          <div class="kpi"><b>FREE MINT</b><span>Mint Price</span></div>
+          <div class="kpi"><b>OpenSea</b><span>Marketplace</span></div>
+        </div>
+      </div>
+
+      <div class="showcase-frame">
+        <div class="showcase-art">
+          <img
+            id="genesisLionImg"
+            src="lion.jpg"
+            alt="Genesis Pride #0001 Cyber-Lion"
+            class="showcase-img"
+            onerror="this.onerror=null; this.src='./lion.jpg';"
+          />
+          <div class="showcase-overlay">
+            <div style="font-size:10px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
+            <div style="font-size:17px; font-weight:900; margin-top:2px;">CYBER-LION #0001</div>
+          </div>
+        </div>
+
+        <div class="showcase-foot">
+          <div><strong>GENESIS PRIDE #0001</strong><span>Cyber-Lion Collection</span></div>
+          <div style="text-align:right;"><strong>2,222 Supply</strong><span>BNB Chain</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="phases">
+    <div class="container">
+      <div class="sec-tag">01 / ALLOWLIST PHASES</div>
+      <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
+      <p class="sec-sub">Fair distribution rewarding early supporters, active raiders, top referrers, and BNB Chain collectors.</p>
+      <div class="grid-3">
+        <div class="box">
+          <span class="mini-tag">PHASE 01 • GTD</span>
+          <h3>Alpha Pride (Guaranteed)</h3>
+          <p>Reserved for early contributors, giveaway winners, top referrers, and partner collaborations.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">PHASE 02 • FCFS</span>
+          <h3>Pride Waitlist</h3>
+          <p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and invite friends.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">PHASE 03 • PUBLIC</span>
+          <h3>OpenSea Launch</h3>
+          <p>Remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Cyber-Lions are minted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="utility">
+    <div class="container">
+      <div class="sec-tag">02 / HOLDER UTILITY &amp; REFERRALS</div>
+      <h2 class="sec-title">BUILT FOR THE PRIDE</h2>
+      <p class="sec-sub">Every HexLion serves as your digital identity—while referral ranks reward top community inviters.</p>
+      <div class="grid-2">
+        <div class="box">
+          <span class="mini-tag">UTILITY 01</span>
+          <h3>Referral Ranks &amp; Invites</h3>
+          <p>Invite friends via your personal referral link to climb the applicants leaderboard. Higher referral counts boost your visibility for GTD/FCFS spots.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">UTILITY 02</span>
+          <h3>Partner Allowlists &amp; Collab Hub</h3>
+          <p>Priority access to WL spots, free-mint allocations, and curated collaborations across BNB Chain and EVM projects.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">UTILITY 03</span>
+          <h3>Private Pride Alpha &amp; Community</h3>
+          <p>Access to holder-only channels, market calls, mint alerts, and community voting on upcoming drops.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">UTILITY 04</span>
+          <h3>Future Drops &amp; Creator Grants</h3>
+          <p>Priority access to future seasonal expansions, companion drops, and community grants for raiders, artists, and builders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="container">
+      <div class="sec-tag">03 / EXECUTION PLAN</div>
+      <h2 class="sec-title">ROADMAP</h2>
+      <p class="sec-sub">Milestones covering waitlist tasks, referral ranks, eligibility tiers, and BNB Chain × OpenSea launch.</p>
+      <div class="grid-2">
+        <div class="box">
+          <span class="mini-tag">01</span>
+          <h3>Pride Awakening, Tasks &amp; Referrals</h3>
+          <p>Website &amp; Waitlisted Card launch, task completion, referral rank tracking, and initial GTD campaigns &amp; collabs.</p>
+          <div class="phase-foot">LIVE NOW</div>
+        </div>
+        <div class="box">
+          <span class="mini-tag">02</span>
+          <h3>Tier Selection &amp; BNB Chain × OpenSea Mint</h3>
+          <p>Final GTD, FCFS, and Public tier eligibility on cards &amp; checker, top referrer perks, and 2,222 Free Mint on OpenSea.</p>
+          <div class="phase-foot">UPCOMING</div>
+        </div>
+        <div class="box">
+          <span class="mini-tag">03</span>
+          <h3>Holder Verification &amp; Collab Flow</h3>
+          <p>Holder role activation, weekly partner WL raffles, raid rewards, and secondary momentum.</p>
+          <div class="phase-foot">POST-MINT</div>
+        </div>
+        <div class="box">
+          <span class="mini-tag">04</span>
+          <h3>Pride Expansion</h3>
+          <p>Full-body 3D reveals, ecosystem partnerships on BNB Chain, and holder-voted next-chapter utility.</p>
+          <div class="phase-foot">PHASE 04</div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <style>
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
     .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     .f-group { margin-bottom: 14px; }
@@ -169,45 +330,7 @@
     }
     .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .collab-subcard {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px 16px; margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .collab-subcard b { display: block; font-size: 13px; color: var(--text); }
-    .collab-subcard span { font-size: 12px; color: var(--muted); }
-
-    /* Mini Pop-Up Page After Join */
-    .mini-modal-backdrop {
-      position: fixed; inset: 0; z-index: 90;
-      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .mini-modal-backdrop.open { display: flex; }
-    .mini-modal {
-      width: 100%; max-width: 460px;
-      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
-      border: 1px solid rgba(245,183,0,0.6); border-radius: 16px; padding: 20px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
-    }
-    .mini-modal-top {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
-    }
-    .mini-close {
-      background: #16140f; border: 1px solid var(--line); color: var(--text);
-      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .mini-close:hover { border-color: var(--gold); color: var(--gold); }
-
     .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .rank-summary-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-    }
-    .rank-stat-pill {
-      background: #0c0b08; border: 1px solid var(--line); border-radius: 9px;
-      padding: 8px 12px; font-size: 12px; color: var(--muted);
-    }
-    .rank-stat-pill b { color: var(--gold); }
     .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .rank-table-wrap { overflow-x: auto; }
     .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -220,6 +343,14 @@
       font-weight: 800; font-size: 12px;
     }
 
+    .admin-box {
+      background: var(--panel); border: 1px solid rgba(245,183,0,0.5); border-radius: 14px; padding: 18px;
+    }
+    .admin-list { max-height: 220px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
+    .admin-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
     .toast {
       margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
     }
@@ -230,112 +361,17 @@
       font-size: 12px; color: var(--muted);
     }
     .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; gap: 16px; }
     .foot-links a:hover { color: var(--gold); }
-    @media (max-width: 820px) {
-      .hero-grid, .grid-3, .waitlist-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 36px; }
-      .nav-links { display: none; }
-    }
+    @media (max-width: 820px) { .waitlist-grid { grid-template-columns: 1fr; } }
   </style>
-</head>
-<body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <img
-          src="lion.jpg"
-          alt="HexLion Logo"
-          class="brand-logo"
-          onerror="this.onerror=null; this.src='./lion.jpg';"
-        />
-        <span>HEXLION</span>
-      </a>
-      <div class="nav-links">
-        <a href="#phases">Mint Phases</a>
-        <a href="#waitlist">Waitlist</a>
-        <a href="#leaderboard">Top 250 Ranks</a>
-      </div>
-      <div class="nav-actions">
-        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a>
-        <a class="btn" href="#waitlist">Join Waitlist</a>
-      </div>
-    </div>
-  </nav>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">BNB CHAIN × OPENSEA • TOP 250 REFERRALS = GTD</span>
-        <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
-        <p class="lead">
-          The HexLion waitlist is officially LIVE. Top 250 on the referral leaderboard lock in GTD.
-          Join now, climb the ranks, claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
-        </p>
-        <div class="hero-cta">
-          <a class="btn" href="#waitlist">Join Waitlist</a>
-          <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">Follow on X</a>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi"><b>2,222</b><span>Total Supply</span></div>
-          <div class="kpi"><b>TOP 250</b><span>Referral GTD</span></div>
-          <div class="kpi"><b>OpenSea</b><span>Marketplace</span></div>
-        </div>
-      </div>
-
-      <div class="showcase-frame">
-        <div class="showcase-art">
-          <img
-            id="genesisLionImg"
-            src="lion.jpg"
-            alt="Genesis Pride #0001 Cyber-Lion"
-            class="showcase-img"
-            onerror="this.onerror=null; this.src='./lion.jpg';"
-          />
-          <div class="showcase-overlay">
-            <div style="font-size:10px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
-            <div style="font-size:17px; font-weight:900; margin-top:2px;">CYBER-LION #0001</div>
-          </div>
-        </div>
-
-        <div class="showcase-foot">
-          <div><strong>GENESIS PRIDE #0001</strong><span>Cyber-Lion Collection</span></div>
-          <div style="text-align:right;"><strong>2,222 Supply</strong><span>BNB Chain</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="phases">
+  <section class="sec" id="waitlist">
     <div class="container">
-      <div class="sec-tag">01 / ALLOWLIST PHASES</div>
-      <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
-      <p class="sec-sub">Top 250 on the referral leaderboard lock in GTD, followed by waitlist and public mint on OpenSea.</p>
-      <div class="grid-3">
-        <div class="box">
-          <span class="mini-tag">PHASE 01 • TOP 250 GTD</span>
-          <h3>Alpha Pride (Guaranteed)</h3>
-          <p>Top 250 referral leaderboard holders lock in GTD spots alongside selected contributors and partner collabs.</p>
-        </div>
-        <div class="box">
-          <span class="mini-tag">PHASE 02 • FCFS</span>
-          <h3>Pride Waitlist</h3>
-          <p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and invite friends.</p>
-        </div>
-        <div class="box">
-          <span class="mini-tag">PHASE 03 • PUBLIC</span>
-          <h3>OpenSea Launch</h3>
-          <p>Remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Cyber-Lions are minted.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-    <section class="sec" id="waitlist">
-    <div class="container">
-      <div class="sec-tag">02 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
+      <div class="sec-tag">04 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
       <h2 class="sec-title">CLAIM YOUR WAITLISTED CARD.</h2>
       <p class="sec-sub">
-        Top 250 on the referral leaderboard lock in GTD. Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check your status.
+        Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check GTD, FCFS, or Public status.
       </p>
 
       <div class="waitlist-grid">
@@ -408,7 +444,7 @@
             </div>
             <div class="pass-meta" id="cardStats">PASS #HL-0000 • RANK #— • 0 REFS • 0/3 TASKS</div>
             <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.6px; margin-top:10px;">
-              TOP 250 REFERRERS LOCK IN GTD — INVITE FRIENDS TO CLIMB
+              INVITE YOUR FRIENDS TO CLIMB REFERRAL RANKS
             </div>
             <div class="ref-box" id="cardRefLink">https://hexlionbnb.vercel.app/?ref=YourXHandle</div>
             <div class="card-btns">
@@ -418,73 +454,48 @@
             </div>
           </div>
 
-          <div class="collab-subcard">
-            <div>
-              <b>Partnership &amp; Collab Inquiries</b>
-              <span>Contact our CM @Hexlion_cm on Telegram</span>
+          <div class="admin-box" id="adminBox" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="font-size:14px;">Admin Tier Selector (GTD / FCFS / Public)</strong>
+              <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet()">Sync Sheet</button>
             </div>
-            <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank">Collab CM (@Hexlion_cm)</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="adminEntrySelect" class="f-select" style="flex:1; min-width:150px;">
+                <option value="">-- Select entry --</option>
+              </select>
+              <select id="adminTierSelect" class="f-select" style="width:125px;">
+                <option value="Public">Public</option>
+                <option value="GTD">GTD</option>
+                <option value="FCFS">FCFS</option>
+              </select>
+              <button class="btn" style="padding:10px 14px;" onclick="applyAdminTier()">Set Tier</button>
+            </div>
+            <div id="adminToast"></div>
+            <div class="admin-list" id="adminEntriesList">
+              <div style="color:var(--muted);">Loading entries...</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Mini Page Modal Shown Right After Joining Waitlist -->
-  <div class="mini-modal-backdrop" id="miniCardModal" onclick="if(event.target===this) closeMiniModal()">
-    <div class="mini-modal">
-      <div class="mini-modal-top">
-        <span class="pass-title">WAITLIST CONFIRMED • MINI CARD</span>
-        <button class="mini-close" onclick="closeMiniModal()">Close ✕</button>
-      </div>
-      <div class="pass-preview" style="margin-bottom:0; border-color:rgba(245,183,0,0.35);">
-        <div class="pass-head">
-          <strong style="font-size:13px; color:var(--text);">HEXLION PASS</strong>
-          <span class="tier-pill" id="modalTierBadge">PUBLIC</span>
-        </div>
-        <div class="pass-user">
-          <div class="pass-avatar" id="modalAvatar">HL</div>
-          <div>
-            <div style="font-weight:800; font-size:15px;" id="modalHandle">@YourXHandle</div>
-            <div style="font-size:12px; color:var(--muted);" id="modalWallet">0x0000...0000</div>
-          </div>
-        </div>
-        <div class="pass-meta" id="modalStats">PASS #HL-0001 • RANK #— • 0 REFS</div>
-        <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.6px; margin-top:10px;">
-          TOP 250 REFERRAL RANKS GET GTD • YOUR REFERRAL LINK
-        </div>
-        <div class="ref-box" id="modalRefLink">https://hexlionbnb.vercel.app/?ref=YourXHandle</div>
-        <div class="card-btns">
-          <button class="btn" style="padding:8px 12px; font-size:12px;" onclick="shareCardOnX()">Share on X</button>
-          <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="copyInviteLink()">Copy Referral Link</button>
-          <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="downloadPassCard()">Download PNG</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <section class="sec" id="leaderboard">
     <div class="container">
-      <div class="sec-tag">03 / TOP 250 REFERRAL RANKS = GTD</div>
+      <div class="sec-tag">05 / APPLICANTS REFERRAL RANKS</div>
       <h2 class="sec-title">APPLICANTS &amp; REFERRAL RANKS</h2>
       <p class="sec-sub">
-        Top 250 on the referral leaderboard lock in GTD. Search your @handle or 0x wallet below to check your rank and see who is at #1.
+        Applicants ranked by total referrals. Search your @handle or 0x wallet below to check your current rank.
       </p>
 
       <div class="rank-card">
-        <div class="rank-summary-bar">
-          <div class="rank-stat-pill">Total Joined: <b id="totalJoinedStat">0</b></div>
-          <div class="rank-stat-pill">Top #1 Referrer: <b id="topReferrerStat">None yet</b></div>
-          <div class="rank-stat-pill">Your Rank: <b id="myRankStat">—</b></div>
-        </div>
-
         <div class="rank-top">
           <div style="flex:1; min-width:220px;">
             <input id="rankSearchInput" class="f-input" type="text" placeholder="Search applicant by @handle or 0x wallet..." oninput="renderRankTable()" />
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <span class="ref-badge" id="totalApplicantsBadge">0 Applicants</span>
-            <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="syncFromSheet(true)">Refresh Ranks</button>
+            <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="syncFromSheet()">Refresh Ranks</button>
           </div>
         </div>
 
@@ -496,11 +507,11 @@
                 <th>Applicant (@Handle)</th>
                 <th>Wallet</th>
                 <th>Referrals</th>
-                <th>Status / Tier</th>
+                <th>Tier</th>
               </tr>
             </thead>
             <tbody id="rankTableBody">
-              <tr><td colspan="5" style="color:var(--muted);">Loading live applicants...</td></tr>
+              <tr><td colspan="5" style="color:var(--muted);">Loading applicants...</td></tr>
             </tbody>
           </table>
         </div>
@@ -513,84 +524,29 @@
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="foot-links">
         <a href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB on X</a>
+        <a href="javascript:void(0)" id="adminCsvLink" style="display:none;" onclick="exportCsv()">Export Data (CSV)</a>
+        <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-                                                             </footer>
-                                                               <script>
+                  </footer>
+                    <script>
     const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
-    const LOCAL_CACHE_KEY = 'hexlion_entries_mirror_v1';
-    const TOP_REFERRAL_GTD_LIMIT = 250;
-    let entriesCache = loadLocalMirror();
+    const ADMIN_CODE = 'hexlion2026';
+    let entriesCache = [];
     let currentCardEntry = null;
 
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
-
-    function loadLocalMirror() {
-      try {
-        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveLocalMirror(list) {
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    function pickField(row, keys) {
-      if (!row || typeof row !== 'object') return '';
-      const map = {};
-      Object.keys(row).forEach(k => {
-        map[k.trim().toLowerCase()] = row[k];
-      });
-      for (const key of keys) {
-        const val = map[key.toLowerCase()];
-        if (val !== undefined && val !== null && String(val).trim() !== '') {
-          return String(val).trim();
-        }
-      }
-      return '';
-    }
+    const isAdminQuery = urlParams.get('admin') === ADMIN_CODE;
 
     function normHandle(raw) {
       const s = String(raw || '').trim().replace(/^@+/, '');
       return s ? '@' + s : '';
     }
 
-    function normalizeSheetRow(raw, idx) {
-      const id = pickField(raw, ['id', 'passid', 'pass_id', 'code']) || ('HL-' + String(idx + 1).padStart(4, '0'));
-      const handle = normHandle(pickField(raw, ['handle', 'xhandle', 'x_handle', 'username', 'twitter']));
-      const wallet = pickField(raw, ['wallet', 'address', 'evm', 'evmwallet', 'evm_wallet']);
-      const proofUrl = pickField(raw, ['proofurl', 'proof_url', 'proof', 'link']);
-      const tier = pickField(raw, ['tier', 'status', 'role']) || 'Public';
-      const referralsRaw = pickField(raw, ['referrals', 'refs', 'invites', 'referral']);
-      const referrals = Number.isFinite(Number(referralsRaw)) && referralsRaw !== '' ? Number(referralsRaw) : 0;
-      const tasksRaw = pickField(raw, ['tasksdone', 'tasks_done', 'tasks']);
-      const tasksDone = Number.isFinite(Number(tasksRaw)) && tasksRaw !== '' ? Number(tasksRaw) : 3;
-      const referredBy = pickField(raw, ['referredby', 'referred_by', 'ref']);
-      const createdAt = pickField(raw, ['createdat', 'created_at', 'date']);
-
-      return {
-        id,
-        handle,
-        wallet,
-        proofUrl,
-        tier,
-        referrals: String(referrals),
-        tasksDone: String(tasksDone),
-        referredBy,
-        createdAt
-      };
-    }
-
     function shortWallet(w) {
       const s = String(w || '').trim();
-      if (!s.startsWith('0x') || s.length < 10) return s || '0x0000...0000';
+      if (!s.startsWith('0x') || s.length < 10) return '0x0000...0000';
       return s.slice(0, 6) + '...' + s.slice(-4);
     }
 
@@ -612,81 +568,29 @@
         if (refDiff !== 0) return refDiff;
         return String(a.id || '').localeCompare(String(b.id || ''));
       });
-      return sorted.map((item, idx) => {
-        const rank = idx + 1;
-        const adminTier = String(item.tier || '').trim();
-        const isTop250Gtd = rank <= TOP_REFERRAL_GTD_LIMIT;
-        const effectiveTier = adminTier && adminTier !== 'Public'
-          ? adminTier
-          : (isTop250Gtd ? 'GTD (Top 250)' : 'Public');
-        return { ...item, rank, isTop250Gtd, effectiveTier };
-      });
+      return sorted.map((item, idx) => ({ ...item, rank: idx + 1 }));
     }
 
-    function findRankedRecord(walletOrHandle) {
+    function findRankForEntry(walletOrHandle) {
       const q = String(walletOrHandle || '').trim().toLowerCase();
-      if (!q) return null;
+      if (!q) return '—';
       const cleanQ = q.replace(/^@+/, '');
       const ranked = getRankedEntries();
-      return ranked.find(r => {
+      const hit = ranked.find(r => {
         const w = String(r.wallet || '').trim().toLowerCase();
         const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
         return w === q || h === cleanQ;
-      }) || null;
-    }
-
-    function updateSummaryStats(ranked) {
-      document.getElementById('totalJoinedStat').textContent = String(ranked.length);
-      document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants • Top 250 = GTD`;
-
-      if (ranked.length > 0) {
-        const top1 = ranked[0];
-        const topRefs = Number(top1.referrals || 0);
-        document.getElementById('topReferrerStat').textContent = `${top1.handle || top1.id} (${topRefs} ${topRefs === 1 ? 'Ref' : 'Refs'})`;
-      } else {
-        document.getElementById('topReferrerStat').textContent = 'No entries yet';
-      }
-
-      const lastWallet = localStorage.getItem('hexlion_last_wallet') || '';
-      const typedHandle = normHandle(document.getElementById('wlHandle').value);
-      const myRec = findRankedRecord(lastWallet || typedHandle);
-      if (myRec) {
-        document.getElementById('myRankStat').textContent = `#${myRec.rank} (${myRec.effectiveTier})`;
-      } else {
-        document.getElementById('myRankStat').textContent = '—';
-      }
-    }
-
-    function openMiniModal() {
-      document.getElementById('miniCardModal').classList.add('open');
-    }
-
-    function closeMiniModal() {
-      document.getElementById('miniCardModal').classList.remove('open');
-    }
-
-    function syncMiniModalWithCard() {
-      const tierText = document.getElementById('cardTierBadge').textContent;
-      const tierCls = document.getElementById('cardTierBadge').className;
-      const modalBadge = document.getElementById('modalTierBadge');
-      modalBadge.textContent = tierText;
-      modalBadge.className = tierCls;
-
-      document.getElementById('modalAvatar').textContent = document.getElementById('cardAvatar').textContent;
-      document.getElementById('modalHandle').textContent = document.getElementById('cardHandle').textContent;
-      document.getElementById('modalWallet').textContent = document.getElementById('cardWallet').textContent;
-      document.getElementById('modalStats').textContent = document.getElementById('cardStats').textContent;
-      document.getElementById('modalRefLink').textContent = document.getElementById('cardRefLink').textContent;
+      });
+      return hit ? hit.rank : '—';
     }
 
     function updateTaskPreview() {
       const done = countCheckedTasks();
       const h = normHandle(document.getElementById('wlHandle').value) || '@YourXHandle';
       const w = document.getElementById('wlWallet').value.trim();
-      const rec = currentCardEntry ? findRankedRecord(currentCardEntry.wallet || currentCardEntry.handle) : null;
       const passId = currentCardEntry ? currentCardEntry.id : 'HL-0000';
       const refs = currentCardEntry ? Number(currentCardEntry.referrals || 0) : 0;
-      const rankVal = rec ? rec.rank : '—';
+      const rankVal = currentCardEntry ? findRankForEntry(currentCardEntry.wallet || currentCardEntry.handle) : '—';
 
       document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
       document.getElementById('cardHandle').textContent = h;
@@ -694,8 +598,6 @@
       document.getElementById('cardStats').textContent = `PASS #${passId} • RANK #${rankVal} • ${refs} REFS • ${done}/3 TASKS`;
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
-      updateSummaryStats(getRankedEntries());
-      syncMiniModalWithCard();
     }
 
     function applyTierBadge(tier) {
@@ -703,19 +605,17 @@
       const badge = document.getElementById('cardTierBadge');
       badge.textContent = t.toUpperCase();
       badge.className = 'tier-pill';
-      if (t.toUpperCase().includes('GTD')) badge.classList.add('gtd');
-      if (t.toUpperCase().includes('FCFS')) badge.classList.add('fcfs');
-      syncMiniModalWithCard();
+      if (t.toUpperCase() === 'GTD') badge.classList.add('gtd');
+      if (t.toUpperCase() === 'FCFS') badge.classList.add('fcfs');
     }
 
     function renderPassFromEntry(e) {
       currentCardEntry = e;
-      const rec = findRankedRecord(e.wallet || e.handle);
       const h = e.handle || '@YourXHandle';
-      const t = rec ? rec.effectiveTier : (e.tier || 'Public');
+      const t = e.tier || 'Public';
       const refs = Number(e.referrals || 0);
       const tasks = Number(e.tasksDone || 3);
-      const rankVal = rec ? rec.rank : '—';
+      const rankVal = findRankForEntry(e.wallet || e.handle);
 
       document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
       document.getElementById('cardHandle').textContent = h;
@@ -724,14 +624,14 @@
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
       applyTierBadge(t);
-      updateSummaryStats(getRankedEntries());
     }
 
     function renderRankTable() {
       const tbody = document.getElementById('rankTableBody');
       const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase().replace(/^@+/, '');
       const ranked = getRankedEntries();
-      updateSummaryStats(ranked);
+
+      document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants`;
 
       const filtered = query
         ? ranked.filter(r =>
@@ -742,45 +642,32 @@
         : ranked;
 
       if (!filtered.length) {
-        if (query) {
-          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicant found for your search.</td></tr>';
-        } else {
-          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">0 applicants joined yet. Submit your wallet above to claim Rank #1!</td></tr>';
-        }
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicants found.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map(r => {
-        const t = r.effectiveTier || 'Public';
+        const t = r.tier || 'Public';
         const refs = Number(r.referrals || 0);
-        const badgeCls = t.toLowerCase().includes('gtd') ? 'gtd' : t.toLowerCase().includes('fcfs') ? 'fcfs' : '';
         return `
           <tr>
             <td class="rank-num">#${r.rank}</td>
             <td><b>${r.handle || '-'}</b> <span style="color:var(--muted); font-size:11px;">(${r.id || ''})</span></td>
             <td style="font-family:monospace; font-size:12px;">${shortWallet(r.wallet)}</td>
             <td><span class="ref-badge">${refs} ${refs === 1 ? 'Ref' : 'Refs'}</span></td>
-            <td><span class="tier-pill ${badgeCls}">${t}</span></td>
+            <td><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></td>
           </tr>
         `;
       }).join('');
     }
 
-    async function syncFromSheet(showFeedback = false) {
+    async function syncFromSheet() {
       try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 6500);
-        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`, { cache: 'no-store', signal: ctrl.signal });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error('SheetDB GET failed');
+        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`);
         const data = await res.json();
-        const rows = Array.isArray(data) ? data : [];
-        const normalized = rows
-          .map((r, i) => normalizeSheetRow(r, i))
-          .filter(r => r.wallet || r.handle);
-
-        entriesCache = normalized;
-        saveLocalMirror(entriesCache);
+        entriesCache = Array.isArray(data) ? data.filter(r => r.wallet || r.handle) : [];
+        populateAdminDropdown();
+        renderAdminList();
         renderRankTable();
 
         const lastWallet = localStorage.getItem('hexlion_last_wallet');
@@ -788,13 +675,39 @@
           const mine = entriesCache.find(r => String(r.wallet || '').toLowerCase() === lastWallet.toLowerCase());
           if (mine) renderPassFromEntry(mine);
         }
-        if (showFeedback) {
-          document.getElementById('totalApplicantsBadge').textContent = `${entriesCache.length} Applicants • Synced`;
-        }
       } catch (err) {
-        console.warn('Sheet sync fallback to local cache:', err);
-        renderRankTable();
+        console.error('Sheet sync error:', err);
       }
+    }
+
+    function populateAdminDropdown() {
+      const sel = document.getElementById('adminEntrySelect');
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Select entry --</option>' + entriesCache.map(r => {
+        const tier = r.tier || 'Public';
+        return `<option value="${r.id}">${r.id} • ${r.handle} (${tier})</option>`;
+      }).join('');
+      if (prev) sel.value = prev;
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById('adminEntriesList');
+      if (!entriesCache.length) {
+        box.innerHTML = '<div style="color:var(--muted);">No entries yet.</div>';
+        return;
+      }
+      box.innerHTML = entriesCache.slice().reverse().map(r => {
+        const t = r.tier || 'Public';
+        return `
+          <div class="admin-row">
+            <div>
+              <b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>
+              ${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}
+            </div>
+            <span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     async function creditReferrerIfNeeded(newHandle) {
@@ -804,15 +717,11 @@
       const inviter = entriesCache.find(r => String(r.handle || '').toLowerCase() === refTag.toLowerCase());
       if (!inviter || !inviter.id) return;
       const nextRefs = Number(inviter.referrals || 0) + 1;
-      inviter.referrals = String(nextRefs);
-      saveLocalMirror(entriesCache);
-      try {
-        await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(inviter.id)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: { referrals: String(nextRefs) } })
-        });
-      } catch (e) {}
+      await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(inviter.id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: { referrals: String(nextRefs) } })
+      });
     }
 
     async function generateWaitlistedCard() {
@@ -843,79 +752,90 @@
 
       const btn = document.getElementById('generateCardBtn');
       btn.disabled = true;
-      btn.textContent = 'Generating Card...';
+      btn.textContent = 'Saving to Sheet...';
 
-      await syncFromSheet();
-
-      const existing = entriesCache.find(r =>
-        String(r.wallet || '').toLowerCase() === wallet.toLowerCase() ||
-        String(r.handle || '').toLowerCase() === handle.toLowerCase()
-      );
-
-      if (existing) {
-        localStorage.setItem('hexlion_last_wallet', existing.wallet);
-        const rec = findRankedRecord(existing.wallet || existing.handle);
-        renderPassFromEntry(existing);
-        openMiniModal();
-        toast.innerHTML = '<div class="toast ok">Waitlisted card loaded! Status: ' + (rec ? rec.effectiveTier : (existing.tier || 'Public')) + '</div>';
-        btn.disabled = false;
-        btn.textContent = 'Generate Waitlisted Card';
-        return;
-      }
-
-      const nextNum = entriesCache.length + 1;
-      const newId = 'HL-' + String(nextNum).padStart(4, '0');
-      const newRow = {
-        id: newId,
-        handle: handle,
-        wallet: wallet,
-        proofUrl: proofUrl,
-        tier: 'Public',
-        points: '0',
-        referrals: '0',
-        tasksDone: '3',
-        referredBy: refFromUrl ? normHandle(refFromUrl) : '',
-        createdAt: new Date().toISOString()
-      };
-
-      let savedToSheet = false;
       try {
+        await syncFromSheet();
+        const existing = entriesCache.find(r =>
+          String(r.wallet || '').toLowerCase() === wallet.toLowerCase() ||
+          String(r.handle || '').toLowerCase() === handle.toLowerCase()
+        );
+
+        if (existing) {
+          localStorage.setItem('hexlion_last_wallet', existing.wallet);
+          renderPassFromEntry(existing);
+          toast.innerHTML = '<div class="toast ok">Waitlisted card loaded! Current status: ' + (existing.tier || 'Public') + '</div>';
+          btn.disabled = false;
+          btn.textContent = 'Generate Waitlisted Card';
+          return;
+        }
+
+        const nextNum = entriesCache.length + 1;
+        const newId = 'HL-' + String(nextNum).padStart(4, '0');
+        const newRow = {
+          id: newId,
+          handle: handle,
+          wallet: wallet,
+          proofUrl: proofUrl,
+          tier: 'Public',
+          points: '0',
+          referrals: '0',
+          tasksDone: '3',
+          referredBy: refFromUrl ? normHandle(refFromUrl) : '',
+          createdAt: new Date().toISOString()
+        };
+
         const res = await fetch(SHEETDB_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ data: [newRow] })
         });
-        savedToSheet = res.ok;
+        if (!res.ok) throw new Error('POST failed');
+
+        await creditReferrerIfNeeded(handle);
+        localStorage.setItem('hexlion_last_wallet', wallet);
+        entriesCache.push(newRow);
+        renderPassFromEntry(newRow);
+        renderRankTable();
+        toast.innerHTML = '<div class="toast ok">Card generated &amp; saved to Google Sheet (Public tier by default).</div>';
+        await syncFromSheet();
       } catch (err) {
-        savedToSheet = false;
+        toast.innerHTML = '<div class="toast err">Could not save to Google Sheet. Check Sheet permissions &amp; SheetDB.</div>';
       }
-
-      entriesCache.push(newRow);
-      saveLocalMirror(entriesCache);
-      await creditReferrerIfNeeded(handle);
-      localStorage.setItem('hexlion_last_wallet', wallet);
-      renderPassFromEntry(newRow);
-      renderRankTable();
-      openMiniModal();
-
-      toast.innerHTML = savedToSheet
-        ? '<div class="toast ok">Waitlisted Card generated &amp; synced to Google Sheet!</div>'
-        : '<div class="toast ok">Waitlisted Card generated! (Saved locally; verify SheetDB write permission if Sheet row is missing.)</div>';
 
       btn.disabled = false;
       btn.textContent = 'Generate Waitlisted Card';
-      if (savedToSheet) syncFromSheet();
+    }
+
+    async function applyAdminTier() {
+      const adminToast = document.getElementById('adminToast');
+      const id = document.getElementById('adminEntrySelect').value;
+      const tier = document.getElementById('adminTierSelect').value;
+
+      if (!id) {
+        adminToast.innerHTML = '<div class="toast err">Please select an entry first.</div>';
+        return;
+      }
+
+      adminToast.innerHTML = `<div class="toast ok">Updating ${id} to ${tier} in Google Sheet...</div>`;
+      try {
+        const res = await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: { tier: tier } })
+        });
+        if (!res.ok) throw new Error('PATCH failed');
+        adminToast.innerHTML = `<div class="toast ok">Updated ${id} → <b>${tier}</b> in Google Sheet!</div>`;
+        await syncFromSheet();
+      } catch (err) {
+        adminToast.innerHTML = '<div class="toast err">Failed to update tier in Google Sheet.</div>';
+      }
     }
 
     async function checkEligibility() {
       const rawQ = document.getElementById('checkQuery').value.trim().toLowerCase();
       const box = document.getElementById('checkResult');
-      if (!rawQ) {
-        box.innerHTML = '<div class="toast err">Please enter a 0x wallet address or @handle.</div>';
-        return;
-      }
-
-      box.innerHTML = '<div class="toast ok">Checking status...</div>';
+      if (!rawQ) return;
       await syncFromSheet();
 
       const cleanQ = rawQ.replace(/^@+/, '');
@@ -926,11 +846,10 @@
       });
 
       if (found) {
-        const rec = findRankedRecord(found.wallet || found.handle);
-        const t = rec ? rec.effectiveTier : (found.tier || 'Public');
-        const rankVal = rec ? rec.rank : '—';
+        const t = found.tier || 'Public';
+        const rankVal = findRankForEntry(found.wallet || found.handle);
         renderPassFromEntry(found);
-        box.innerHTML = `<div class="toast ok">Eligible • <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${rankVal}</b> • Tier: <b>${t}</b></div>`;
+        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${rankVal}</b> • Status: <b>${t}</b></div>`;
       } else {
         box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
       }
@@ -960,7 +879,7 @@
 
         ctx.fillStyle = '#f5b700';
         ctx.font = 'bold 20px sans-serif';
-        ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (TOP 250 REFS = GTD)', 50, 75);
+        ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (2,222 FREE MINT)', 50, 75);
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 38px sans-serif';
@@ -993,9 +912,60 @@
       const h = document.getElementById('cardHandle').textContent;
       const tier = document.getElementById('cardTierBadge').textContent;
       const ref = document.getElementById('cardRefLink').textContent;
-      const txt = encodeURIComponent(`Claimed my HexLion Waitlisted Card (${h}) — Status: ${tier}! Top 250 referrers lock in GTD on BNB Chain × OpenSea @HexLionBNB\n${ref}`);
+      const txt = encodeURIComponent(`Claimed my HexLion Waitlisted Card (${h}) — Status: ${tier}! 2,222 Free Mint on BNB Chain × OpenSea @HexLionBNB\n${ref}`);
       window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
     }
 
     function copyInviteLink() {
-      const ref = document.getElement
+      const ref = document.getElementById('cardRefLink').textContent;
+      navigator.clipboard.writeText(ref);
+      alert('Referral link copied!');
+    }
+
+    function exportCsv() {
+      const ranked = getRankedEntries();
+      const rows = [['rank', 'id', 'handle', 'wallet', 'tier', 'referrals', 'proofUrl', 'createdAt']];
+      ranked.forEach(r => rows.push([r.rank, r.id, r.handle, r.wallet, r.tier || 'Public', r.referrals || 0, r.proofUrl, r.createdAt]));
+      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hexlion-waitlist.csv';
+      a.click();
+    }
+
+    function unlockAdminBox() {
+      sessionStorage.setItem('hexlion_admin_unlocked', '1');
+      document.getElementById('adminBox').style.display = 'block';
+      document.getElementById('adminCsvLink').style.display = 'inline';
+      syncFromSheet();
+      document.getElementById('adminBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function focusAdmin() {
+      const unlocked = isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1';
+      if (unlocked) {
+        unlockAdminBox();
+        return;
+      }
+      const pin = prompt('Enter HexLion Admin PIN:');
+      if (pin === ADMIN_CODE) {
+        unlockAdminBox();
+      } else if (pin !== null) {
+        alert('Incorrect Admin PIN.');
+      }
+    }
+
+    document.getElementById('wlHandle').addEventListener('input', updateTaskPreview);
+    document.getElementById('wlWallet').addEventListener('input', updateTaskPreview);
+
+    if (isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1') {
+      document.getElementById('adminBox').style.display = 'block';
+      document.getElementById('adminCsvLink').style.display = 'inline';
+    }
+
+    updateTaskPreview();
+    syncFromSheet();
+  </script>
+</body>
+</html>
