@@ -125,8 +125,124 @@
     .box h3 { font-size: 16px; margin-bottom: 6px; }
     .box p { font-size: 13px; color: var(--muted); }
 
+    /* Waitlist, Card, Collab & Admin */
+    .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .f-group { margin-bottom: 14px; }
+    .f-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .f-input, .f-select {
+      width: 100%; background: #090907; border: 1px solid var(--line); color: var(--text);
+      padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .f-input:focus, .f-select:focus { border-color: var(--gold); }
+    .task-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #0c0b08; margin-bottom: 14px; }
+    .task-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-left { display: flex; align-items: center; gap: 8px; }
+    .task-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
+    .note-tiny { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+    .pass-preview {
+      background: linear-gradient(155deg, #1b170e 0%, #0c0b08 100%);
+      border: 1px solid rgba(245,183,0,0.45); border-radius: 14px; padding: 18px; margin-bottom: 14px;
+    }
+    .pass-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .pass-title { font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.8px; }
+    .tier-pill {
+      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
+      background: rgba(245,183,0,0.18); color: var(--gold); border: 1px solid rgba(245,183,0,0.4);
+    }
+    .tier-pill.gtd { background: rgba(34,197,94,0.18); color: var(--green); border-color: var(--green); }
+    .tier-pill.fcfs { background: rgba(56,189,248,0.18); color: var(--blue); border-color: var(--blue); }
+    .pass-user { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .pass-avatar {
+      width: 48px; height: 48px; border-radius: 10px; background: var(--gold);
+      color: #090805; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .pass-meta { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
+    .ref-box {
+      background: #090907; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+      font-size: 11px; color: var(--muted); word-break: break-all; margin: 10px 0 12px;
+    }
+    .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .collab-subcard {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .collab-subcard b { display: block; font-size: 13px; color: var(--text); }
+    .collab-subcard span { font-size: 12px; color: var(--muted); }
+
+    /* Mini Pop-Up Page After Join */
+    .mini-modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .mini-modal-backdrop.open { display: flex; }
+    .mini-modal {
+      width: 100%; max-width: 460px;
+      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
+      border: 1px solid rgba(245,183,0,0.6); border-radius: 16px; padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    }
+    .mini-modal-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    .mini-close {
+      background: #16140f; border: 1px solid var(--line); color: var(--text);
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mini-close:hover { border-color: var(--gold); color: var(--gold); }
+
+    .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .rank-summary-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .rank-stat-pill {
+      background: #0c0b08; border: 1px solid var(--line); border-radius: 9px;
+      padding: 8px 12px; font-size: 12px; color: var(--muted);
+    }
+    .rank-stat-pill b { color: var(--gold); }
+    .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .rank-table-wrap { overflow-x: auto; }
+    .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .rank-table th, .rank-table td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .rank-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .rank-num { font-weight: 900; color: var(--gold); }
+    .ref-badge {
+      display: inline-block; background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(245,183,0,0.35); padding: 3px 9px; border-radius: 999px;
+      font-weight: 800; font-size: 12px;
+    }
+
+    .admin-box {
+      background: var(--panel); border: 1px solid rgba(245,183,0,0.65); border-radius: 14px; padding: 18px;
+      margin-top: 14px;
+    }
+    .admin-list { max-height: 240px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
+    .admin-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .toast {
+      margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    }
+    .toast.ok { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
+    .toast.err { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+    .foot {
+      border-top: 1px solid var(--line); padding: 20px 0 36px; margin-top: 36px;
+      font-size: 12px; color: var(--muted);
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a:hover { color: var(--gold); }
     @media (max-width: 820px) {
-      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .waitlist-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 36px; }
       .nav-links { display: none; }
     }
@@ -223,125 +339,7 @@
       </div>
     </div>
   </section>
-    <style>
-    .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
-    .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .f-group { margin-bottom: 14px; }
-    .f-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-    .f-input, .f-select {
-      width: 100%; background: #090907; border: 1px solid var(--line); color: var(--text);
-      padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none;
-    }
-    .f-input:focus, .f-select:focus { border-color: var(--gold); }
-    .task-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #0c0b08; margin-bottom: 14px; }
-    .task-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;
-    }
-    .task-item:last-child { border-bottom: none; }
-    .task-left { display: flex; align-items: center; gap: 8px; }
-    .task-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
-    .note-tiny { font-size: 11px; color: var(--muted); margin-top: 8px; }
-
-    .pass-preview {
-      background: linear-gradient(155deg, #1b170e 0%, #0c0b08 100%);
-      border: 1px solid rgba(245,183,0,0.45); border-radius: 14px; padding: 18px; margin-bottom: 14px;
-    }
-    .pass-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .pass-title { font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.8px; }
-    .tier-pill {
-      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
-      background: rgba(245,183,0,0.18); color: var(--gold); border: 1px solid rgba(245,183,0,0.4);
-    }
-    .tier-pill.gtd { background: rgba(34,197,94,0.18); color: var(--green); border-color: var(--green); }
-    .tier-pill.fcfs { background: rgba(56,189,248,0.18); color: var(--blue); border-color: var(--blue); }
-    .pass-user { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .pass-avatar {
-      width: 48px; height: 48px; border-radius: 10px; background: var(--gold);
-      color: #090805; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px;
-    }
-    .pass-meta { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
-    .ref-box {
-      background: #090907; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
-      font-size: 11px; color: var(--muted); word-break: break-all; margin: 10px 0 12px;
-    }
-    .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .collab-subcard {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px 16px; margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .collab-subcard b { display: block; font-size: 13px; color: var(--text); }
-    .collab-subcard span { font-size: 12px; color: var(--muted); }
-
-    /* Mini Pop-Up Page After Join */
-    .mini-modal-backdrop {
-      position: fixed; inset: 0; z-index: 90;
-      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .mini-modal-backdrop.open { display: flex; }
-    .mini-modal {
-      width: 100%; max-width: 460px;
-      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
-      border: 1px solid rgba(245,183,0,0.6); border-radius: 16px; padding: 20px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
-    }
-    .mini-modal-top {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
-    }
-    .mini-close {
-      background: #16140f; border: 1px solid var(--line); color: var(--text);
-      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .mini-close:hover { border-color: var(--gold); color: var(--gold); }
-
-    .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .rank-summary-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-    }
-    .rank-stat-pill {
-      background: #0c0b08; border: 1px solid var(--line); border-radius: 9px;
-      padding: 8px 12px; font-size: 12px; color: var(--muted);
-    }
-    .rank-stat-pill b { color: var(--gold); }
-    .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .rank-table-wrap { overflow-x: auto; }
-    .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .rank-table th, .rank-table td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; }
-    .rank-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .rank-num { font-weight: 900; color: var(--gold); }
-    .ref-badge {
-      display: inline-block; background: var(--gold-soft); color: var(--gold);
-      border: 1px solid rgba(245,183,0,0.35); padding: 3px 9px; border-radius: 999px;
-      font-weight: 800; font-size: 12px;
-    }
-
-    .admin-box {
-      background: var(--panel); border: 1px solid rgba(245,183,0,0.5); border-radius: 14px; padding: 18px;
-    }
-    .admin-list { max-height: 220px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
-    .admin-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .toast {
-      margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
-    }
-    .toast.ok { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
-    .toast.err { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
-    .foot {
-      border-top: 1px solid var(--line); padding: 20px 0 36px; margin-top: 36px;
-      font-size: 12px; color: var(--muted);
-    }
-    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .foot-links a:hover { color: var(--gold); }
-    @media (max-width: 820px) { .waitlist-grid { grid-template-columns: 1fr; } }
-  </style>
-
-  <section class="sec" id="waitlist">
+    <section class="sec" id="waitlist">
     <div class="container">
       <div class="sec-tag">02 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
       <h2 class="sec-title">CLAIM YOUR WAITLISTED CARD.</h2>
@@ -438,25 +436,30 @@
             <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank">Collab CM (@Hexlion_cm)</a>
           </div>
 
+          <!-- Admin User Selection & Tier Box -->
           <div class="admin-box" id="adminBox" style="display:none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <strong style="font-size:14px;">Admin Tier Selector (GTD / FCFS / Public)</strong>
-              <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet()">Sync Sheet</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <strong style="font-size:14px; color:var(--gold);">Admin: Select Waitlisted User &amp; Tier</strong>
+              <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet(true)">Sync Sheet</button>
+            </div>
+            <div class="f-group" style="margin-bottom:10px;">
+              <label for="adminSearchInput">Filter Users by @Handle or 0x Wallet</label>
+              <input id="adminSearchInput" class="f-input" type="text" placeholder="Search applicant in admin list..." oninput="populateAdminDropdown(); renderAdminList();" />
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <select id="adminEntrySelect" class="f-select" style="flex:1; min-width:150px;">
-                <option value="">-- Select entry --</option>
+              <select id="adminEntrySelect" class="f-select" style="flex:1; min-width:170px;">
+                <option value="">-- Select waitlisted user --</option>
               </select>
-              <select id="adminTierSelect" class="f-select" style="width:125px;">
-                <option value="Public">Public</option>
+              <select id="adminTierSelect" class="f-select" style="width:120px;">
                 <option value="GTD">GTD</option>
                 <option value="FCFS">FCFS</option>
+                <option value="Public">Public</option>
               </select>
               <button class="btn" style="padding:10px 14px;" onclick="applyAdminTier()">Set Tier</button>
             </div>
             <div id="adminToast"></div>
             <div class="admin-list" id="adminEntriesList">
-              <div style="color:var(--muted);">Loading entries...</div>
+              <div style="color:var(--muted);">Loading waitlisted users...</div>
             </div>
           </div>
         </div>
@@ -564,6 +567,47 @@
     const refFromUrl = (urlParams.get('ref') || '').trim();
     const isAdminQuery = urlParams.get('admin') === ADMIN_CODE;
 
+    function pickField(row, keys) {
+      if (!row || typeof row !== 'object') return '';
+      const map = {};
+      Object.keys(row).forEach(k => {
+        map[k.trim().toLowerCase()] = row[k];
+      });
+      for (const key of keys) {
+        const val = map[key.toLowerCase()];
+        if (val !== undefined && val !== null && String(val).trim() !== '') {
+          return String(val).trim();
+        }
+      }
+      return '';
+    }
+
+    function normalizeSheetRow(raw, idx) {
+      const id = pickField(raw, ['id', 'passid', 'pass_id', 'code']) || ('HL-' + String(idx + 1).padStart(4, '0'));
+      const handle = normHandle(pickField(raw, ['handle', 'xhandle', 'x_handle', 'username', 'twitter']));
+      const wallet = pickField(raw, ['wallet', 'address', 'evm', 'evmwallet', 'evm_wallet']);
+      const proofUrl = pickField(raw, ['proofurl', 'proof_url', 'proof', 'link']);
+      const tier = pickField(raw, ['tier', 'status', 'role']) || 'Public';
+      const referralsRaw = pickField(raw, ['referrals', 'refs', 'invites', 'referral']);
+      const referrals = Number.isFinite(Number(referralsRaw)) && referralsRaw !== '' ? Number(referralsRaw) : 0;
+      const tasksRaw = pickField(raw, ['tasksdone', 'tasks_done', 'tasks']);
+      const tasksDone = Number.isFinite(Number(tasksRaw)) && tasksRaw !== '' ? Number(tasksRaw) : 3;
+      const referredBy = pickField(raw, ['referredby', 'referred_by', 'ref']);
+      const createdAt = pickField(raw, ['createdat', 'created_at', 'date']);
+
+      return {
+        id,
+        handle,
+        wallet,
+        proofUrl,
+        tier,
+        referrals: String(referrals),
+        tasksDone: String(tasksDone),
+        referredBy,
+        createdAt
+      };
+    }
+
     function normHandle(raw) {
       const s = String(raw || '').trim().replace(/^@+/, '');
       return s ? '@' + s : '';
@@ -571,7 +615,7 @@
 
     function shortWallet(w) {
       const s = String(w || '').trim();
-      if (!s.startsWith('0x') || s.length < 10) return '0x0000...0000';
+      if (!s.startsWith('0x') || s.length < 10) return s || '0x0000...0000';
       return s.slice(0, 6) + '...' + s.slice(-4);
     }
 
@@ -749,12 +793,25 @@
       }).join('');
     }
 
+    function getFilteredAdminEntries() {
+      const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase().replace(/^@+/, '');
+      if (!q) return entriesCache;
+      return entriesCache.filter(r =>
+        String(r.handle || '').toLowerCase().replace(/^@+/, '').includes(q) ||
+        String(r.wallet || '').toLowerCase().includes(q) ||
+        String(r.id || '').toLowerCase().includes(q)
+      );
+    }
+
     async function syncFromSheet(showFeedback = false) {
       try {
         const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('SheetDB GET failed');
         const data = await res.json();
-        entriesCache = Array.isArray(data) ? data.filter(r => r.wallet || r.handle) : [];
+        const rows = Array.isArray(data) ? data : [];
+        entriesCache = rows
+          .map((r, i) => normalizeSheetRow(r, i))
+          .filter(r => r.wallet || r.handle);
         sheetSyncStatus = 'ok';
         populateAdminDropdown();
         renderAdminList();
@@ -771,35 +828,56 @@
       } catch (err) {
         console.error('Sheet sync error:', err);
         sheetSyncStatus = 'error';
+        populateAdminDropdown();
+        renderAdminList();
         renderRankTable();
       }
     }
 
     function populateAdminDropdown() {
       const sel = document.getElementById('adminEntrySelect');
+      if (!sel) return;
       const prev = sel.value;
-      sel.innerHTML = '<option value="">-- Select entry --</option>' + entriesCache.map(r => {
+      const list = getFilteredAdminEntries();
+      sel.innerHTML = '<option value="">-- Select waitlisted user --</option>' + list.map(r => {
         const tier = r.tier || 'Public';
-        return `<option value="${r.id}">${r.id} • ${r.handle} (${tier})</option>`;
+        return `<option value="${r.id}">${r.id} • ${r.handle || shortWallet(r.wallet)} (${tier})</option>`;
       }).join('');
-      if (prev) sel.value = prev;
+      if (prev && list.some(x => x.id === prev)) sel.value = prev;
+    }
+
+    function selectUserInAdmin(id) {
+      const sel = document.getElementById('adminEntrySelect');
+      const target = entriesCache.find(r => r.id === id);
+      if (sel && target) {
+        sel.value = target.id;
+        const currentTier = (target.tier || 'Public');
+        if (['GTD', 'FCFS', 'Public'].includes(currentTier)) {
+          document.getElementById('adminTierSelect').value = currentTier;
+        }
+      }
     }
 
     function renderAdminList() {
       const box = document.getElementById('adminEntriesList');
-      if (!entriesCache.length) {
-        box.innerHTML = '<div style="color:var(--muted);">No entries yet.</div>';
+      if (!box) return;
+      const list = getFilteredAdminEntries();
+      if (!list.length) {
+        box.innerHTML = `<div style="color:var(--muted);">${sheetSyncStatus === 'error' ? 'Could not load entries from SheetDB.' : 'No waitlisted users found.'}</div>`;
         return;
       }
-      box.innerHTML = entriesCache.slice().reverse().map(r => {
+      box.innerHTML = list.slice().reverse().map(r => {
         const t = r.tier || 'Public';
         return `
           <div class="admin-row">
-            <div>
-              <b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>
-              ${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}
+            <div style="cursor:pointer;" onclick="selectUserInAdmin('${r.id}')">
+              <b>${r.handle || r.id}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>
+              ${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" onclick="event.stopPropagation();" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}
             </div>
-            <span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span>
+              <button class="btn btn-ghost" style="padding:3px 8px; font-size:11px;" onclick="selectUserInAdmin('${r.id}')">Select</button>
+            </div>
           </div>
         `;
       }).join('');
@@ -911,7 +989,7 @@
       const tier = document.getElementById('adminTierSelect').value;
 
       if (!id) {
-        adminToast.innerHTML = '<div class="toast err">Please select an entry first.</div>';
+        adminToast.innerHTML = '<div class="toast err">Please select a waitlisted user first.</div>';
         return;
       }
 
@@ -933,87 +1011,4 @@
     async function checkEligibility() {
       const rawQ = document.getElementById('checkQuery').value.trim().toLowerCase();
       const box = document.getElementById('checkResult');
-      if (!rawQ) return;
-      await syncFromSheet();
-
-      const cleanQ = rawQ.replace(/^@+/, '');
-      const found = entriesCache.find(r => {
-        const w = String(r.wallet || '').trim().toLowerCase();
-        const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
-        return w === rawQ || h === cleanQ;
-      });
-
-      if (found) {
-        const rec = findRankedRecord(found.wallet || found.handle);
-        const t = rec ? rec.effectiveTier : (found.tier || 'Public');
-        const rankVal = rec ? rec.rank : '—';
-        renderPassFromEntry(found);
-        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${rankVal}</b> • Status: <b>${t}</b></div>`;
-      } else {
-        box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
-      }
-    }
-
-    function downloadPassCard() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 960;
-      canvas.height = 520;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#0d0b07';
-      ctx.fillRect(0, 0, 960, 520);
-      ctx.strokeStyle = '#f5b700';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(20, 20, 920, 480);
-
-      const drawTextAndSave = (imgEl) => {
-        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(690, 65, 210, 230, 16);
-          ctx.clip();
-          ctx.drawImage(imgEl, 690, 65, 210, 230);
-          ctx.restore();
-        }
-
-        ctx.fillStyle = '#f5b700';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (TOP 250 REFS = GTD)', 50, 75);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 38px sans-serif';
-        ctx.fillText(document.getElementById('cardHandle').textContent, 50, 155);
-
-        ctx.fillStyle = '#b8b09c';
-        ctx.font = '22px monospace';
-        ctx.fillText(currentCardEntry ? currentCardEntry.wallet : document.getElementById('cardWallet').textContent, 50, 205);
-
-        ctx.fillStyle = '#f5b700';
-        ctx.font = 'bold 22px sans-serif';
-        ctx.fillText(document.getElementById('cardStats').textContent, 50, 275);
-        ctx.fillText('TIER: ' + document.getElementById('cardTierBadge').textContent, 50, 325);
-
-        ctx.fillStyle = '#a69e8a';
-        ctx.font = '16px sans-serif';
-        ctx.fillText(document.getElementById('cardRefLink').textContent, 50, 445);
-
-        const link = document.createElement('a');
-        link.download = 'hexlion-waitlist-card.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      };
-
-      const lionImg = document.getElementById('genesisLionImg');
-      drawTextAndSave(lionImg);
-    }
-
-    function shareCardOnX() {
-      const h = document.getElementById('cardHandle').textContent;
-      const tier = document.getElementById('cardTierBadge').textContent;
-      const ref = document.getElementById('cardRefLink').textContent;
-      const txt = encodeURIComponent(`Claimed my HexLion Waitlisted Card (${h}) — Status: ${tier}! Top 250 referrers lock in GTD on BNB Chain × OpenSea @HexLionBNB\n${ref}`);
-      window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
-    }
-
-    function copyInviteLink() {
-      const ref = document.getElementById('ca
+      
