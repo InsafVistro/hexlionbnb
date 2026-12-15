@@ -224,7 +224,7 @@
       </div>
     </div>
   </section>
-    <style>
+      <style>
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
     .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     .f-group { margin-bottom: 14px; }
@@ -373,7 +373,6 @@
             <div id="checkResult"></div>
           </div>
         </div>
-
         <div>
           <div class="pass-preview" id="passPreviewBox">
             <div class="pass-head">
@@ -489,9 +488,9 @@
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-  </footer>
-    <script>
-    const SHEETDB_URL = 'https://sheetdb.io/api/v1/phsqpgdguy3g8';
+        </footer>
+            <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
     const ADMIN_CODE = 'hexlion2026';
     const TOP_250_GTD_LIMIT = 250;
     let entriesCache = [];
@@ -644,9 +643,10 @@
 
     async function syncFromSheet() {
       try {
-        const res = await fetch(`${SHEETDB_URL}?t=${Date.now()}`);
+        const res = await fetch(`${API_URL}?t=${Date.now()}`);
         const data = await res.json();
-        entriesCache = Array.isArray(data) ? data.filter(r => r.wallet || r.handle) : [];
+        const rows = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
+        entriesCache = rows.filter(r => r && (r.wallet || r.handle));
         populateAdminDropdown();
         renderAdminList();
         renderRankTable();
@@ -698,10 +698,14 @@
       const inviter = entriesCache.find(r => String(r.handle || '').toLowerCase() === refTag.toLowerCase());
       if (!inviter || !inviter.id) return;
       const nextRefs = Number(inviter.referrals || 0) + 1;
-      await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(inviter.id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: { referrals: String(nextRefs) } })
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'update',
+          id: inviter.id,
+          updates: { referrals: String(nextRefs) }
+        })
       });
     }
 
@@ -767,10 +771,10 @@
           createdAt: new Date().toISOString()
         };
 
-        const res = await fetch(SHEETDB_URL, {
+        const res = await fetch(API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: [newRow] })
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'create', row: newRow })
         });
         if (!res.ok) throw new Error('POST failed');
 
@@ -782,7 +786,7 @@
         toast.innerHTML = '<div class="toast ok">Card generated &amp; saved to Google Sheet (Top 250 ranks lock in GTD).</div>';
         await syncFromSheet();
       } catch (err) {
-        toast.innerHTML = '<div class="toast err">Could not save to Google Sheet. Check Sheet permissions &amp; SheetDB.</div>';
+        toast.innerHTML = '<div class="toast err">Could not save to Google Sheet. Check Sheet permissions &amp; Apps Script.</div>';
       }
 
       btn.disabled = false;
@@ -801,12 +805,16 @@
 
       adminToast.innerHTML = `<div class="toast ok">Updating ${id} to ${tier} in Google Sheet...</div>`;
       try {
-        const res = await fetch(`${SHEETDB_URL}/id/${encodeURIComponent(id)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: { tier: tier } })
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'update',
+            id: id,
+            updates: { tier: tier }
+          })
         });
-        if (!res.ok) throw new Error('PATCH failed');
+        if (!res.ok) throw new Error('UPDATE failed');
         adminToast.innerHTML = `<div class="toast ok">Updated ${id} → <b>${tier}</b> in Google Sheet!</div>`;
         await syncFromSheet();
       } catch (err) {
