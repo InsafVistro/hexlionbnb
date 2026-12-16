@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HEXLION — A New Breed. A New Pride. | BNB Chain × OpenSea</title>
+  <title>HEXLION — Hand-Drawn Ink Pride | BNB Chain × OpenSea</title>
   <style>
     :root {
       --bg: #070706;
       --panel: #100f0c;
       --panel-2: #16140f;
       --line: #282317;
+      --ink: #040403;
       --gold: #f5b700;
       --gold-2: #ffd43b;
       --gold-soft: rgba(245, 183, 0, 0.14);
@@ -22,7 +23,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at 75% 8%, rgba(245,183,0,0.09), transparent 42%), var(--bg);
+      background:
+        radial-gradient(circle at 75% 8%, rgba(245,183,0,0.09), transparent 42%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 6px),
+        var(--bg);
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
@@ -33,32 +37,34 @@
     /* Navbar */
     .nav {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(7,7,6,0.9); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(7,7,6,0.92); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
     }
     .nav-inner {
       max-width: 1120px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.6px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.7px; }
     .brand-logo {
-      width: 28px; height: 28px; border-radius: 6px; object-fit: cover;
-      border: 1px solid rgba(245,183,0,0.55); background: #14110a; display: block;
+      width: 30px; height: 30px; border-radius: 6px; object-fit: cover;
+      border: 2px solid var(--gold); box-shadow: 2px 2px 0 var(--ink);
+      background: #14110a; display: block;
     }
-    .nav-links { display: flex; gap: 20px; font-size: 13px; color: var(--muted); }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
     .nav-links a:hover { color: var(--gold); }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: var(--gold); color: #090805; font-weight: 800; font-size: 13px;
-      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--gold);
-      cursor: pointer; transition: 0.15s ease;
+      padding: 9px 14px; border-radius: 8px; border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink); cursor: pointer; transition: 0.15s ease;
     }
-    .btn:hover { background: var(--gold-2); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:hover { background: var(--gold-2); transform: translate(-1px, -1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .btn-ghost {
-      background: var(--panel); color: var(--text); border: 1px solid var(--line); font-weight: 600;
+      background: var(--panel); color: var(--text); border: 1.5px solid var(--line);
+      box-shadow: 2px 2px 0 var(--ink); font-weight: 600;
     }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
@@ -67,7 +73,7 @@
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 28px; align-items: center; }
     .eyebrow {
       display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.1px;
-      color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(245,183,0,0.3);
+      color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(245,183,0,0.35);
       padding: 5px 10px; border-radius: 6px; margin-bottom: 14px;
     }
     .hero h1 { font-size: 46px; line-height: 1.05; font-weight: 900; letter-spacing: -1px; margin-bottom: 14px; }
@@ -76,7 +82,8 @@
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 540px; }
     .kpi {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 10px; padding: 12px 14px;
     }
     .kpi b { display: block; font-size: 18px; color: var(--gold); }
     .kpi span { font-size: 11px; color: var(--muted); }
@@ -84,13 +91,13 @@
     /* Genesis Card Showcase */
     .showcase-frame {
       background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
-      border: 1px solid rgba(245,183,0,0.5); border-radius: 16px; padding: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      border: 2px solid rgba(245,183,0,0.65); border-radius: 16px; padding: 14px;
+      box-shadow: 6px 6px 0 var(--ink), 0 20px 50px rgba(0,0,0,0.65);
     }
     .showcase-art {
       width: 100%; aspect-ratio: 4/4.3; border-radius: 12px;
       background: #0d0c09;
-      border: 1px solid var(--line);
+      border: 2px solid var(--ink);
       position: relative; overflow: hidden;
     }
     .showcase-img {
@@ -99,7 +106,7 @@
     .showcase-overlay {
       position: absolute; inset: auto 0 0 0;
       padding: 18px 14px 12px;
-      background: linear-gradient(to top, rgba(7,7,6,0.94), rgba(7,7,6,0.55) 65%, transparent);
+      background: linear-gradient(to top, rgba(7,7,6,0.95), rgba(7,7,6,0.62) 65%, transparent);
       text-align: left;
     }
     .showcase-foot {
@@ -109,14 +116,15 @@
     .showcase-foot strong { color: var(--text); display: block; font-size: 13px; }
 
     /* Sections */
-    .sec { padding: 44px 0; border-top: 1px solid var(--line); }
+    .sec { padding: 44px 0; border-top: 1.5px solid var(--line); }
     .sec-tag { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; }
     .sec-title { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 680px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .box {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 12px; padding: 18px;
     }
     .mini-tag {
       display: inline-block; font-size: 10px; font-weight: 800; color: var(--gold);
@@ -125,6 +133,29 @@
     .box h3 { font-size: 16px; margin-bottom: 6px; }
     .box p { font-size: 13px; color: var(--muted); }
 
+    /* Hand-Drawn Collection Preview */
+    .art-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .art-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .art-card img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
+      border-bottom: 1.5px solid var(--line);
+    }
+    .art-body { padding: 10px; }
+    .art-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .art-id { font-size: 12px; font-weight: 900; color: var(--text); }
+    .art-badge {
+      font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 4px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,183,0,0.4);
+      text-transform: uppercase;
+    }
+    .art-name { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    @media (max-width: 980px) {
+      .art-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 820px) {
       .hero-grid, .grid-3 { grid-template-columns: 1fr; }
       .hero h1 { font-size: 36px; }
@@ -137,14 +168,14 @@
     <div class="nav-inner">
       <a class="brand" href="#">
         <img
-          src="lion.jpg"
-          alt="HexLion Logo"
+          src="./1.png"
+          alt="HexLion Genesis #1 Logo"
           class="brand-logo"
-          onerror="this.onerror=null; this.src='./lion.jpg';"
         />
         <span>HEXLION</span>
       </a>
       <div class="nav-links">
+        <a href="#art-preview">Art</a>
         <a href="#phases">Mint Phases</a>
         <a href="#waitlist">Waitlist</a>
         <a href="#leaderboard">Ranks</a>
@@ -160,10 +191,10 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">BNB CHAIN × OPENSEA</span>
+        <span class="eyebrow">HAND-DRAWN INK • BNB CHAIN × OPENSEA</span>
         <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
         <p class="lead">
-          2,222 3D Cyber-Lion NFTs engineered for the BNB Chain ecosystem and launching on OpenSea.
+          2,222 raw hand-drawn comic ink Lion NFTs crafted with crosshatching and screenprint grain for BNB Chain, launching as a Free Mint on OpenSea.
           Complete tasks, climb referral ranks (Top 250 = GTD), claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
         </p>
         <div class="hero-cta">
@@ -173,7 +204,7 @@
         <div class="kpi-row">
           <div class="kpi"><b>2,222</b><span>Total Supply</span></div>
           <div class="kpi"><b>TOP 250</b><span>Referral GTD</span></div>
-          <div class="kpi"><b>OpenSea</b><span>Marketplace</span></div>
+          <div class="kpi"><b>FREE MINT</b><span>BNB × OpenSea</span></div>
         </div>
       </div>
 
@@ -181,20 +212,64 @@
         <div class="showcase-art">
           <img
             id="genesisLionImg"
-            src="lion.jpg"
-            alt="Genesis Pride #0001 Cyber-Lion"
+            src="./1.png"
+            alt="Genesis Pride #0001 Hand-Drawn Lion"
             class="showcase-img"
-            onerror="this.onerror=null; this.src='./lion.jpg';"
           />
           <div class="showcase-overlay">
             <div style="font-size:10px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
-            <div style="font-size:17px; font-weight:900; margin-top:2px;">CYBER-LION #0001</div>
+            <div style="font-size:17px; font-weight:900; margin-top:2px;">HEX-LION #0001 • GENESIS</div>
           </div>
         </div>
 
         <div class="showcase-foot">
-          <div><strong>GENESIS PRIDE #0001</strong><span>Cyber-Lion Collection</span></div>
+          <div><strong>GENESIS PRIDE #0001</strong><span>Hand-Drawn Ink Collection</span></div>
           <div style="text-align:right;"><strong>2,222 Supply</strong><span>BNB Chain</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="art-preview">
+    <div class="container">
+      <div class="sec-tag">01 / HAND-DRAWN INK ARTWORK</div>
+      <h2 class="sec-title">GENESIS &amp; LEGENDARY PRIDE</h2>
+      <p class="sec-sub">Raw ink lines, comic crosshatching, and screenprint grain across our Genesis and Legendary pieces.</p>
+      <div class="art-grid">
+        <div class="art-card">
+          <img src="./1.png" alt="HexLion #1 Genesis" />
+          <div class="art-body">
+            <div class="art-top"><span class="art-id">#1</span><span class="art-badge">Genesis</span></div>
+            <div class="art-name">Golden mane &amp; fur • Iconic stare</div>
+          </div>
+        </div>
+        <div class="art-card">
+          <img src="./2.png" alt="HexLion #2 Legendary" />
+          <div class="art-body">
+            <div class="art-top"><span class="art-id">#2</span><span class="art-badge">Legendary</span></div>
+            <div class="art-name">Royal gold &amp; obsidian mantle</div>
+          </div>
+        </div>
+        <div class="art-card">
+          <img src="./3.png" alt="HexLion #3 Legendary" />
+          <div class="art-body">
+            <div class="art-top"><span class="art-id">#3</span><span class="art-badge">Legendary</span></div>
+            <div class="art-name">Crimson &amp; copper • Fierce roar</div>
+          </div>
+        </div>
+        <div class="art-card">
+          <img src="./4.png" alt="HexLion #4 Legendary" />
+          <div class="art-body">
+            <div class="art-top"><span class="art-id">#4</span><span class="art-badge">Legendary</span></div>
+            <div class="art-name">Charcoal &amp; cyan visor • Sharp stare</div>
+          </div>
+        </div>
+        <div class="art-card">
+          <img src="./5.png" alt="HexLion #5 Legendary" />
+          <div class="art-body">
+            <div class="art-top"><span class="art-id">#5</span><span class="art-badge">Legendary</span></div>
+            <div class="art-name">Ivory silver &amp; violet-plum robe</div>
+          </div>
         </div>
       </div>
     </div>
@@ -202,7 +277,7 @@
 
   <section class="sec" id="phases">
     <div class="container">
-      <div class="sec-tag">01 / ALLOWLIST PHASES</div>
+      <div class="sec-tag">02 / ALLOWLIST PHASES</div>
       <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
       <p class="sec-sub">Fair distribution rewarding early supporters, active raiders, top 250 referrers (GTD), and BNB Chain collectors.</p>
       <div class="grid-3">
@@ -219,22 +294,25 @@
         <div class="box">
           <span class="mini-tag">PHASE 03 • PUBLIC</span>
           <h3>OpenSea Launch</h3>
-          <p>Remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Cyber-Lions are minted.</p>
+          <p>Remaining supply opens to the public on BNB Chain via OpenSea until all 2,222 Lions are minted.</p>
         </div>
       </div>
     </div>
   </section>
-      <style>
+    <style>
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
-    .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .form-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+    }
     .f-group { margin-bottom: 14px; }
     .f-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
     .f-input, .f-select {
-      width: 100%; background: #090907; border: 1px solid var(--line); color: var(--text);
+      width: 100%; background: #090907; border: 1.5px solid var(--line); color: var(--text);
       padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none;
     }
     .f-input:focus, .f-select:focus { border-color: var(--gold); }
-    .task-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #0c0b08; margin-bottom: 14px; }
+    .task-box { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; background: #0c0b08; margin-bottom: 14px; }
     .task-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;
@@ -246,7 +324,8 @@
 
     .pass-preview {
       background: linear-gradient(155deg, #1b170e 0%, #0c0b08 100%);
-      border: 1px solid rgba(245,183,0,0.45); border-radius: 14px; padding: 18px; margin-bottom: 14px;
+      border: 2px solid rgba(245,183,0,0.6); box-shadow: 5px 5px 0 var(--ink);
+      border-radius: 14px; padding: 18px; margin-bottom: 14px;
     }
     .pass-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .pass-title { font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.8px; }
@@ -260,15 +339,19 @@
     .pass-avatar {
       width: 48px; height: 48px; border-radius: 10px; background: var(--gold);
       color: #090805; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px;
+      border: 2px solid var(--ink);
     }
     .pass-meta { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
     .ref-box {
-      background: #090907; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+      background: #090907; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 10px;
       font-size: 11px; color: var(--muted); word-break: break-all; margin: 10px 0 12px;
     }
     .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .rank-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+    }
     .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .rank-table-wrap { overflow-x: auto; }
     .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -282,14 +365,16 @@
     }
 
     .collab-box {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     }
     .collab-box h3 { font-size: 18px; margin-bottom: 4px; }
     .collab-box p { font-size: 13px; color: var(--muted); max-width: 620px; }
 
     .admin-box {
-      background: var(--panel); border: 1px solid rgba(245,183,0,0.5); border-radius: 14px; padding: 18px;
+      background: var(--panel); border: 2px solid rgba(245,183,0,0.6); box-shadow: 4px 4px 0 var(--ink);
+      border-radius: 14px; padding: 18px;
     }
     .admin-list { max-height: 220px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
     .admin-row {
@@ -302,7 +387,7 @@
     .toast.ok { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
     .toast.err { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
     .foot {
-      border-top: 1px solid var(--line); padding: 20px 0 36px; margin-top: 36px;
+      border-top: 1.5px solid var(--line); padding: 20px 0 36px; margin-top: 36px;
       font-size: 12px; color: var(--muted);
     }
     .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
@@ -313,7 +398,7 @@
 
   <section class="sec" id="waitlist">
     <div class="container">
-      <div class="sec-tag">02 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
+      <div class="sec-tag">03 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
       <h2 class="sec-title">CLAIM YOUR WAITLISTED CARD.</h2>
       <p class="sec-sub">
         Top 250 on the referral leaderboard lock in GTD. Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check GTD, FCFS, or Public status.
@@ -373,6 +458,7 @@
             <div id="checkResult"></div>
           </div>
         </div>
+
         <div>
           <div class="pass-preview" id="passPreviewBox">
             <div class="pass-head">
@@ -426,7 +512,7 @@
 
   <section class="sec" id="leaderboard">
     <div class="container">
-      <div class="sec-tag">03 / TOP 250 REFERRAL RANKS = GTD</div>
+      <div class="sec-tag">04 / TOP 250 REFERRAL RANKS = GTD</div>
       <h2 class="sec-title">APPLICANTS &amp; REFERRAL RANKS</h2>
       <p class="sec-sub">
         Top 250 rank holders on the referral leaderboard lock in GTD. Search your @handle or 0x wallet below to check your current rank.
@@ -465,7 +551,7 @@
 
   <section class="sec" id="collab">
     <div class="container">
-      <div class="sec-tag">04 / PROJECT COLLABORATIONS</div>
+      <div class="sec-tag">05 / PROJECT COLLABORATIONS</div>
       <h2 class="sec-title">COLLAB MANAGER</h2>
       <p class="sec-sub">For WL swaps, giveaways, and partner collabs on Telegram, reach out directly to our Collab Manager.</p>
       <div class="collab-box">
@@ -488,8 +574,8 @@
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-        </footer>
-            <script>
+  </footer>
+    <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
     const ADMIN_CODE = 'hexlion2026';
     const TOP_250_GTD_LIMIT = 250;
