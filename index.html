@@ -322,7 +322,6 @@
           <div class="kpi"><b>FREE MINT</b><span>BNB × OpenSea</span></div>
         </div>
       </div>
-
       <div class="showcase-frame">
         <div class="showcase-art">
           <img id="genesisLionImg" src="./1.png" alt="Genesis Pride #0001 Hand-Drawn Lion" class="showcase-img" onerror="this.src='./1.png'" />
@@ -393,8 +392,7 @@
       </div>
     </div>
   </div>
-
-  <section class="sec" id="phases">
+    <section class="sec" id="phases">
     <div class="container">
       <div class="sec-tag">02 / ALLOWLIST PHASES</div>
       <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
@@ -488,7 +486,7 @@
               <div class="pass-avatar" id="cardAvatar">HL</div>
               <div>
                 <div style="font-weight:800; font-size:15px;" id="cardHandle">@YourXHandle</div>
-                <div style="font-size:12px; color:var(--muted);" id="cardWallet">0x0000...0000</div>
+                <div style="font-size:12px; color:var(--muted);" id="cardLionLabel">Auto Lion: #1 • No Wallet Shown</div>
               </div>
             </div>
             <div class="pass-meta" id="cardStats">PASS #HL-0000 • RANK #— • 0 REFS • 0/3 TASKS</div>
@@ -497,15 +495,33 @@
             </div>
             <div class="ref-box" id="cardRefLink">https://hexlionbnb.vercel.app/?ref=YourXHandle</div>
             <div class="card-btns">
-              <button class="btn" style="padding:8px 12px; font-size:12px;" onclick="downloadPassCard()">Download Card (PNG)</button>
-              <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="shareCardOnX()">Share Card on X</button>
-              <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="copyInviteLink()">Invite Friends (Copy Link)</button>
+              <button class="btn" style="padding:8px 12px; font-size:12px;" onclick="openPassModal()">View &amp; Download Card</button>
+              <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="shareCardOnX()">Post on X</button>
+              <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="copyInviteLink()">Invite Link</button>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="art-modal-backdrop" id="passModalBackdrop" onclick="closePassModal(event)">
+    <div class="art-modal" style="grid-template-columns:1fr; max-width:600px;" onclick="event.stopPropagation()">
+      <div style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="art-badge">WAITLISTED PASS READY</span>
+          <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="closePassModal()">✕</button>
+        </div>
+        <canvas id="passModalCanvas" width="1200" height="630" style="width:100%; border-radius:12px; border:1.5px solid var(--line); display:block; background:#090806;"></canvas>
+        <div class="card-btns" style="margin-top:12px;">
+          <button class="btn" style="flex:1;" onclick="downloadPassCard()">Download PNG</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="shareCardOnX()">Post on X</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="copyInviteLink()">Invite Link</button>
+        </div>
+        <div class="note-tiny">Tip: X composer mein pre-filled lines auto-fill hongi; downloaded PNG attach kar lo.</div>
+      </div>
+    </div>
+  </div>
 
   <section class="sec" id="leaderboard">
     <div class="container">
@@ -572,10 +588,12 @@
   </footer>
     <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
+    const CARD_BG_URL = './card-bg.png';
     const TOP_250_GTD_LIMIT = 250;
     let entriesCache = [];
     let currentCardEntry = null;
     let showAllRanks = false;
+    let cachedCardBg = null;
 
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
@@ -633,16 +651,24 @@
       const hit = findRankedRecord(walletOrHandle);
       return hit ? hit.rank : '—';
     }
+    function pickLionIdForEntry(entry) {
+      const key = String((entry && (entry.handle || entry.id)) || document.getElementById('wlHandle').value || '1').toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % 100000;
+      const topPicks = [1, 2, 3, 4, 5, 6, 7, 21, 25, 29, 33, 37, 41, 45, 49];
+      const pool = [...topPicks, ...Array.from({ length: 50 }, (_, i) => i + 1)];
+      return pool[hash % pool.length];
+    }
     function updateTaskPreview() {
       const done = countCheckedTasks();
       const h = normHandle(document.getElementById('wlHandle').value) || '@YourXHandle';
-      const w = document.getElementById('wlWallet').value.trim();
       const passId = currentCardEntry ? currentCardEntry.id : 'HL-0000';
       const refs = currentCardEntry ? Number(currentCardEntry.referrals || 0) : 0;
       const rankVal = currentCardEntry ? findRankForEntry(currentCardEntry.wallet || currentCardEntry.handle) : '—';
+      const lionId = pickLionIdForEntry(currentCardEntry || { handle: h });
       document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
       document.getElementById('cardHandle').textContent = h;
-      document.getElementById('cardWallet').textContent = shortWallet(w);
+      document.getElementById('cardLionLabel').textContent = `Auto Lion: #${lionId} • Wallet Hidden`;
       document.getElementById('cardStats').textContent = `PASS #${passId} • RANK #${rankVal} • ${refs} REFS • ${done}/3 TASKS`;
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
@@ -663,9 +689,10 @@
       const refs = Number(e.referrals || 0);
       const tasks = Number(e.tasksDone || 3);
       const rankVal = rec ? rec.rank : '—';
+      const lionId = pickLionIdForEntry(e);
       document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
       document.getElementById('cardHandle').textContent = h;
-      document.getElementById('cardWallet').textContent = shortWallet(e.wallet);
+      document.getElementById('cardLionLabel').textContent = `Auto Lion: #${lionId} • Wallet Hidden`;
       document.getElementById('cardStats').textContent = `PASS #${e.id || 'HL-0001'} • RANK #${rankVal} • ${refs} REFS • ${tasks}/3 TASKS`;
       const cleanTag = h.replace(/^@+/, '') || 'YourXHandle';
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
@@ -724,11 +751,16 @@
       const refTag = normHandle(refFromUrl);
       if (!refTag || refTag.toLowerCase() === newHandle.toLowerCase()) return;
       const inviter = entriesCache.find(r => String(r.handle || '').toLowerCase() === refTag.toLowerCase());
-      if (!inviter || !inviter.id) return;
-      const nextRefs = Number(inviter.referrals || 0) + 1;
+      if (!inviter) return;
       await fetch(API_URL, {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'update', id: inviter.id, updates: { referrals: String(nextRefs) } })
+        body: JSON.stringify({
+          action: 'referral',
+          id: inviter.id || '',
+          handle: inviter.handle || refTag,
+          referredBy: refTag,
+          newHandle: newHandle
+        })
       });
     }
     async function generateWaitlistedCard() {
@@ -756,6 +788,7 @@
           const rec = findRankedRecord(existing.wallet || existing.handle);
           renderPassFromEntry(existing);
           toast.innerHTML = '<div class="toast ok">Waitlisted card loaded! Current status: ' + (rec ? rec.effectiveTier : (existing.tier || 'Public')) + '</div>';
+          openPassModal(existing);
           btn.disabled = false;
           btn.textContent = 'Generate Waitlisted Card';
           return;
@@ -777,6 +810,9 @@
         renderRankTable();
         toast.innerHTML = '<div class="toast ok">Card generated &amp; saved to Google Sheet (Top 250 ranks lock in GTD).</div>';
         await syncFromSheet();
+        const synced = findRankedRecord(wallet) || newRow;
+        renderPassFromEntry(synced);
+        openPassModal(synced);
       } catch (err) {
         toast.innerHTML = '<div class="toast err">Could not save to Google Sheet. Check Sheet permissions &amp; Apps Script.</div>';
       }
@@ -791,44 +827,108 @@
       const found = findRankedRecord(rawQ);
       if (found) {
         renderPassFromEntry(found);
-        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${found.rank}</b> • Status: <b>${found.effectiveTier}</b></div>`;
+        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> — Rank: <b>#${found.rank}</b> • Status: <b>${found.effectiveTier}</b></div>`;
+        openPassModal(found);
       } else {
         box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
       }
     }
-    function downloadPassCard() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 960; canvas.height = 520;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#0d0b07'; ctx.fillRect(0, 0, 960, 520);
-      ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 920, 480);
-      const lionImg = document.getElementById('genesisLionImg');
-      if (lionImg && lionImg.complete && lionImg.naturalWidth > 0) {
-        ctx.save(); ctx.beginPath(); ctx.roundRect(690, 65, 210, 230, 16); ctx.clip();
-        ctx.drawImage(lionImg, 690, 65, 210, 230); ctx.restore();
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+    async function renderCardCanvas(canvasEl, entry) {
+      if (!canvasEl) return;
+      const ctx = canvasEl.getContext('2d');
+      const W = canvasEl.width, H = canvasEl.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (!cachedCardBg) cachedCardBg = await loadImageSafe(CARD_BG_URL);
+      if (cachedCardBg) {
+        ctx.drawImage(cachedCardBg, 0, 0, W, H);
+      } else {
+        ctx.fillStyle = '#090806'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, W - 48, H - 48);
       }
-      ctx.fillStyle = '#f5b700'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (TOP 250 REFS = GTD)', 50, 75);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px sans-serif';
-      ctx.fillText(document.getElementById('cardHandle').textContent, 50, 155);
-      ctx.fillStyle = '#b8b09c'; ctx.font = '22px monospace';
-      ctx.fillText(currentCardEntry ? currentCardEntry.wallet : document.getElementById('cardWallet').textContent, 50, 205);
-      ctx.fillStyle = '#f5b700'; ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(document.getElementById('cardStats').textContent, 50, 275);
-      ctx.fillText('TIER: ' + document.getElementById('cardTierBadge').textContent, 50, 325);
-      ctx.fillStyle = '#a69e8a'; ctx.font = '16px sans-serif';
-      ctx.fillText(document.getElementById('cardRefLink').textContent, 50, 445);
+
+      const lionId = pickLionIdForEntry(entry);
+      const lionImg = await loadImageSafe(`./${lionId}.png`);
+      if (lionImg) {
+        const fx = 816, fy = 128, fw = 285, fh = 392;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(fx, fy, fw, fh, 14);
+        ctx.clip();
+        const scale = Math.max(fw / lionImg.width, fh / lionImg.height);
+        const dw = lionImg.width * scale, dh = lionImg.height * scale;
+        ctx.drawImage(lionImg, fx + (fw - dw) / 2, fy + (fh - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+
+      const handle = (entry && entry.handle) || document.getElementById('cardHandle').textContent || '@YourXHandle';
+      const rec = findRankedRecord((entry && (entry.wallet || entry.handle)) || handle);
+      const passId = (entry && entry.id) || 'HL-0001';
+      const rank = rec ? `#${rec.rank}` : '#—';
+      const refs = entry ? Number(entry.referrals || 0) : 0;
+      const tier = (rec ? rec.effectiveTier : (entry && entry.tier) || 'Public').toUpperCase();
+      const refUrl = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(handle.replace(/^@+/, '') || 'YourXHandle')}`;
+
+      ctx.fillStyle = '#f7f4eb';
+      ctx.font = '900 44px Inter, sans-serif';
+      ctx.fillText(handle, 118, 178);
+
+      ctx.fillStyle = '#ffd43b';
+      ctx.font = '800 32px Inter, sans-serif';
+      ctx.fillText(passId, 118, 286);
+      ctx.fillText(`${refs} REFS`, 342, 286);
+      ctx.fillText(rank, 118, 412);
+
+      ctx.fillStyle = tier === 'GTD' ? '#22c55e' : (tier === 'FCFS' ? '#38bdf8' : '#f5b700');
+      ctx.fillText(tier, 342, 412);
+
+      ctx.fillStyle = '#f7f4eb';
+      ctx.font = '700 22px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(refUrl, W / 2, 594);
+      ctx.textAlign = 'left';
+    }
+    function openPassModal(entry) {
+      const backdrop = document.getElementById('passModalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('open');
+      renderCardCanvas(document.getElementById('passModalCanvas'), entry || currentCardEntry);
+    }
+    function closePassModal(e) {
+      if (!e || e.target.id === 'passModalBackdrop') {
+        document.getElementById('passModalBackdrop').classList.remove('open');
+      }
+    }
+    async function downloadPassCard() {
+      const temp = document.createElement('canvas');
+      temp.width = 1200; temp.height = 630;
+      await renderCardCanvas(temp, currentCardEntry);
       const link = document.createElement('a');
-      link.download = 'hexlion-waitlist-card.png';
-      link.href = canvas.toDataURL('image/png');
+      link.download = 'hexlion-waitlist-pass.png';
+      link.href = temp.toDataURL('image/png');
       link.click();
     }
     function shareCardOnX() {
       const h = document.getElementById('cardHandle').textContent;
       const tier = document.getElementById('cardTierBadge').textContent;
       const ref = document.getElementById('cardRefLink').textContent;
-      const txt = encodeURIComponent(`Claimed my HexLion Waitlisted Card (${h}) — Status: ${tier}! Top 250 referrers lock in GTD on BNB Chain × OpenSea @HexLionBNB\n${ref}`);
-      window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
+      const stats = document.getElementById('cardStats').textContent;
+      const txt = encodeURIComponent(
+        `I just claimed my HexLion Waitlisted Pass (${h}) — Tier: ${tier}!\n` +
+        `${stats}\n` +
+        `Hand-drawn ink Lions on BNB Chain × OpenSea. Top 250 referrers lock in GTD.\n` +
+        `Join via my link: ${ref} @HexLionBNB`
+      );
+      window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank', 'noopener');
     }
     function copyInviteLink() {
       navigator.clipboard.writeText(document.getElementById('cardRefLink').textContent);
@@ -934,8 +1034,10 @@
       if (!e || e.target.id === 'artModalBackdrop') document.getElementById('artModalBackdrop').classList.remove('open');
     }
     document.addEventListener('keydown', (e) => {
-      const backdrop = document.getElementById('artModalBackdrop');
-      if (!backdrop || !backdrop.classList.contains('open')) return;
+      const artBackdrop = document.getElementById('artModalBackdrop');
+      const passBackdrop = document.getElementById('passModalBackdrop');
+      if (passBackdrop && passBackdrop.classList.contains('open') && e.key === 'Escape') { closePassModal(); return; }
+      if (!artBackdrop || !artBackdrop.classList.contains('open')) return;
       if (e.key === 'Escape') closeArtModal();
       if (e.key === 'ArrowRight') stepArtModal(1);
       if (e.key === 'ArrowLeft') stepArtModal(-1);
