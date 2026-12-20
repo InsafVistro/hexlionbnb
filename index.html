@@ -103,7 +103,7 @@
       margin-top: 12px; font-size: 12px; color: var(--muted);
     }
     .showcase-foot strong { color: var(--text); display: block; font-size: 13px; }
-        .sec { padding: 44px 0; border-top: 1.5px solid var(--line); }
+    .sec { padding: 44px 0; border-top: 1.5px solid var(--line); }
     .sec-tag { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; }
     .sec-title { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 680px; }
@@ -293,10 +293,10 @@
   </style>
 </head>
 <body>
-    <nav class="nav">
+  <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
-        <img src="./1.png" alt="HexLion Genesis #1 Logo" class="brand-logo" />
+        <img src="./1.png" alt="HexLion Genesis #1 Logo" class="brand-logo" onerror="this.style.display='none'" />
         <span>HEXLION</span>
       </a>
       <div class="nav-links">
@@ -307,13 +307,12 @@
         <a href="#collab">Collab</a>
       </div>
       <div class="nav-actions">
-        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a>
+        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a>
         <a class="btn" href="#waitlist">Join Waitlist</a>
       </div>
     </div>
   </nav>
-
-  <section class="hero">
+    <section class="hero">
     <div class="container hero-grid">
       <div>
         <span class="eyebrow">HAND-DRAWN INK • BNB CHAIN × OPENSEA</span>
@@ -324,7 +323,7 @@
         </p>
         <div class="hero-cta">
           <a class="btn" href="#waitlist">Join Waitlist</a>
-          <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank">Follow on X</a>
+          <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Follow on X</a>
         </div>
         <div class="kpi-row">
           <div class="kpi"><b>1,111</b><span>Total Supply</span></div>
@@ -335,7 +334,7 @@
 
       <div class="showcase-frame">
         <div class="showcase-art">
-          <img id="genesisLionImg" src="./1.png" alt="Genesis Pride #0001 Hand-Drawn Lion" class="showcase-img" />
+          <img id="genesisLionImg" src="./1.png" alt="Genesis Pride #0001 Hand-Drawn Lion" class="showcase-img" onerror="this.src='./1.png'" />
           <div class="showcase-overlay">
             <div style="font-size:10px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
             <div style="font-size:17px; font-weight:900; margin-top:2px;">HEX-LION #0001 • GENESIS</div>
@@ -389,9 +388,9 @@
             <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="closeArtModal()">✕</button>
           </div>
           <h3 style="font-size:20px; margin-top:10px;" id="modalArtTitle">HEXLION #0001</h3>
-          <p style="font-size:12px; color:var(--gold); margin-top:2px;" id="modalArtSubtitle">Genesis Pride Core</p>
+          <p style="font-size:12px; color:var(--gold); margin-top:2px;" id="modalArtSubtitle">HexLion #0001</p>
           <div class="modal-detail-box">
-            <div><b>Traits &amp; Mood:</b> <span id="modalArtTraits">Golden mane &amp; fur, iconic front stare</span></div>
+            <div><b>Traits &amp; Mood:</b> <span id="modalArtTraits">Headgear: None | Eyewear: None | Outfit: Ornate gold/dark gear | Expression: Iconic stare | Fur: Golden mane &amp; fur</span></div>
             <div><b>Art Medium:</b> Hand-drawn comic ink, crosshatching &amp; screenprint grain</div>
             <div><b>Network:</b> BNB Chain × OpenSea (1,111 Supply)</div>
           </div>
@@ -403,7 +402,8 @@
       </div>
     </div>
   </div>
-    <section class="sec" id="phases">
+
+  <section class="sec" id="phases">
     <div class="container">
       <div class="sec-tag">02 / ALLOWLIST PHASES</div>
       <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
@@ -427,8 +427,7 @@
       </div>
     </div>
   </section>
-
-  <section class="sec" id="waitlist">
+    <section class="sec" id="waitlist">
     <div class="container">
       <div class="sec-tag">03 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
       <h2 class="sec-title">CLAIM YOUR WAITLISTED CARD.</h2>
@@ -452,19 +451,19 @@
               <div class="task-item">
                 <div class="task-left">
                   <input type="checkbox" id="taskFollow" onchange="updateTaskPreview()" />
-                  <span>Follow <a class="task-link" href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB</a> on X</span>
+                  <span>Follow <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a> on X</span>
                 </div>
               </div>
               <div class="task-item">
                 <div class="task-left">
                   <input type="checkbox" id="taskRepost" onchange="updateTaskPreview()" />
-                  <span>Like &amp; Repost <a class="task-link" href="https://x.com/HexLionBNB" target="_blank">Announcement Post</a></span>
+                  <span>Like &amp; Repost <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Announcement Post</a></span>
                 </div>
               </div>
               <div class="task-item">
                 <div class="task-left">
                   <input type="checkbox" id="taskComment" onchange="updateTaskPreview()" />
-                  <span>Comment &amp; Tag 1–2 friends on <a class="task-link" href="https://x.com/HexLionBNB" target="_blank">Announcement Post</a></span>
+                  <span>Comment &amp; Tag 1–2 friends on <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Announcement Post</a></span>
                 </div>
               </div>
             </div>
@@ -588,7 +587,7 @@
           <h3>Connect with @Hexlion_cm</h3>
           <p>Want to set up a collaboration or allowlist exchange for HexLion? Message our Collab Manager on Telegram for fast coordination.</p>
         </div>
-        <a class="btn" href="https://t.me/Hexlion_cm" target="_blank">Message on Telegram (t.me/Hexlion_cm)</a>
+        <a class="btn" href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">Message on Telegram (t.me/Hexlion_cm)</a>
       </div>
     </div>
   </section>
@@ -597,22 +596,21 @@
     <div class="container foot-inner">
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="foot-links">
-        <a href="https://x.com/HexLionBNB" target="_blank">@HexLionBNB on X</a>
+        <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB on X</a>
         <a href="javascript:void(0)" id="adminCsvLink" style="display:none;" onclick="exportCsv()">Export Data (CSV)</a>
         <a href="javascript:void(0)" onclick="focusAdmin()">Admin</a>
       </div>
     </div>
-                </footer>
-                  <script>
+  </footer>
+    <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
-    const ADMIN_CODE = 'hexlion2026';
     const TOP_250_GTD_LIMIT = 250;
+    let adminSessionCode = sessionStorage.getItem('hexlion_admin_code') || '';
     let entriesCache = [];
     let currentCardEntry = null;
 
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
-    const isAdminQuery = urlParams.get('admin') === ADMIN_CODE;
 
     function normHandle(raw) {
       const s = String(raw || '').trim().replace(/^@+/, '');
@@ -757,10 +755,10 @@
       }
       box.innerHTML = entriesCache.slice().reverse().map(r => {
         const t = r.tier || 'Public';
-        return `<div class="admin-row"><div><b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}</div><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></div>`;
+        return `<div class="admin-row"><div><b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" rel="noopener" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}</div><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></div>`;
       }).join('');
     }
-                        async function creditReferrerIfNeeded(newHandle) {
+    async function creditReferrerIfNeeded(newHandle) {
       if (!refFromUrl) return;
       const refTag = normHandle(refFromUrl);
       if (!refTag || refTag.toLowerCase() === newHandle.toLowerCase()) return;
@@ -829,17 +827,25 @@
       const id = document.getElementById('adminEntrySelect').value;
       const tier = document.getElementById('adminTierSelect').value;
       if (!id) { adminToast.innerHTML = '<div class="toast err">Please select an entry first.</div>'; return; }
-      adminToast.innerHTML = `<div class="toast ok">Updating ${id} to ${tier} in Google Sheet...</div>`;
+      if (!adminSessionCode) { adminToast.innerHTML = '<div class="toast err">Admin locked. Enter code first.</div>'; return; }
+      adminToast.innerHTML = `<div class="toast ok">Updating ${id} to ${tier}...</div>`;
       try {
         const res = await fetch(API_URL, {
           method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'update', id, updates: { tier } })
+          body: JSON.stringify({ action: 'update', adminCode: adminSessionCode, id, updates: { tier } })
         });
-        if (!res.ok) throw new Error('UPDATE failed');
-        adminToast.innerHTML = `<div class="toast ok">Updated ${id} → <b>${tier}</b> in Google Sheet!</div>`;
+        const out = await res.json();
+        if (out && out.error === 'UNAUTHORIZED') {
+          adminSessionCode = '';
+          sessionStorage.removeItem('hexlion_admin_code');
+          document.getElementById('adminBox').style.display = 'none';
+          adminToast.innerHTML = '<div class="toast err">Invalid Admin Code. Access denied.</div>';
+          return;
+        }
+        adminToast.innerHTML = `<div class="toast ok">Updated ${id} → <b>${tier}</b>!</div>`;
         await syncFromSheet();
       } catch (err) {
-        adminToast.innerHTML = '<div class="toast err">Failed to update tier in Google Sheet.</div>';
+        adminToast.innerHTML = '<div class="toast err">Failed to update tier.</div>';
       }
     }
     async function checkEligibility() {
@@ -910,35 +916,71 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'hexlion-waitlist.csv'; a.click();
     }
-    function unlockAdminBox() {
-      sessionStorage.setItem('hexlion_admin_unlocked', '1');
+    function unlockAdminBox(code) {
+      adminSessionCode = code;
+      sessionStorage.setItem('hexlion_admin_code', code);
       document.getElementById('adminBox').style.display = 'block';
       document.getElementById('adminCsvLink').style.display = 'inline';
       syncFromSheet();
       document.getElementById('adminBox').scrollIntoView({ behavior: 'smooth' });
     }
     function focusAdmin() {
-      if (isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1') { unlockAdminBox(); return; }
-      const pin = prompt('Enter HexLion Admin PIN:');
-      if (pin === ADMIN_CODE) unlockAdminBox();
-      else if (pin !== null) alert('Incorrect Admin PIN.');
+      if (adminSessionCode) { unlockAdminBox(adminSessionCode); return; }
+      const pin = prompt('Enter HexLion Admin Code:');
+      if (pin && pin.trim()) unlockAdminBox(pin.trim());
     }
-
-    const SPECIAL_LIONS = {
-      1: { rarity: 'Genesis', title: 'Genesis Pride Core', traits: 'Golden mane & fur, iconic front stare, bold black ink outlines' },
-      2: { rarity: 'Legendary', title: 'Obsidian Mantle', traits: 'Royal gold & obsidian mantle, regal gaze, heavy crosshatching' },
-      3: { rarity: 'Legendary', title: 'Crimson Roar', traits: 'Crimson & copper palette, fierce roar, raw comic ink texture' },
-      4: { rarity: 'Legendary', title: 'Cyan Visor', traits: 'Charcoal coat & cyan visor accent, sharp focused stare' },
-      5: { rarity: 'Legendary', title: 'Ivory Sovereign', traits: 'Ivory silver mane & violet-plum robe, composed authority' }
-    };
-    const COLLECTION_50 = Array.from({ length: 50 }, (_, idx) => {
-      const id = idx + 1;
-      if (SPECIAL_LIONS[id]) return { id, img: `./${id}.png`, ...SPECIAL_LIONS[id] };
-      const mod = (id - 6) % 4;
-      if (mod === 3) return { id, img: `./${id}.png`, rarity: 'Mythic', title: `Storm & Expedition #${String(id).padStart(4, '0')}`, traits: 'Heavy expedition gear, storm-gale ink depth, intense grit expression' };
-      if (mod === 2) return { id, img: `./${id}.png`, rarity: 'Rare', title: `Night & Arcade Ink #${String(id).padStart(4, '0')}`, traits: 'Retro arcade accent, night rain & smoke shading, sharp focused brow' };
-      return { id, img: `./${id}.png`, rarity: 'Common', title: `Pride Runner #${String(id).padStart(4, '0')}`, traits: 'Weathered utility scarf & collar, dawn/dusk ink palette, clean crosshatching' };
-    });
+          const COLLECTION_50 = [
+      { id: 1, img: './1.png', rarity: 'Genesis', title: 'HexLion #0001', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate gold/dark gear | Expression: Iconic stare | Fur: Golden mane & fur' },
+      { id: 2, img: './2.png', rarity: 'Legendary', title: 'HexLion #0002', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate dark & gold mantle | Expression: Commanding gaze | Fur: Royal gold & obsidian mane' },
+      { id: 3, img: './3.png', rarity: 'Legendary', title: 'HexLion #0003', traits: 'Headgear: None | Eyewear: None | Outfit: Armored shoulder guards | Expression: Fierce roar | Fur: Crimson & copper mane' },
+      { id: 4, img: './4.png', rarity: 'Legendary', title: 'HexLion #0004', traits: 'Headgear: Futuristic cyan visor | Eyewear: Visor | Outfit: Tech streetwear jacket | Expression: Sharp stare | Fur: Midnight charcoal & cyan spikes' },
+      { id: 5, img: './5.png', rarity: 'Legendary', title: 'HexLion #0005', traits: 'Headgear: None | Eyewear: None | Outfit: Talisman collar & robe | Expression: Calm gaze | Fur: Ivory silver & violet-plum mane' },
+      { id: 6, img: './6.png', rarity: 'Mythic', title: 'HexLion #0006', traits: 'Headgear: Visor on forehead | Eyewear: Visor | Outfit: Tactical rig | Expression: Focused / moody | Fur: Deep slate-grey & dark mane' },
+      { id: 7, img: './7.png', rarity: 'Mythic', title: 'HexLion #0007', traits: 'Headgear: None | Eyewear: Amber shades | Outfit: Dark jacket | Expression: Sharp focus | Fur: Deep indigo-slate fur & mane' },
+      { id: 8, img: './8.png', rarity: 'Rare', title: 'HexLion #0008', traits: 'Headgear: Cobalt/dark headphones | Eyewear: None | Outfit: Dark hoodie | Expression: Relaxed look | Fur: Slate-blue-grey fur & mane' },
+      { id: 9, img: './9.png', rarity: 'Rare', title: 'HexLion #0009', traits: 'Headgear: Mustard bucket hat | Eyewear: None | Outfit: Utility vest | Expression: Calm cool stare | Fur: Olive-brown fur & mane' },
+      { id: 10, img: './10.png', rarity: 'Rare', title: 'HexLion #0010', traits: 'Headgear: Charcoal knit beanie | Eyewear: None | Outfit: Heavy work jacket | Expression: Sharp side-eye | Fur: Ochre-gold fur & curls' },
+      { id: 11, img: './11.png', rarity: 'Rare', title: 'HexLion #0011', traits: 'Headgear: None | Eyewear: None | Outfit: Terracotta knit scarf & dark overshirt | Expression: Calm serious look | Fur: Sand-tan fur & tousled mane' },
+      { id: 12, img: './12.png', rarity: 'Rare', title: 'HexLion #0012', traits: 'Headgear: None | Eyewear: None | Outfit: Brass chain, tee & open flannel | Expression: Crooked grin | Fur: Charcoal-black fur & spiky mane' },
+      { id: 13, img: './13.png', rarity: 'Rare', title: 'HexLion #0013', traits: 'Headgear: Tilted mint-green cap | Eyewear: None | Outfit: Dark zip hoodie | Expression: Confident smirk | Fur: Rust-gold fur & curls' },
+      { id: 14, img: './14.png', rarity: 'Common', title: 'HexLion #0014', traits: 'Headgear: Neck bandana | Eyewear: None | Outfit: Red & black hoodie | Expression: Sharp smirk | Fur: Burnt-orange fur & swept-back mane' },
+      { id: 15, img: './15.png', rarity: 'Common', title: 'HexLion #0015', traits: 'Headgear: None | Eyewear: None | Outfit: Silver chain & charcoal bomber jacket | Expression: Unbothered eyes | Fur: Ash-grey fur & messy spiky mane' },
+      { id: 16, img: './16.png', rarity: 'Common', title: 'HexLion #0016', traits: 'Headgear: None | Eyewear: None | Outfit: Work overshirt over dark tee | Expression: Grin | Fur: Sand-cream fur & layered mane' },
+      { id: 17, img: './17.png', rarity: 'Common', title: 'HexLion #0017', traits: 'Headgear: Brow scar | Eyewear: None | Outfit: Offwhite cropped jacket | Expression: Fierce roar | Fur: Rust-red fur & jagged mane' },
+      { id: 18, img: './18.png', rarity: 'Common', title: 'HexLion #0018', traits: 'Headgear: Olive-khaki field cap | Eyewear: None | Outfit: Dark utility shirt | Expression: Calm stare | Fur: Slate-grey fur & short mane' },
+      { id: 19, img: './19.png', rarity: 'Rare', title: 'HexLion #0019', traits: 'Headgear: None | Eyewear: None | Outfit: Forest-green zip windbreaker | Expression: Confident smirk | Fur: Copper-tan fur & tousled mane' },
+      { id: 20, img: './20.png', rarity: 'Rare', title: 'HexLion #0020', traits: 'Headgear: Burgundy knit beanie | Eyewear: None | Outfit: Dark tee & open jacket | Expression: Laid-back look | Fur: Ash-silver fur & messy curls' },
+      { id: 21, img: './21.png', rarity: 'Mythic', title: 'HexLion #0021', traits: 'Headgear: Cobalt & ink comic mask | Eyewear: None | Outfit: Dark streetwear collar | Expression: Intense focus | Fur: Ember-gold fur & dark mane streaks' },
+      { id: 22, img: './22.png', rarity: 'Common', title: 'HexLion #0022', traits: 'Headgear: Charcoal snapback cap | Eyewear: None | Outfit: Olive crewneck tee | Expression: Calm gaze | Fur: Dusty-brown fur & short mane' },
+      { id: 23, img: './23.png', rarity: 'Rare', title: 'HexLion #0023', traits: 'Headgear: None | Eyewear: None | Outfit: Slate-blue bomber jacket & dark shirt | Expression: Confident grin | Fur: Honey-amber fur & messy layered mane' },
+      { id: 24, img: './24.png', rarity: 'Rare', title: 'HexLion #0024', traits: 'Headgear: None | Eyewear: None | Outfit: Rust-orange hoodie | Expression: Unbothered eyes | Fur: Warm-sand fur & tousled mane' },
+      { id: 25, img: './25.png', rarity: 'Mythic', title: 'HexLion #0025', traits: 'Headgear: None | Eyewear: Crimson comic visor | Outfit: Dark tactical jacket | Expression: Intense focus | Fur: Smoked-bronze fur & dark mane' },
+      { id: 26, img: './26.png', rarity: 'Common', title: 'HexLion #0026', traits: 'Headgear: Navy-blue dad cap | Eyewear: None | Outfit: Charcoal henley shirt | Expression: Calm stare | Fur: Taupe-grey fur & short mane' },
+      { id: 27, img: './27.png', rarity: 'Common', title: 'HexLion #0027', traits: 'Headgear: None | Eyewear: None | Outfit: Olive utility vest & black tee | Expression: Unbothered look | Fur: Ochre-tan fur & tousled short mane' },
+      { id: 28, img: './28.png', rarity: 'Rare', title: 'HexLion #0028', traits: 'Headgear: None | Eyewear: None | Outfit: Dark ink & mustard varsity jacket | Expression: Confident smirk | Fur: Russet-red fur & thick messy mane' },
+      { id: 29, img: './29.png', rarity: 'Mythic', title: 'HexLion #0029', traits: 'Headgear: Amber-lens comic goggles | Eyewear: None | Outfit: High-collar ink coat | Expression: Intense focus | Fur: Obsidian-ash fur & silver-streaked mane' },
+      { id: 30, img: './30.png', rarity: 'Common', title: 'HexLion #0030', traits: 'Headgear: Navy cap | Eyewear: None | Outfit: Dark street collar | Mood: Overcast mood | Setting: Light rain streaks, comic ink & screenprint grain' },
+      { id: 31, img: './31.png', rarity: 'Common', title: 'HexLion #0031', traits: 'Headgear: None | Eyewear: None | Outfit: Dusty trail scarf, rugged collar | Mood: Soft haze | Setting: Warm dusk light, comic ink & screenprint grain' },
+      { id: 32, img: './32.png', rarity: 'Rare', title: 'HexLion #0032', traits: 'Headgear: None | Eyewear: Retro arcade visor (cyan-gold trim) | Outfit: Dark tactical collar | Mood: Night mist | Setting: Comic ink & screenprint grain' },
+      { id: 33, img: './33.png', rarity: 'Mythic', title: 'HexLion #0033', traits: 'Headgear: Rugged hood | Eyewear: None | Outfit: Explorer harness, brass compass charm | Mood: Intense | Setting: Thunderstrike storm, comic ink & screenprint grain' },
+      { id: 34, img: './34.png', rarity: 'Common', title: 'HexLion #0034', traits: 'Headgear: Dark knit beanie | Eyewear: None | Outfit: Rugged collar | Expression: Calm expression | Setting: Morning frost specks, comic ink & screenprint grain' },
+      { id: 35, img: './35.png', rarity: 'Common', title: 'HexLion #0035', traits: 'Headgear: Weathered bandana | Eyewear: None | Outfit: Utility strap | Expression: Slight smirk | Setting: Bright noon sun, comic ink & screenprint grain' },
+      { id: 36, img: './36.png', rarity: 'Rare', title: 'HexLion #0036', traits: 'Headgear: Retro arcade headset | Eyewear: None | Outfit: Brass arcade token charm | Mood: Wind-swept mane | Setting: Twilight breeze, comic ink & screenprint grain' },
+      { id: 37, img: './37.png', rarity: 'Mythic', title: 'HexLion #0037', traits: 'Headgear: Vintage adventure goggles | Eyewear: Goggles | Outfit: Reinforced expedition collar | Expression: Fierce roar | Setting: Monsoon downpour, comic ink & screenprint grain' },
+      { id: 38, img: './38.png', rarity: 'Common', title: 'HexLion #0038', traits: 'Headgear: None | Eyewear: None | Outfit: Dark hoodie collar, lit cigarette with curling smoke | Expression: Calm street expression | Setting: Night ink shading, comic ink & screenprint grain' },
+      { id: 39, img: './39.png', rarity: 'Common', title: 'HexLion #0039', traits: 'Headgear: Dark cap | Eyewear: None | Outfit: Rugged collar | Expression: Steady gaze | Setting: Warm sunset ink tones, light dust streaks, comic ink & screenprint grain' },
+      { id: 40, img: './40.png', rarity: 'Rare', title: 'HexLion #0040', traits: 'Headgear: None | Eyewear: Retro arcade goggles | Outfit: Tactical collar, short cigar with curling smoke | Expression: Confident smirk | Setting: Halftone scanlines, comic ink & screenprint grain' },
+      { id: 41, img: './41.png', rarity: 'Mythic', title: 'HexLion #0041', traits: 'Headgear: None | Eyewear: None | Outfit: Heavy explorer shoulder strap, brass buckle | Expression: Sharp glare | Setting: Storm clouds with lightning & rain, comic ink & screenprint grain' },
+      { id: 42, img: './42.png', rarity: 'Common', title: 'HexLion #0042', traits: 'Headgear: None | Eyewear: None | Outfit: Striped cloth scarf, dark collar | Expression: Steady side-eye | Setting: Pale dawn light, faint morning mist, comic ink & screenprint grain' },
+      { id: 43, img: './43.png', rarity: 'Common', title: 'HexLion #0043', traits: 'Headgear: Weathered expedition cap | Eyewear: None | Outfit: Rugged collar | Expression: Calm expression | Setting: Rust-orange dusk, subtle dust lines, comic ink & screenprint grain' },
+      { id: 44, img: './44.png', rarity: 'Rare', title: 'HexLion #0044', traits: 'Headgear: None | Eyewear: None | Outfit: Retro arcade badge (cyan ink accents), dark utility jacket | Expression: Sharp focused brow | Setting: Night rain, comic ink & screenprint grain' },
+      { id: 45, img: './45.png', rarity: 'Mythic', title: 'HexLion #0045', traits: 'Headgear: None | Eyewear: None | Outfit: Reinforced adventure harness with brass ring | Expression: Bold battle-ready | Setting: Wind-whipped mane, high-wind storm, comic ink & screenprint grain' },
+      { id: 46, img: './46.png', rarity: 'Common', title: 'HexLion #0046', traits: 'Headgear: Muted olive utility hood | Eyewear: None | Outfit: Dark collar | Expression: Quiet observant | Setting: Thick morning mist, comic ink & screenprint grain' },
+      { id: 47, img: './47.png', rarity: 'Common', title: 'HexLion #0047', traits: 'Headgear: None | Eyewear: None | Outfit: Worn sand-tan neckwrap, rugged strap | Expression: Confident half-smile | Setting: Golden hour light, light drifting dust, comic ink & screenprint grain' },
+      { id: 48, img: './48.png', rarity: 'Rare', title: 'HexLion #0048', traits: 'Headgear: None | Eyewear: None | Outfit: Retro arcade patch (amber-cyan trim), dark street jacket | Expression: Sharp narrowed stare | Setting: Midnight drizzle, comic ink & screenprint grain' },
+      { id: 49, img: './49.png', rarity: 'Mythic', title: 'HexLion #0049', traits: 'Headgear: None | Eyewear: None | Outfit: Heavy adventure coat, brass compass clip | Expression: Grit-teeth battle expression | Setting: Rain-soaked mane, squall rain, comic ink & screenprint grain' },
+      { id: 50, img: './50.png', rarity: 'Common', title: 'HexLion #0050', traits: 'Headgear: None | Eyewear: None | Outfit: Dark knit scarf, utility collar | Expression: Calm side-glance | Setting: Light frost haze, cool overcast ink shading, comic ink & screenprint grain' }
+    ];
 
     let activeArtFilter = 'ALL';
     let currentModalIndex = 0;
@@ -953,7 +995,7 @@
       });
       grid.innerHTML = list.map(item => `
         <div class="art-card" onclick="openArtModal(${item.id})" title="Click to inspect #${item.id} (${item.rarity})">
-          <img src="${item.img}" alt="HexLion #${item.id}" loading="lazy" />
+          <img src="${item.img}" alt="HexLion #${item.id}" loading="lazy" onerror="this.style.opacity='0.35'" />
           <div class="art-mini-bar">
             <span class="art-id">#${item.id}</span>
             <span class="art-dot ${item.rarity.toLowerCase()}"></span>
@@ -995,7 +1037,7 @@
     });
     document.getElementById('wlHandle').addEventListener('input', updateTaskPreview);
     document.getElementById('wlWallet').addEventListener('input', updateTaskPreview);
-    if (isAdminQuery || sessionStorage.getItem('hexlion_admin_unlocked') === '1') {
+    if (adminSessionCode) {
       document.getElementById('adminBox').style.display = 'block';
       document.getElementById('adminCsvLink').style.display = 'inline';
     }
