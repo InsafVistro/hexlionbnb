@@ -6,10 +6,19 @@
   <title>HEXLION — Hand-Drawn Ink Pride | BNB Chain × OpenSea</title>
   <style>
     :root {
-      --bg: #070706; --panel: #100f0c; --panel-2: #16140f; --line: #282317;
-      --ink: #040403; --gold: #f5b700; --gold-2: #ffd43b;
-      --gold-soft: rgba(245, 183, 0, 0.14); --text: #f7f4eb; --muted: #a69e8a;
-      --green: #22c55e; --blue: #38bdf8; --red: #ef4444;
+      --bg: #070706;
+      --panel: #100f0c;
+      --panel-2: #16140f;
+      --line: #282317;
+      --ink: #040403;
+      --gold: #f5b700;
+      --gold-2: #ffd43b;
+      --gold-soft: rgba(245, 183, 0, 0.14);
+      --text: #f7f4eb;
+      --muted: #a69e8a;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -18,131 +27,260 @@
         radial-gradient(circle at 75% 8%, rgba(245,183,0,0.09), transparent 42%),
         repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 6px),
         var(--bg);
-      color: var(--text); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
-    .nav { position: sticky; top: 0; z-index: 40; background: rgba(7,7,6,0.92); backdrop-filter: blur(10px); border-bottom: 2px solid var(--line); }
-    .nav-inner { max-width: 1120px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7,7,6,0.92); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.7px; }
-    .brand-logo { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; border: 2px solid var(--gold); box-shadow: 2px 2px 0 var(--ink); background: #14110a; display: block; }
+    .brand-logo {
+      width: 30px; height: 30px; border-radius: 6px; object-fit: cover;
+      border: 2px solid var(--gold); box-shadow: 2px 2px 0 var(--ink);
+      background: #14110a; display: block;
+    }
     .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
     .nav-links a:hover { color: var(--gold); }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--gold); color: #090805; font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; transition: 0.15s ease; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--gold); color: #090805; font-weight: 800; font-size: 13px;
+      padding: 9px 14px; border-radius: 8px; border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink); cursor: pointer; transition: 0.15s ease;
+    }
     .btn:hover { background: var(--gold-2); transform: translate(-1px, -1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .btn-ghost { background: var(--panel); color: var(--text); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--ink); font-weight: 600; }
+    .btn-ghost {
+      background: var(--panel); color: var(--text); border: 1.5px solid var(--line);
+      box-shadow: 2px 2px 0 var(--ink); font-weight: 600;
+    }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
     .hero { padding: 42px 0 36px; }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 28px; align-items: center; }
-    .eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(245,183,0,0.35); padding: 5px 10px; border-radius: 6px; margin-bottom: 14px; }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.1px;
+      color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(245,183,0,0.35);
+      padding: 5px 10px; border-radius: 6px; margin-bottom: 14px;
+    }
     .hero h1 { font-size: 46px; line-height: 1.05; font-weight: 900; letter-spacing: -1px; margin-bottom: 14px; }
     .hero h1 span.accent { color: var(--gold); }
     .hero p.lead { color: var(--muted); font-size: 15px; max-width: 560px; margin-bottom: 20px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 540px; }
-    .kpi { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink); border-radius: 10px; padding: 12px 14px; }
+    .kpi {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 10px; padding: 12px 14px;
+    }
     .kpi b { display: block; font-size: 18px; color: var(--gold); }
     .kpi span { font-size: 11px; color: var(--muted); }
-    .showcase-frame { background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%); border: 2px solid rgba(245,183,0,0.65); border-radius: 16px; padding: 14px; box-shadow: 6px 6px 0 var(--ink), 0 20px 50px rgba(0,0,0,0.65); }
-    .showcase-art { width: 100%; aspect-ratio: 4/4.3; border-radius: 12px; background: #0d0c09; border: 2px solid var(--ink); position: relative; overflow: hidden; }
+    .showcase-frame {
+      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
+      border: 2px solid rgba(245,183,0,0.65); border-radius: 16px; padding: 14px;
+      box-shadow: 6px 6px 0 var(--ink), 0 20px 50px rgba(0,0,0,0.65);
+    }
+    .showcase-art {
+      width: 100%; aspect-ratio: 4/4.3; border-radius: 12px;
+      background: #0d0c09; border: 2px solid var(--ink);
+      position: relative; overflow: hidden;
+    }
     .showcase-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .showcase-overlay { position: absolute; inset: auto 0 0 0; padding: 18px 14px 12px; background: linear-gradient(to top, rgba(7,7,6,0.95), rgba(7,7,6,0.62) 65%, transparent); text-align: left; }
-    .showcase-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; color: var(--muted); }
+    .showcase-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 18px 14px 12px;
+      background: linear-gradient(to top, rgba(7,7,6,0.95), rgba(7,7,6,0.62) 65%, transparent);
+      text-align: left;
+    }
+    .showcase-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; font-size: 12px; color: var(--muted);
+    }
     .showcase-foot strong { color: var(--text); display: block; font-size: 13px; }
     .sec { padding: 44px 0; border-top: 1.5px solid var(--line); }
     .sec-tag { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; }
     .sec-title { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 680px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .box { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink); border-radius: 12px; padding: 18px; }
-    .mini-tag { display: inline-block; font-size: 10px; font-weight: 800; color: var(--gold); background: var(--gold-soft); padding: 3px 8px; border-radius: 5px; margin-bottom: 10px; }
+    .box {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 12px; padding: 18px;
+    }
+    .mini-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; color: var(--gold);
+      background: var(--gold-soft); padding: 3px 8px; border-radius: 5px; margin-bottom: 10px;
+    }
     .box h3 { font-size: 16px; margin-bottom: 6px; }
     .box p { font-size: 13px; color: var(--muted); }
-    .alloc-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
-    .alloc-box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 3px 3px 0 var(--ink); }
-    .alloc-box b { font-size: 20px; display: block; color: var(--text); }
-    .alloc-box.gtd b { color: var(--green); }
-    .alloc-box.fcfs b { color: var(--blue); }
-    .alloc-box.pub b { color: var(--gold); }
-    .alloc-box span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .supply-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
-    .supply-card { background: var(--panel-2); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink); border-radius: 10px; padding: 14px; }
-    .supply-card.featured { border-color: rgba(245,183,0,0.65); background: linear-gradient(160deg, #1b170e 0%, #100f0c 100%); }
+    .supply-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px;
+    }
+    .supply-card {
+      background: var(--panel-2); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 10px; padding: 14px;
+    }
+    .supply-card.featured {
+      border-color: rgba(245,183,0,0.65);
+      background: linear-gradient(160deg, #1b170e 0%, #100f0c 100%);
+    }
     .supply-card b { display: block; font-size: 18px; color: var(--gold); margin-bottom: 2px; }
     .supply-card .s-tier { font-size: 12px; font-weight: 800; color: var(--text); display: block; margin-bottom: 3px; }
     .supply-card span { font-size: 11px; color: var(--muted); display: block; }
     .art-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .filter-pill { background: var(--panel); color: var(--muted); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s ease; }
-    .filter-pill:hover, .filter-pill.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .filter-pill {
+      background: var(--panel); color: var(--muted); border: 1.5px solid var(--line);
+      box-shadow: 2px 2px 0 var(--ink); border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s ease;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      border-color: var(--gold); color: var(--gold); background: var(--gold-soft);
+    }
     .art-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
-    .art-card { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--ink); border-radius: 9px; overflow: hidden; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .art-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 9px; overflow: hidden; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
     .art-card:hover { transform: translateY(-2px); border-color: var(--gold); }
     .art-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
-    .art-mini-bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; background: #0c0b08; border-top: 1px solid var(--line); }
+    .art-mini-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 6px; background: #0c0b08; border-top: 1px solid var(--line);
+    }
     .art-id { font-size: 10px; font-weight: 900; color: var(--text); }
     .art-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
     .art-dot.genesis, .art-dot.legendary { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
     .art-dot.mythic { background: #c084fc; }
     .art-dot.rare { background: var(--blue); }
-    .art-modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(4, 4, 3, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .art-modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 4, 3, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
     .art-modal-backdrop.open { display: flex; }
-    .art-modal { background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%); border: 2px solid var(--gold); box-shadow: 8px 8px 0 var(--ink); border-radius: 16px; max-width: 680px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
-    .art-modal-img-wrap { background: #090806; border-right: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; }
+    .art-modal {
+      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
+      border: 2px solid var(--gold); box-shadow: 8px 8px 0 var(--ink);
+      border-radius: 16px; max-width: 680px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+    }
+    .art-modal-img-wrap {
+      background: #090806; border-right: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+    }
     .art-modal-img-wrap img { width: 100%; height: 100%; max-height: 360px; object-fit: cover; display: block; }
     .art-modal-info { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-    .art-badge { display: inline-block; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 5px; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,183,0,0.45); text-transform: uppercase; letter-spacing: 0.6px; }
-    .modal-detail-box { background: #0a0907; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 12px; color: var(--muted); }
+    .art-badge {
+      display: inline-block; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 5px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,183,0,0.45);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .modal-detail-box {
+      background: #0a0907; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 12px; margin: 12px 0; font-size: 12px; color: var(--muted);
+    }
     .modal-detail-box div { margin-bottom: 6px; }
     .modal-detail-box div:last-child { margin-bottom: 0; }
     .modal-detail-box b { color: var(--text); }
     .modal-nav { display: flex; gap: 8px; justify-content: space-between; margin-top: 10px; }
     .waitlist-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
-    .form-card { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink); border-radius: 14px; padding: 20px; }
+    .form-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+    }
     .f-group { margin-bottom: 14px; }
     .f-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-    .f-input { width: 100%; background: #090907; border: 1.5px solid var(--line); color: var(--text); padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none; }
+    .f-input {
+      width: 100%; background: #090907; border: 1.5px solid var(--line); color: var(--text);
+      padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none;
+    }
     .f-input:focus { border-color: var(--gold); }
     .task-box { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; background: #0c0b08; margin-bottom: 14px; }
-    .task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
+    .task-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;
+    }
     .task-item:last-child { border-bottom: none; }
     .task-left { display: flex; align-items: center; gap: 8px; }
     .task-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
     .note-tiny { font-size: 11px; color: var(--muted); margin-top: 8px; }
-    .pass-preview { background: linear-gradient(155deg, #1b170e 0%, #0c0b08 100%); border: 2px solid rgba(245,183,0,0.6); box-shadow: 5px 5px 0 var(--ink); border-radius: 14px; padding: 18px; }
+    .pass-preview {
+      background: linear-gradient(155deg, #1b170e 0%, #0c0b08 100%);
+      border: 2px solid rgba(245,183,0,0.6); box-shadow: 5px 5px 0 var(--ink);
+      border-radius: 14px; padding: 18px;
+    }
     .pass-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .pass-title { font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.8px; }
-    .tier-pill { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px; background: rgba(245,183,0,0.18); color: var(--gold); border: 1px solid rgba(245,183,0,0.4); }
+    .tier-pill {
+      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
+      background: rgba(245,183,0,0.18); color: var(--gold); border: 1px solid rgba(245,183,0,0.4);
+    }
     .tier-pill.gtd { background: rgba(34,197,94,0.18); color: var(--green); border-color: var(--green); }
     .tier-pill.fcfs { background: rgba(56,189,248,0.18); color: var(--blue); border-color: var(--blue); }
     .pass-user { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .pass-avatar { width: 48px; height: 48px; border-radius: 10px; background: var(--gold); color: #090805; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid var(--ink); }
+    .pass-avatar {
+      width: 48px; height: 48px; border-radius: 10px; background: var(--gold);
+      color: #090805; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px;
+      border: 2px solid var(--ink);
+    }
     .pass-meta { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
-    .ref-box { background: #090907; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 11px; color: var(--muted); word-break: break-all; margin: 10px 0 12px; }
+    .ref-box {
+      background: #090907; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 10px;
+      font-size: 11px; color: var(--muted); word-break: break-all; margin: 10px 0 12px;
+    }
     .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .rank-card { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink); border-radius: 14px; padding: 20px; }
+    .rank-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+    }
     .rank-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .rank-table-wrap { overflow-x: auto; }
     .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .rank-table th, .rank-table td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; }
     .rank-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
     .rank-num { font-weight: 900; color: var(--gold); }
-    .ref-badge { display: inline-block; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,183,0,0.35); padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 12px; }
-    .collab-box { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink); border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .ref-badge {
+      display: inline-block; background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(245,183,0,0.35); padding: 3px 9px; border-radius: 999px;
+      font-weight: 800; font-size: 12px;
+    }
+    .collab-box {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
     .collab-box h3 { font-size: 18px; margin-bottom: 4px; }
     .collab-box p { font-size: 13px; color: var(--muted); max-width: 620px; }
     .toast { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
     .toast.ok { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
     .toast.err { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
-    .foot { border-top: 1.5px solid var(--line); padding: 20px 0 36px; margin-top: 36px; font-size: 12px; color: var(--muted); }
+    .foot {
+      border-top: 1.5px solid var(--line); padding: 20px 0 36px; margin-top: 36px;
+      font-size: 12px; color: var(--muted);
+    }
     .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     .foot-links { display: flex; gap: 16px; }
     .foot-links a:hover { color: var(--gold); }
-    @media (max-width: 980px) { .art-grid { grid-template-columns: repeat(5, 1fr); } .supply-grid { grid-template-columns: repeat(2, 1fr); } .grid-4, .alloc-strip { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 820px) { .hero-grid, .grid-3, .waitlist-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } .nav-links { display: none; } }
-    @media (max-width: 640px) { .art-grid { grid-template-columns: repeat(3, 1fr); } .art-modal { grid-template-columns: 1fr; } .art-modal-img-wrap { border-right: none; border-bottom: 1.5px solid var(--line); } }
+    @media (max-width: 980px) {
+      .art-grid { grid-template-columns: repeat(5, 1fr); }
+      .supply-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .hero-grid, .grid-3, .waitlist-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .art-grid { grid-template-columns: repeat(3, 1fr); }
+      .art-modal { grid-template-columns: 1fr; }
+      .art-modal-img-wrap { border-right: none; border-bottom: 1.5px solid var(--line); }
+    }
   </style>
 </head>
 <body>
@@ -154,37 +292,37 @@
       </a>
       <div class="nav-links">
         <a href="#art-preview">Art &amp; Supply</a>
-        <a href="#thesis">Thesis</a>
-        <a href="#phases">Allocations</a>
+        <a href="#phases">Mint Phases</a>
         <a href="#waitlist">Waitlist</a>
         <a href="#leaderboard">Ranks</a>
+        <a href="#collab">Collab</a>
       </div>
       <div class="nav-actions">
-        <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">KOL Desk</a>
+        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a>
         <a class="btn" href="#waitlist">Join Waitlist</a>
       </div>
     </div>
   </nav>
-
-  <section class="hero">
+    <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">ZERO TRAIT-SWAP SPAM • BNB CHAIN × OPENSEA</span>
-        <h1>1,111 INK LIONS.<br><span class="accent">ONE NEW PRIDE.</span></h1>
+        <span class="eyebrow">HAND-DRAWN INK • BNB CHAIN × OPENSEA</span>
+        <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
         <p class="lead">
-          Hand-drawn comic ink Lion NFTs with crosshatching and screenprint grain — built organically with zero paid shill bots.
-          Free Mint on OpenSea (BNB Chain). Every piece carries its own pose, mood, and ink composition.
+          1,111 raw hand-drawn comic ink Lion NFTs crafted with crosshatching and screenprint grain for BNB Chain, launching as a Free Mint on OpenSea.
+          Complete tasks, climb referral ranks (Top 250 = GTD), claim your Waitlisted Card, and check your GTD, FCFS, or Public status.
         </p>
         <div class="hero-cta">
-          <a class="btn" href="#waitlist">Claim Waitlist Card</a>
-          <a class="btn btn-ghost" href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">KOL / Collab Desk →</a>
+          <a class="btn" href="#waitlist">Join Waitlist</a>
+          <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Follow on X</a>
         </div>
         <div class="kpi-row">
           <div class="kpi"><b>1,111</b><span>Total Supply</span></div>
           <div class="kpi"><b>TOP 250</b><span>Referral GTD</span></div>
-          <div class="kpi"><b>0 BNB</b><span>Mint Price</span></div>
+          <div class="kpi"><b>FREE MINT</b><span>BNB × OpenSea</span></div>
         </div>
       </div>
+
       <div class="showcase-frame">
         <div class="showcase-art">
           <img id="genesisLionImg" src="./1.png" alt="Genesis Pride #0001 Hand-Drawn Lion" class="showcase-img" onerror="this.src='./1.png'" />
@@ -201,25 +339,14 @@
     </div>
   </section>
 
-  <section class="sec" id="thesis">
-    <div class="container">
-      <div class="sec-tag">01 / WHY KOLs &amp; COLLECTORS WATCH HEXLION</div>
-      <h2 class="sec-title">BUILT FOR SIGNAL, NOT NOISE.</h2>
-      <p class="sec-sub">No bloated roadmaps, no recycled trait generators, and no fake engagement farms. Here is how HexLion operates from day one.</p>
-      <div class="grid-4">
-        <div class="box"><span class="mini-tag">ART DIRECTION</span><h3>Original Ink Pieces</h3><p>Distinct pose, mood, and crosshatch shading per Lion — inspect the first 50 live pieces right below.</p></div>
-        <div class="box"><span class="mini-tag">DISTRIBUTION</span><h3>100% Organic Growth</h3><p>Zero paid shill threads or bot inflation. Community allocations go to real X raiders and partner communities.</p></div>
-        <div class="box"><span class="mini-tag">FAIR PLAY</span><h3>Anti-Sybil Collabs</h3><p>Strict duplicate-wallet screening and clean GTD / FCFS / Public tier sheets managed directly by the team.</p></div>
-        <div class="box"><span class="mini-tag">DIRECT LINE</span><h3>Fast Partner Desk</h3><p>KOLs, alpha groups, and BNB Chain builders can coordinate directly via <b>t.me/Hexlion_cm</b>.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="art-preview">
     <div class="container">
-      <div class="sec-tag">02 / HAND-DRAWN INK ARTWORK &amp; SUPPLY</div>
+      <div class="sec-tag">01 / HAND-DRAWN INK ARTWORK &amp; SUPPLY</div>
       <h2 class="sec-title">50-PIECE COLLECTION PREVIEW (#1–#50)</h2>
-      <p class="sec-sub">Click any compact Lion card below to inspect full artwork, rarity tier, and trait details from the live collection.</p>
+      <p class="sec-sub">
+        Click any compact Lion card below to inspect full artwork, rarity tier, and trait details from the live collection.
+      </p>
+
       <div class="art-filter-bar" id="artFilterBar">
         <button class="filter-pill active" onclick="filterArtGrid('ALL', this)">All (50)</button>
         <button class="filter-pill" onclick="filterArtGrid('TOP', this)">Genesis &amp; Legendary (5)</button>
@@ -227,7 +354,9 @@
         <button class="filter-pill" onclick="filterArtGrid('Rare', this)">Rare</button>
         <button class="filter-pill" onclick="filterArtGrid('Common', this)">Common</button>
       </div>
+
       <div class="art-grid" id="artGrid"></div>
+
       <div class="supply-grid">
         <div class="supply-card featured"><b>1</b><span class="s-tier">Genesis</span><span>#1 Pride Core</span></div>
         <div class="supply-card featured"><b>4</b><span class="s-tier">Legendary</span><span>#2–#5 (5 w/ Genesis)</span></div>
@@ -240,7 +369,9 @@
 
   <div class="art-modal-backdrop" id="artModalBackdrop" onclick="closeArtModal(event)">
     <div class="art-modal" onclick="event.stopPropagation()">
-      <div class="art-modal-img-wrap"><img id="modalArtImg" src="./1.png" alt="HexLion Artwork" /></div>
+      <div class="art-modal-img-wrap">
+        <img id="modalArtImg" src="./1.png" alt="HexLion Artwork" />
+      </div>
       <div class="art-modal-info">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -262,46 +393,81 @@
       </div>
     </div>
   </div>
-    <section class="sec" id="phases">
+
+  <section class="sec" id="phases">
     <div class="container">
-      <div class="sec-tag">03 / LIVE ALLOCATION SNAPSHOT &amp; PHASES</div>
+      <div class="sec-tag">02 / ALLOWLIST PHASES</div>
       <h2 class="sec-title">MEET THE PRIDE TIERS</h2>
-      <p class="sec-sub">Live breakdown synced directly from our waitlist database. Fair distribution rewarding early supporters, top 250 referrers (GTD), and BNB Chain collectors.</p>
-      <div class="alloc-strip">
-        <div class="alloc-box"><b id="statTotalCount">—</b><span>Total Applicants</span></div>
-        <div class="alloc-box gtd"><b id="statGtdCount">—</b><span>GTD Tier</span></div>
-        <div class="alloc-box fcfs"><b id="statFcfsCount">—</b><span>FCFS Tier</span></div>
-        <div class="alloc-box pub"><b id="statPubCount">—</b><span>Public Waitlist</span></div>
-      </div>
-      <div class="grid-3" style="margin-top:16px;">
-        <div class="box"><span class="mini-tag">PHASE 01 • TOP 250 GTD</span><h3>Alpha Pride (Guaranteed)</h3><p>Reserved for top 250 referral rank holders, early contributors, giveaway winners, and partner collaborations.</p></div>
-        <div class="box"><span class="mini-tag">PHASE 02 • FCFS</span><h3>Pride Waitlist</h3><p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and invite friends.</p></div>
-        <div class="box"><span class="mini-tag">PHASE 03 • PUBLIC</span><h3>OpenSea Launch</h3><p>Remaining supply opens to the public on BNB Chain via OpenSea until all 1,111 Lions are minted.</p></div>
+      <p class="sec-sub">Fair distribution rewarding early supporters, active raiders, top 250 referrers (GTD), and BNB Chain collectors.</p>
+      <div class="grid-3">
+        <div class="box">
+          <span class="mini-tag">PHASE 01 • TOP 250 GTD</span>
+          <h3>Alpha Pride (Guaranteed)</h3>
+          <p>Reserved for top 250 referral rank holders, early contributors, giveaway winners, and partner collaborations.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">PHASE 02 • FCFS</span>
+          <h3>Pride Waitlist</h3>
+          <p>Open to verified waitlist applicants who complete tasks, submit a valid EVM wallet, and invite friends.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">PHASE 03 • PUBLIC</span>
+          <h3>OpenSea Launch</h3>
+          <p>Remaining supply opens to the public on BNB Chain via OpenSea until all 1,111 Lions are minted.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="waitlist">
     <div class="container">
-      <div class="sec-tag">04 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
+      <div class="sec-tag">03 / WAITLIST PASS, REFERRALS &amp; ELIGIBILITY</div>
       <h2 class="sec-title">CLAIM YOUR WAITLISTED CARD.</h2>
-      <p class="sec-sub">Top 250 on the referral leaderboard lock in GTD. Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check GTD, FCFS, or Public status.</p>
+      <p class="sec-sub">
+        Top 250 on the referral leaderboard lock in GTD. Complete all tasks, paste your X comment/repost link, submit your X handle and EVM wallet, get your referral link, share on X, and check GTD, FCFS, or Public status.
+      </p>
+
       <div class="waitlist-grid">
         <div>
           <div class="form-card">
-            <div class="f-group"><label for="wlHandle">X Username</label><input id="wlHandle" class="f-input" type="text" placeholder="@YourXHandle" /></div>
-            <div class="f-group"><label for="wlWallet">EVM Wallet Address</label><input id="wlWallet" class="f-input" type="text" placeholder="0x..." /></div>
+            <div class="f-group">
+              <label for="wlHandle">X Username</label>
+              <input id="wlHandle" class="f-input" type="text" placeholder="@YourXHandle" />
+            </div>
+            <div class="f-group">
+              <label for="wlWallet">EVM Wallet Address</label>
+              <input id="wlWallet" class="f-input" type="text" placeholder="0x..." />
+            </div>
             <div class="task-box">
               <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Complete All Required Tasks</div>
-              <div class="task-item"><div class="task-left"><input type="checkbox" id="taskFollow" onchange="updateTaskPreview()" /><span>Follow <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a> on X</span></div></div>
-              <div class="task-item"><div class="task-left"><input type="checkbox" id="taskRepost" onchange="updateTaskPreview()" /><span>Like &amp; Repost <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Announcement Post</a></span></div></div>
-              <div class="task-item"><div class="task-left"><input type="checkbox" id="taskComment" onchange="updateTaskPreview()" /><span>Comment &amp; Tag 1–2 friends on <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Announcement Post</a></span></div></div>
+              <div class="task-item">
+                <div class="task-left">
+                  <input type="checkbox" id="taskFollow" onchange="updateTaskPreview()" />
+                  <span>Follow <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a> on X</span>
+                </div>
+              </div>
+              <div class="task-item">
+                <div class="task-left">
+                  <input type="checkbox" id="taskRepost" onchange="updateTaskPreview()" />
+                  <span>Like &amp; Repost <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Announcement Post</a></span>
+                </div>
+              </div>
+              <div class="task-item">
+                <div class="task-left">
+                  <input type="checkbox" id="taskComment" onchange="updateTaskPreview()" />
+                  <span>Comment &amp; Tag 1–2 friends on <a class="task-link" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Announcement Post</a></span>
+                </div>
+              </div>
             </div>
-            <div class="f-group"><label for="wlProof">Your X Comment / Repost Link (Required)</label><input id="wlProof" class="f-input" type="url" placeholder="https://x.com/yourhandle/status/..." /></div>
+            <div class="f-group">
+              <label for="wlProof">Your X Comment / Repost Link (Required)</label>
+              <input id="wlProof" class="f-input" type="url" placeholder="https://x.com/yourhandle/status/..." />
+            </div>
             <button class="btn" id="generateCardBtn" style="width:100%; padding:12px;" onclick="generateWaitlistedCard()">Generate Waitlisted Card</button>
             <div id="wlToast"></div>
             <div class="note-tiny">No wallet connection. No signature. Never share your seed phrase.</div>
           </div>
+
           <div class="form-card" style="margin-top:16px;">
             <div style="font-size:14px; font-weight:800; margin-bottom:10px;">Eligibility &amp; Tier Checker</div>
             <div style="display:flex; gap:8px;">
@@ -311,15 +477,24 @@
             <div id="checkResult"></div>
           </div>
         </div>
+
         <div>
           <div class="pass-preview" id="passPreviewBox">
-            <div class="pass-head"><span class="pass-title">HEXLION • WAITLISTED CARD</span><span class="tier-pill" id="cardTierBadge">PUBLIC</span></div>
+            <div class="pass-head">
+              <span class="pass-title">HEXLION • WAITLISTED CARD</span>
+              <span class="tier-pill" id="cardTierBadge">PUBLIC</span>
+            </div>
             <div class="pass-user">
               <div class="pass-avatar" id="cardAvatar">HL</div>
-              <div><div style="font-weight:800; font-size:15px;" id="cardHandle">@YourXHandle</div><div style="font-size:12px; color:var(--muted);" id="cardWallet">0x0000...0000</div></div>
+              <div>
+                <div style="font-weight:800; font-size:15px;" id="cardHandle">@YourXHandle</div>
+                <div style="font-size:12px; color:var(--muted);" id="cardWallet">0x0000...0000</div>
+              </div>
             </div>
             <div class="pass-meta" id="cardStats">PASS #HL-0000 • RANK #— • 0 REFS • 0/3 TASKS</div>
-            <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.6px; margin-top:10px;">TOP 250 REFERRERS GET GTD — INVITE FRIENDS TO CLIMB</div>
+            <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.6px; margin-top:10px;">
+              TOP 250 REFERRERS GET GTD — INVITE FRIENDS TO CLIMB
+            </div>
             <div class="ref-box" id="cardRefLink">https://hexlionbnb.vercel.app/?ref=YourXHandle</div>
             <div class="card-btns">
               <button class="btn" style="padding:8px 12px; font-size:12px;" onclick="downloadPassCard()">Download Card (PNG)</button>
@@ -334,21 +509,37 @@
 
   <section class="sec" id="leaderboard">
     <div class="container">
-      <div class="sec-tag">05 / TOP 250 REFERRAL RANKS = GTD</div>
+      <div class="sec-tag">04 / TOP 250 REFERRAL RANKS = GTD</div>
       <h2 class="sec-title">APPLICANTS &amp; REFERRAL RANKS</h2>
-      <p class="sec-sub">Top 10 applicants shown by default; click See More to view all. Top 250 rank holders on the referral leaderboard lock in GTD.</p>
+      <p class="sec-sub">
+        Top 10 applicants shown by default; click See More to view all. Top 250 rank holders on the referral leaderboard lock in GTD.
+      </p>
+
       <div class="rank-card">
         <div class="rank-top">
-          <div style="flex:1; min-width:220px;"><input id="rankSearchInput" class="f-input" type="text" placeholder="Search applicant by @handle or 0x wallet..." oninput="renderRankTable()" /></div>
+          <div style="flex:1; min-width:220px;">
+            <input id="rankSearchInput" class="f-input" type="text" placeholder="Search applicant by @handle or 0x wallet..." oninput="renderRankTable()" />
+          </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <span class="ref-badge" id="totalApplicantsBadge">0 Applicants</span>
             <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="syncFromSheet()">Refresh Ranks</button>
           </div>
         </div>
+
         <div class="rank-table-wrap">
           <table class="rank-table">
-            <thead><tr><th>Rank</th><th>Applicant (@Handle)</th><th>Wallet</th><th>Referrals</th><th>Tier</th></tr></thead>
-            <tbody id="rankTableBody"><tr><td colspan="5" style="color:var(--muted);">Loading applicants...</td></tr></tbody>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Applicant (@Handle)</th>
+                <th>Wallet</th>
+                <th>Referrals</th>
+                <th>Tier</th>
+              </tr>
+            </thead>
+            <tbody id="rankTableBody">
+              <tr><td colspan="5" style="color:var(--muted);">Loading applicants...</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
@@ -357,11 +548,15 @@
 
   <section class="sec" id="collab">
     <div class="container">
-      <div class="sec-tag">06 / PROJECT COLLABORATIONS</div>
-      <h2 class="sec-title">COLLAB &amp; KOL DESK</h2>
-      <p class="sec-sub">For WL swaps, giveaways, alpha group allocations, and partner collabs on Telegram, reach out directly to our Collab Manager.</p>
+      <div class="sec-tag">05 / PROJECT COLLABORATIONS</div>
+      <h2 class="sec-title">COLLAB MANAGER</h2>
+      <p class="sec-sub">For WL swaps, giveaways, and partner collabs on Telegram, reach out directly to our Collab Manager.</p>
       <div class="collab-box">
-        <div><span class="mini-tag">TELEGRAM COLLABS</span><h3>Connect with @Hexlion_cm</h3><p>Want to set up a collaboration or allowlist exchange for HexLion? Message our Collab Manager on Telegram for fast coordination.</p></div>
+        <div>
+          <span class="mini-tag">TELEGRAM COLLABS</span>
+          <h3>Connect with @Hexlion_cm</h3>
+          <p>Want to set up a collaboration or allowlist exchange for HexLion? Message our Collab Manager on Telegram for fast coordination.</p>
+        </div>
         <a class="btn" href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">Message on Telegram (t.me/Hexlion_cm)</a>
       </div>
     </div>
@@ -372,7 +567,6 @@
       <div>© 2026 HexLion. All rights reserved.</div>
       <div class="foot-links">
         <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB on X</a>
-        <a href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">t.me/Hexlion_cm</a>
       </div>
     </div>
   </footer>
@@ -386,9 +580,18 @@
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
 
-    function normHandle(raw) { const s = String(raw || '').trim().replace(/^@+/, ''); return s ? '@' + s : ''; }
-    function shortWallet(w) { const s = String(w || '').trim(); return (!s.startsWith('0x') || s.length < 10) ? '0x0000...0000' : s.slice(0, 6) + '...' + s.slice(-4); }
-    function validEvm(w) { return /^0x[a-fA-F0-9]{40}$/.test(String(w || '').trim()); }
+    function normHandle(raw) {
+      const s = String(raw || '').trim().replace(/^@+/, '');
+      return s ? '@' + s : '';
+    }
+    function shortWallet(w) {
+      const s = String(w || '').trim();
+      if (!s.startsWith('0x') || s.length < 10) return '0x0000...0000';
+      return s.slice(0, 6) + '...' + s.slice(-4);
+    }
+    function validEvm(w) {
+      return /^0x[a-fA-F0-9]{40}$/.test(String(w || '').trim());
+    }
     function countCheckedTasks() {
       let c = 0;
       if (document.getElementById('taskFollow').checked) c++;
@@ -406,20 +609,14 @@
     function getRankedEntries() {
       const sorted = entriesCache.slice().sort((a, b) => {
         const refDiff = Number(b.referrals || 0) - Number(a.referrals || 0);
-        return refDiff !== 0 ? refDiff : String(a.id || '').localeCompare(String(b.id || ''));
+        if (refDiff !== 0) return refDiff;
+        return String(a.id || '').localeCompare(String(b.id || ''));
       });
-      return sorted.map((item, idx) => ({ ...item, rank: idx + 1, effectiveTier: computeTierForRank(idx + 1, item.tier) }));
-    }
-    function updateLiveAllocationStats(ranked) {
-      let gtd = 0, fcfs = 0, pub = 0;
-      ranked.forEach(r => {
-        const t = String(r.effectiveTier || '').toUpperCase();
-        if (t === 'GTD') gtd++; else if (t === 'FCFS') fcfs++; else pub++;
-      });
-      document.getElementById('statTotalCount').textContent = ranked.length;
-      document.getElementById('statGtdCount').textContent = gtd;
-      document.getElementById('statFcfsCount').textContent = fcfs;
-      document.getElementById('statPubCount').textContent = pub;
+      return sorted.map((item, idx) => ({
+        ...item,
+        rank: idx + 1,
+        effectiveTier: computeTierForRank(idx + 1, item.tier)
+      }));
     }
     function findRankedRecord(walletOrHandle) {
       const q = String(walletOrHandle || '').trim().toLowerCase();
@@ -432,7 +629,10 @@
         return w === q || h === cleanQ || id === q;
       }) || null;
     }
-    function findRankForEntry(walletOrHandle) { const hit = findRankedRecord(walletOrHandle); return hit ? hit.rank : '—'; }
+    function findRankForEntry(walletOrHandle) {
+      const hit = findRankedRecord(walletOrHandle);
+      return hit ? hit.rank : '—';
+    }
     function updateTaskPreview() {
       const done = countCheckedTasks();
       const h = normHandle(document.getElementById('wlHandle').value) || '@YourXHandle';
@@ -471,15 +671,26 @@
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
       applyTierBadge(t);
     }
-    function toggleRankView() { showAllRanks = !showAllRanks; renderRankTable(); }
+    function toggleRankView() {
+      showAllRanks = !showAllRanks;
+      renderRankTable();
+    }
     function renderRankTable() {
       const tbody = document.getElementById('rankTableBody');
       const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase().replace(/^@+/, '');
       const ranked = getRankedEntries();
-      updateLiveAllocationStats(ranked);
       document.getElementById('totalApplicantsBadge').textContent = `${ranked.length} Applicants`;
-      const filtered = query ? ranked.filter(r => String(r.handle || '').toLowerCase().replace(/^@+/, '').includes(query) || String(r.wallet || '').toLowerCase().includes(query) || String(r.id || '').toLowerCase().includes(query)) : ranked;
-      if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicants found.</td></tr>'; return; }
+      const filtered = query
+        ? ranked.filter(r =>
+            String(r.handle || '').toLowerCase().replace(/^@+/, '').includes(query) ||
+            String(r.wallet || '').toLowerCase().includes(query) ||
+            String(r.id || '').toLowerCase().includes(query)
+          )
+        : ranked;
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicants found.</td></tr>';
+        return;
+      }
       const visible = (query || showAllRanks) ? filtered : filtered.slice(0, 10);
       const remaining = filtered.length - visible.length;
       tbody.innerHTML = visible.map(r => {
@@ -504,23 +715,20 @@
           const mine = entriesCache.find(r => String(r.wallet || '').toLowerCase() === lastWallet.toLowerCase());
           if (mine) renderPassFromEntry(mine);
         }
-      } catch (err) { console.error('Sheet sync error:', err); }
+      } catch (err) {
+        console.error('Sheet sync error:', err);
+      }
     }
     async function creditReferrerIfNeeded(newHandle) {
       if (!refFromUrl) return;
       const refTag = normHandle(refFromUrl);
       if (!refTag || refTag.toLowerCase() === newHandle.toLowerCase()) return;
       const inviter = entriesCache.find(r => String(r.handle || '').toLowerCase() === refTag.toLowerCase());
-      if (!inviter) return;
+      if (!inviter || !inviter.id) return;
+      const nextRefs = Number(inviter.referrals || 0) + 1;
       await fetch(API_URL, {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'referral',
-          id: inviter.id || '',
-          handle: inviter.handle || refTag,
-          referredBy: refTag,
-          newHandle: newHandle
-        })
+        body: JSON.stringify({ action: 'update', id: inviter.id, updates: { referrals: String(nextRefs) } })
       });
     }
     async function generateWaitlistedCard() {
@@ -535,10 +743,97 @@
       if (tasksDone < 3) { toast.innerHTML = '<div class="toast err">Please complete and check all 3 X tasks first.</div>'; return; }
       if (!proofUrl.startsWith('http')) { toast.innerHTML = '<div class="toast err">Please paste your X comment or repost proof link.</div>'; return; }
       const btn = document.getElementById('generateCardBtn');
-      btn.disabled = true; btn.textContent = 'Saving to Sheet...';
+      btn.disabled = true;
+      btn.textContent = 'Saving to Sheet...';
       try {
         await syncFromSheet();
-        const existing = entriesCache.find(r => String(r.wallet || '').toLowerCase() === wallet.toLowerCase() || String(r.handle || '').to
+        const existing = entriesCache.find(r =>
+          String(r.wallet || '').toLowerCase() === wallet.toLowerCase() ||
+          String(r.handle || '').toLowerCase() === handle.toLowerCase()
+        );
+        if (existing) {
+          localStorage.setItem('hexlion_last_wallet', existing.wallet);
+          const rec = findRankedRecord(existing.wallet || existing.handle);
+          renderPassFromEntry(existing);
+          toast.innerHTML = '<div class="toast ok">Waitlisted card loaded! Current status: ' + (rec ? rec.effectiveTier : (existing.tier || 'Public')) + '</div>';
+          btn.disabled = false;
+          btn.textContent = 'Generate Waitlisted Card';
+          return;
+        }
+        const newId = 'HL-' + String(entriesCache.length + 1).padStart(4, '0');
+        const newRow = {
+          id: newId, handle, wallet, proofUrl, tier: 'Public', points: '0', referrals: '0', tasksDone: '3',
+          referredBy: refFromUrl ? normHandle(refFromUrl) : '', createdAt: new Date().toISOString()
+        };
+        const res = await fetch(API_URL, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'create', row: newRow })
+        });
+        if (!res.ok) throw new Error('POST failed');
+        await creditReferrerIfNeeded(handle);
+        localStorage.setItem('hexlion_last_wallet', wallet);
+        entriesCache.push(newRow);
+        renderPassFromEntry(newRow);
+        renderRankTable();
+        toast.innerHTML = '<div class="toast ok">Card generated &amp; saved to Google Sheet (Top 250 ranks lock in GTD).</div>';
+        await syncFromSheet();
+      } catch (err) {
+        toast.innerHTML = '<div class="toast err">Could not save to Google Sheet. Check Sheet permissions &amp; Apps Script.</div>';
+      }
+      btn.disabled = false;
+      btn.textContent = 'Generate Waitlisted Card';
+    }
+    async function checkEligibility() {
+      const rawQ = document.getElementById('checkQuery').value.trim().toLowerCase();
+      const box = document.getElementById('checkResult');
+      if (!rawQ) return;
+      await syncFromSheet();
+      const found = findRankedRecord(rawQ);
+      if (found) {
+        renderPassFromEntry(found);
+        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${found.rank}</b> • Status: <b>${found.effectiveTier}</b></div>`;
+      } else {
+        box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
+      }
+    }
+    function downloadPassCard() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960; canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0d0b07'; ctx.fillRect(0, 0, 960, 520);
+      ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 920, 480);
+      const lionImg = document.getElementById('genesisLionImg');
+      if (lionImg && lionImg.complete && lionImg.naturalWidth > 0) {
+        ctx.save(); ctx.beginPath(); ctx.roundRect(690, 65, 210, 230, 16); ctx.clip();
+        ctx.drawImage(lionImg, 690, 65, 210, 230); ctx.restore();
+      }
+      ctx.fillStyle = '#f5b700'; ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('HEXLION • BNB CHAIN × OPENSEA (TOP 250 REFS = GTD)', 50, 75);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px sans-serif';
+      ctx.fillText(document.getElementById('cardHandle').textContent, 50, 155);
+      ctx.fillStyle = '#b8b09c'; ctx.font = '22px monospace';
+      ctx.fillText(currentCardEntry ? currentCardEntry.wallet : document.getElementById('cardWallet').textContent, 50, 205);
+      ctx.fillStyle = '#f5b700'; ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(document.getElementById('cardStats').textContent, 50, 275);
+      ctx.fillText('TIER: ' + document.getElementById('cardTierBadge').textContent, 50, 325);
+      ctx.fillStyle = '#a69e8a'; ctx.font = '16px sans-serif';
+      ctx.fillText(document.getElementById('cardRefLink').textContent, 50, 445);
+      const link = document.createElement('a');
+      link.download = 'hexlion-waitlist-card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    function shareCardOnX() {
+      const h = document.getElementById('cardHandle').textContent;
+      const tier = document.getElementById('cardTierBadge').textContent;
+      const ref = document.getElementById('cardRefLink').textContent;
+      const txt = encodeURIComponent(`Claimed my HexLion Waitlisted Card (${h}) — Status: ${tier}! Top 250 referrers lock in GTD on BNB Chain × OpenSea @HexLionBNB\n${ref}`);
+      window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
+    }
+    function copyInviteLink() {
+      navigator.clipboard.writeText(document.getElementById('cardRefLink').textContent);
+      alert('Referral link copied!');
+    }
           const COLLECTION_50 = [
       { id: 1, img: './1.png', rarity: 'Genesis', title: 'HexLion #0001', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate gold/dark gear | Expression: Iconic stare | Fur: Golden mane & fur' },
       { id: 2, img: './2.png', rarity: 'Legendary', title: 'HexLion #0002', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate dark & gold mantle | Expression: Commanding gaze | Fur: Royal gold & obsidian mane' },
@@ -591,31 +886,65 @@
       { id: 49, img: './49.png', rarity: 'Mythic', title: 'HexLion #0049', traits: 'Headgear: None | Eyewear: None | Outfit: Heavy adventure coat, brass compass clip | Expression: Grit-teeth battle expression | Setting: Rain-soaked mane, squall rain, comic ink & screenprint grain' },
       { id: 50, img: './50.png', rarity: 'Common', title: 'HexLion #0050', traits: 'Headgear: None | Eyewear: None | Outfit: Dark knit scarf, utility collar | Expression: Calm side-glance | Setting: Light frost haze, cool overcast ink shading, comic ink & screenprint grain' }
     ];
-    let activeArtFilter = 'ALL', currentModalIndex = 0;
+
+    let activeArtFilter = 'ALL';
+    let currentModalIndex = 0;
+
     function renderArtGrid() {
-      const grid = document.getElementById('artGrid'); if (!grid) return;
-      const list = COLLECTION_50.filter(item => activeArtFilter === 'ALL' ? true : (activeArtFilter === 'TOP' ? (item.rarity === 'Genesis' || item.rarity === 'Legendary') : item.rarity === activeArtFilter));
-      grid.innerHTML = list.map(item => `<div class="art-card" onclick="openArtModal(${item.id})" title="Click to inspect #${item.id} (${item.rarity})"><img src="${item.img}" alt="HexLion #${item.id}" loading="lazy" onerror="this.style.opacity='0.35'" /><div class="art-mini-bar"><span class="art-id">#${item.id}</span><span class="art-dot ${item.rarity.toLowerCase()}"></span></div></div>`).join('');
+      const grid = document.getElementById('artGrid');
+      if (!grid) return;
+      const list = COLLECTION_50.filter(item => {
+        if (activeArtFilter === 'ALL') return true;
+        if (activeArtFilter === 'TOP') return item.rarity === 'Genesis' || item.rarity === 'Legendary';
+        return item.rarity === activeArtFilter;
+      });
+      grid.innerHTML = list.map(item => `
+        <div class="art-card" onclick="openArtModal(${item.id})" title="Click to inspect #${item.id} (${item.rarity})">
+          <img src="${item.img}" alt="HexLion #${item.id}" loading="lazy" onerror="this.style.opacity='0.35'" />
+          <div class="art-mini-bar">
+            <span class="art-id">#${item.id}</span>
+            <span class="art-dot ${item.rarity.toLowerCase()}"></span>
+          </div>
+        </div>
+      `).join('');
     }
-    function filterArtGrid(filter, btnEl) { activeArtFilter = filter; document.querySelectorAll('#artFilterBar .filter-pill').forEach(b => b.classList.remove('active')); if (btnEl) btnEl.classList.add('active'); renderArtGrid(); }
+    function filterArtGrid(filter, btnEl) {
+      activeArtFilter = filter;
+      document.querySelectorAll('#artFilterBar .filter-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderArtGrid();
+    }
     function openArtModal(id) {
-      const idx = COLLECTION_50.findIndex(x => x.id === id); if (idx === -1) return;
-      currentModalIndex = idx; const item = COLLECTION_50[idx];
-      document.getElementById('modalArtImg').src = item.img; document.getElementById('modalArtRarity').textContent = item.rarity.toUpperCase();
+      const idx = COLLECTION_50.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      currentModalIndex = idx;
+      const item = COLLECTION_50[idx];
+      document.getElementById('modalArtImg').src = item.img;
+      document.getElementById('modalArtRarity').textContent = item.rarity.toUpperCase();
       document.getElementById('modalArtTitle').textContent = `HEXLION #${String(item.id).padStart(4, '0')}`;
-      document.getElementById('modalArtSubtitle').textContent = item.title; document.getElementById('modalArtTraits').textContent = item.traits;
+      document.getElementById('modalArtSubtitle').textContent = item.title;
+      document.getElementById('modalArtTraits').textContent = item.traits;
       document.getElementById('artModalBackdrop').classList.add('open');
     }
-    function stepArtModal(dir) { currentModalIndex = (currentModalIndex + dir + COLLECTION_50.length) % COLLECTION_50.length; openArtModal(COLLECTION_50[currentModalIndex].id); }
-    function closeArtModal(e) { if (!e || e.target.id === 'artModalBackdrop') document.getElementById('artModalBackdrop').classList.remove('open'); }
+    function stepArtModal(dir) {
+      currentModalIndex = (currentModalIndex + dir + COLLECTION_50.length) % COLLECTION_50.length;
+      openArtModal(COLLECTION_50[currentModalIndex].id);
+    }
+    function closeArtModal(e) {
+      if (!e || e.target.id === 'artModalBackdrop') document.getElementById('artModalBackdrop').classList.remove('open');
+    }
     document.addEventListener('keydown', (e) => {
       const backdrop = document.getElementById('artModalBackdrop');
       if (!backdrop || !backdrop.classList.contains('open')) return;
-      if (e.key === 'Escape') closeArtModal(); if (e.key === 'ArrowRight') stepArtModal(1); if (e.key === 'ArrowLeft') stepArtModal(-1);
+      if (e.key === 'Escape') closeArtModal();
+      if (e.key === 'ArrowRight') stepArtModal(1);
+      if (e.key === 'ArrowLeft') stepArtModal(-1);
     });
     document.getElementById('wlHandle').addEventListener('input', updateTaskPreview);
     document.getElementById('wlWallet').addEventListener('input', updateTaskPreview);
-    renderArtGrid(); updateTaskPreview(); syncFromSheet();
+    renderArtGrid();
+    updateTaskPreview();
+    syncFromSheet();
   </script>
 </body>
 </html>
