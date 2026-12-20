@@ -513,19 +513,22 @@
 
           <div class="admin-box" id="adminBox" style="display:none;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <strong style="font-size:14px;">Admin Tier Selector (GTD / FCFS / Public)</strong>
-              <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet()">Sync Sheet</button>
+              <strong style="font-size:14px;">Owner Tier Selector (GTD / FCFS / Public)</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="syncFromSheet()">Sync Sheet</button>
+                <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="lockAdminBox()">Lock</button>
+              </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <select id="adminEntrySelect" class="f-select" style="flex:1; min-width:150px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <select id="adminEntrySelect" class="f-select" style="flex:1; min-width:160px;">
                 <option value="">-- Select entry --</option>
               </select>
-              <select id="adminTierSelect" class="f-select" style="width:125px;">
-                <option value="Public">Public</option>
-                <option value="GTD">GTD</option>
-                <option value="FCFS">FCFS</option>
-              </select>
-              <button class="btn" style="padding:10px 14px;" onclick="applyAdminTier()">Set Tier</button>
+              <input id="adminManualId" class="f-input" type="text" placeholder="Or HL-0001 / @handle" style="flex:1; min-width:150px;" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" style="padding:9px 13px;" onclick="quickSetTier('GTD')">Add to GTD</button>
+              <button class="btn btn-ghost" style="padding:9px 13px;" onclick="quickSetTier('FCFS')">Add to FCFS</button>
+              <button class="btn btn-ghost" style="padding:9px 13px;" onclick="quickSetTier('Public')">Set Public</button>
             </div>
             <div id="adminToast"></div>
             <div class="admin-list" id="adminEntriesList">
@@ -542,7 +545,7 @@
       <div class="sec-tag">04 / TOP 250 REFERRAL RANKS = GTD</div>
       <h2 class="sec-title">APPLICANTS &amp; REFERRAL RANKS</h2>
       <p class="sec-sub">
-        Top 250 rank holders on the referral leaderboard lock in GTD. Search your @handle or 0x wallet below to check your current rank.
+        Top 10 applicants shown by default; click See More to view all. Top 250 rank holders on the referral leaderboard lock in GTD.
       </p>
 
       <div class="rank-card">
@@ -608,6 +611,7 @@
     let adminSessionCode = sessionStorage.getItem('hexlion_admin_code') || '';
     let entriesCache = [];
     let currentCardEntry = null;
+    let showAllRanks = false;
 
     const urlParams = new URLSearchParams(window.location.search);
     const refFromUrl = (urlParams.get('ref') || '').trim();
@@ -634,6 +638,7 @@
     function computeTierForRank(rank, sheetTier) {
       const explicit = String(sheetTier || '').trim();
       if (explicit.toUpperCase() === 'FCFS') return 'FCFS';
+      if (explicit.toUpperCase() === 'GTD') return 'GTD';
       if (rank <= TOP_250_GTD_LIMIT) return 'GTD';
       return explicit || 'Public';
     }
@@ -656,7 +661,8 @@
       return getRankedEntries().find(r => {
         const w = String(r.wallet || '').trim().toLowerCase();
         const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
-        return w === q || h === cleanQ;
+        const id = String(r.id || '').trim().toLowerCase();
+        return w === q || h === cleanQ || id === q;
       }) || null;
     }
     function findRankForEntry(walletOrHandle) {
@@ -701,6 +707,10 @@
       document.getElementById('cardRefLink').textContent = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(cleanTag)}`;
       applyTierBadge(t);
     }
+    function toggleRankView() {
+      showAllRanks = !showAllRanks;
+      renderRankTable();
+    }
     function renderRankTable() {
       const tbody = document.getElementById('rankTableBody');
       const query = (document.getElementById('rankSearchInput').value || '').trim().toLowerCase().replace(/^@+/, '');
@@ -717,11 +727,17 @@
         tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No matching applicants found.</td></tr>';
         return;
       }
-      tbody.innerHTML = filtered.map(r => {
+      const visible = (query || showAllRanks) ? filtered : filtered.slice(0, 10);
+      const remaining = filtered.length - visible.length;
+      tbody.innerHTML = visible.map(r => {
         const t = r.effectiveTier || 'Public';
         const refs = Number(r.referrals || 0);
         return `<tr><td class="rank-num">#${r.rank}</td><td><b>${r.handle || '-'}</b> <span style="color:var(--muted); font-size:11px;">(${r.id || ''})</span></td><td style="font-family:monospace; font-size:12px;">${shortWallet(r.wallet)}</td><td><span class="ref-badge">${refs} ${refs === 1 ? 'Ref' : 'Refs'}</span></td><td><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></td></tr>`;
       }).join('');
+      if (!query && filtered.length > 10) {
+        const label = showAllRanks ? 'Show Top 10' : `See More (${remaining} more applicants)`;
+        tbody.innerHTML += `<tr><td colspan="5" style="text-align:center; padding:12px;"><button class="btn btn-ghost" onclick="toggleRankView()">${label}</button></td></tr>`;
+      }
     }
     async function syncFromSheet() {
       try {
@@ -755,7 +771,7 @@
       }
       box.innerHTML = entriesCache.slice().reverse().map(r => {
         const t = r.tier || 'Public';
-        return `<div class="admin-row"><div><b>${r.handle}</b> <span style="color:var(--muted);">(${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" rel="noopener" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}</div><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></div>`;
+        return `<div class="admin-row"><div><b>${r.handle}</b> <span style="color:var(--muted);">(${r.id || ''} • ${shortWallet(r.wallet)} • ${Number(r.referrals || 0)} refs)</span>${r.proofUrl ? `<a href="${r.proofUrl}" target="_blank" rel="noopener" style="color:var(--gold); margin-left:6px; text-decoration:underline;">Proof</a>` : ''}</div><span class="tier-pill ${t.toLowerCase() === 'gtd' ? 'gtd' : t.toLowerCase() === 'fcfs' ? 'fcfs' : ''}">${t}</span></div>`;
       }).join('');
     }
     async function creditReferrerIfNeeded(newHandle) {
@@ -822,23 +838,22 @@
       btn.disabled = false;
       btn.textContent = 'Generate Waitlisted Card';
     }
-    async function applyAdminTier() {
+    async function quickSetTier(tier) {
       const adminToast = document.getElementById('adminToast');
-      const id = document.getElementById('adminEntrySelect').value;
-      const tier = document.getElementById('adminTierSelect').value;
-      if (!id) { adminToast.innerHTML = '<div class="toast err">Please select an entry first.</div>'; return; }
+      const rawTarget = (document.getElementById('adminEntrySelect').value || document.getElementById('adminManualId').value || '').trim();
+      if (!rawTarget) { adminToast.innerHTML = '<div class="toast err">Entry select karo ya HL-0001 / @handle likho.</div>'; return; }
       if (!adminSessionCode) { adminToast.innerHTML = '<div class="toast err">Admin locked. Enter code first.</div>'; return; }
+      const hit = findRankedRecord(rawTarget);
+      const id = hit ? hit.id : rawTarget;
       adminToast.innerHTML = `<div class="toast ok">Updating ${id} to ${tier}...</div>`;
       try {
         const res = await fetch(API_URL, {
           method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'update', adminCode: adminSessionCode, id, updates: { tier } })
         });
-        const out = await res.json();
+        const out = await res.json().catch(() => ({}));
         if (out && out.error === 'UNAUTHORIZED') {
-          adminSessionCode = '';
-          sessionStorage.removeItem('hexlion_admin_code');
-          document.getElementById('adminBox').style.display = 'none';
+          lockAdminBox();
           adminToast.innerHTML = '<div class="toast err">Invalid Admin Code. Access denied.</div>';
           return;
         }
@@ -853,23 +868,15 @@
       const box = document.getElementById('checkResult');
       if (!rawQ) return;
       await syncFromSheet();
-      const cleanQ = rawQ.replace(/^@+/, '');
-      const found = entriesCache.find(r => {
-        const w = String(r.wallet || '').trim().toLowerCase();
-        const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
-        return w === rawQ || h === cleanQ;
-      });
+      const found = findRankedRecord(rawQ);
       if (found) {
-        const rec = findRankedRecord(found.wallet || found.handle);
-        const t = rec ? rec.effectiveTier : (found.tier || 'Public');
-        const rankVal = rec ? rec.rank : '—';
         renderPassFromEntry(found);
-        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${rankVal}</b> • Status: <b>${t}</b></div>`;
+        box.innerHTML = `<div class="toast ok">Found <b>${found.handle}</b> (${shortWallet(found.wallet)}) — Rank: <b>#${found.rank}</b> • Status: <b>${found.effectiveTier}</b></div>`;
       } else {
         box.innerHTML = '<div class="toast err">Not found in waitlist yet. Complete tasks and submit above.</div>';
       }
     }
-    function downloadPassCard() {
+          function downloadPassCard() {
       const canvas = document.createElement('canvas');
       canvas.width = 960; canvas.height = 520;
       const ctx = canvas.getContext('2d');
@@ -924,12 +931,19 @@
       syncFromSheet();
       document.getElementById('adminBox').scrollIntoView({ behavior: 'smooth' });
     }
+    function lockAdminBox() {
+      adminSessionCode = '';
+      sessionStorage.removeItem('hexlion_admin_code');
+      document.getElementById('adminBox').style.display = 'none';
+      document.getElementById('adminCsvLink').style.display = 'none';
+    }
     function focusAdmin() {
       if (adminSessionCode) { unlockAdminBox(adminSessionCode); return; }
       const pin = prompt('Enter HexLion Admin Code:');
       if (pin && pin.trim()) unlockAdminBox(pin.trim());
     }
-          const COLLECTION_50 = [
+
+    const COLLECTION_50 = [
       { id: 1, img: './1.png', rarity: 'Genesis', title: 'HexLion #0001', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate gold/dark gear | Expression: Iconic stare | Fur: Golden mane & fur' },
       { id: 2, img: './2.png', rarity: 'Legendary', title: 'HexLion #0002', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate dark & gold mantle | Expression: Commanding gaze | Fur: Royal gold & obsidian mane' },
       { id: 3, img: './3.png', rarity: 'Legendary', title: 'HexLion #0003', traits: 'Headgear: None | Eyewear: None | Outfit: Armored shoulder guards | Expression: Fierce roar | Fur: Crimson & copper mane' },
