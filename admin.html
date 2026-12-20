@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HexLion Owner Console</title>
+  <style>
+    body { background:#070706; color:#f7f4eb; font-family:Inter,system-ui,sans-serif; padding:24px; }
+    .box { max-width:780px; margin:0 auto; background:#100f0c; border:2px solid #f5b700; border-radius:14px; padding:20px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+    input, select, button { padding:10px 12px; border-radius:8px; border:1.5px solid #282317; font-size:13px; }
+    input, select { background:#090907; color:#f7f4eb; flex:1; min-width:160px; }
+    button { background:#f5b700; color:#090805; font-weight:800; cursor:pointer; }
+    .ghost { background:#16140f; color:#f7f4eb; }
+    .list { max-height:340px; overflow:auto; margin-top:14px; font-size:12px; }
+    .item { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #282317; }
+    .msg { margin-top:10px; font-size:13px; color:#f5b700; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>HexLion Owner Console</h2>
+      <button class="ghost" onclick="lockPanel()">Lock</button>
+    </div>
+
+    <div id="gateBox">
+      <p style="color:#a69e8a; font-size:13px; margin-top:6px;">Enter owner access code (must end with IMV).</p>
+      <div class="row">
+        <input id="ownerCodeInput" type="password" placeholder="Owner code (ends with IMV)" />
+        <button onclick="unlockPanel()">Unlock</button>
+      </div>
+    </div>
+
+    <div id="panelBox" style="display:none;">
+      <div class="row">
+        <select id="entrySelect"><option value="">-- Select user --</option></select>
+        <input id="manualId" type="text" placeholder="Or HL-0001 / @handle" />
+      </div>
+      <div class="row">
+        <button onclick="setTier('GTD')">Add to GTD</button>
+        <button class="ghost" onclick="setTier('FCFS')">Add to FCFS</button>
+        <button class="ghost" onclick="setTier('Public')">Set Public</button>
+        <button class="ghost" onclick="syncEntries()">Sync</button>
+        <button class="ghost" onclick="exportCsv()">Export CSV</button>
+      </div>
+      <div class="list" id="entriesList"></div>
+    </div>
+
+    <div class="msg" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
+    const REQUIRED_SUFFIX = 'IMV';
+    let entries = [];
+    let sessionCode = sessionStorage.getItem('hl_owner_code') || '';
+
+    function setMsg(t) { document.getElementById('statusMsg').textContent = t; }
+    function hasValidSuffix(code) {
+      const s = String(code || '').trim();
+      return s.length > REQUIRED_SUFFIX.length && s.endsWith(REQUIRED_SUFFIX);
+    }
+
+    async function unlockPanel() {
+      const code = document.getElementById('ownerCodeInput').value.trim();
+      if (!hasValidSuffix(code)) {
+        setMsg('Access denied: code must end with IMV.');
+        return;
+      }
+      setMsg('Verifying...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'auth', adminCode: code })
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!out || out.ok !== true) {
+          setMsg('Invalid backend admin code.');
+          return;
+        }
+        sessionCode = code;
+        sessionStorage.setItem('hl_owner_code', code);
+        document.getElementById('gateBox').style.display = 'none';
+        document.getElementById('panelBox').style.display = 'block';
+        setMsg('Unlocked.');
+        await syncEntries();
+      } catch (e) {
+        setMsg('Auth check failed.');
+      }
+    }
+
+    function lockPanel() {
+      sessionCode = '';
+      sessionStorage.removeItem('hl_owner_code');
+      document.getElementById('ownerCodeInput').value = '';
+      document.getElementById('panelBox').style.display = 'none';
+      document.getElementById('gateBox').style.display = 'block';
+      setMsg('Locked.');
+    }
+
+    async function syncEntries() {
+      const res = await fetch(`${API_URL}?t=${Date.now()}`);
+      const data = await res.json();
+      entries = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
+      const sel = document.getElementById('entrySelect');
+      sel.innerHTML = '<option value="">-- Select user --</option>' +
+        entries.map(r => `<option value="${r.id}">${r.id} • ${r.handle || ''} (${r.tier || 'Public'})</option>`).join('');
+      document.getElementById('entriesList').innerHTML = entries.slice().reverse().map(r =>
+        `<div class="item"><div><b>${r.handle || '-'}</b> (${r.id || ''} • ${r.referrals || 0} refs)</div><b>${r.tier || 'Public'}</b></div>`
+      ).join('');
+    }
+
+    async function setTier(tier) {
+      if (!hasValidSuffix(sessionCode)) { lockPanel(); return; }
+      const raw = (document.getElementById('entrySelect').value || document.getElementById('manualId').value || '').trim();
+      if (!raw) { setMsg('Select user or enter ID/@handle.'); return; }
+      const hit = entries.find(r =>
+        String(r.id || '').toLowerCase() === raw.toLowerCase() ||
+        String(r.handle || '').toLowerCase().replace(/^@+/, '') === raw.toLowerCase().replace(/^@+/, '')
+      );
+      const id = hit ? hit.id : raw;
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'update', adminCode: sessionCode, id, updates: { tier } })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (out && out.error === 'UNAUTHORIZED') {
+        lockPanel();
+        setMsg('Unauthorized.');
+        return;
+      }
+      setMsg(`${id} → ${tier}`);
+      await syncEntries();
+    }
+
+    function exportCsv() {
+      const rows = [['id', 'handle', 'wallet', 'tier', 'referrals', 'proofUrl', 'createdAt']];
+      entries.forEach(r => rows.push([r.id, r.handle, r.wallet, r.tier || 'Public', r.referrals || 0, r.proofUrl, r.createdAt]));
+      const blob = new Blob([rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hexlion-waitlist.csv';
+      a.click();
+    }
+
+    if (hasValidSuffix(sessionCode)) {
+      document.getElementById('gateBox').style.display = 'none';
+      document.getElementById('panelBox').style.display = 'block';
+      syncEntries();
+    }
+  </script>
+</body>
+</html>
