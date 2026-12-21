@@ -842,7 +842,7 @@
         img.src = src;
       });
     }
-    async function renderCardCanvas(canvasEl, entry) {
+        async function renderCardCanvas(canvasEl, entry) {
       if (!canvasEl) return;
       const ctx = canvasEl.getContext('2d');
       const W = canvasEl.width, H = canvasEl.height;
@@ -859,10 +859,10 @@
       const lionId = pickLionIdForEntry(entry);
       const lionImg = await loadImageSafe(`./${lionId}.png`);
       if (lionImg) {
-        const fx = 816, fy = 128, fw = 285, fh = 392;
+        const fx = 696, fy = 156, fw = 362, fh = 330;
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(fx, fy, fw, fh, 14);
+        ctx.rect(fx, fy, fw, fh);
         ctx.clip();
         const scale = Math.max(fw / lionImg.width, fh / lionImg.height);
         const dw = lionImg.width * scale, dh = lionImg.height * scale;
@@ -879,24 +879,24 @@
       const refUrl = `https://hexlionbnb.vercel.app/?ref=${encodeURIComponent(handle.replace(/^@+/, '') || 'YourXHandle')}`;
 
       ctx.fillStyle = '#f7f4eb';
-      ctx.font = '900 44px Inter, sans-serif';
-      ctx.fillText(handle, 118, 178);
+      ctx.font = '900 32px Inter, sans-serif';
+      ctx.fillText(handle, 172, 198);
 
       ctx.fillStyle = '#ffd43b';
-      ctx.font = '800 32px Inter, sans-serif';
-      ctx.fillText(passId, 118, 286);
-      ctx.fillText(`${refs} REFS`, 342, 286);
-      ctx.fillText(rank, 118, 412);
+      ctx.font = '800 26px Inter, sans-serif';
+      ctx.fillText(`PASS ID: ${passId}`, 172, 284);
+      ctx.fillText(`RANK: ${rank}  •  ${refs} REFS`, 172, 370);
 
       ctx.fillStyle = tier === 'GTD' ? '#22c55e' : (tier === 'FCFS' ? '#38bdf8' : '#f5b700');
-      ctx.fillText(tier, 342, 412);
+      ctx.fillText(`TIER: ${tier}`, 172, 456);
 
       ctx.fillStyle = '#f7f4eb';
       ctx.font = '700 22px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(refUrl, W / 2, 594);
       ctx.textAlign = 'left';
-    }
+                                                    }
+     
     function openPassModal(entry) {
       const backdrop = document.getElementById('passModalBackdrop');
       if (!backdrop) return;
