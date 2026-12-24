@@ -1,284 +1,834 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>HexLion Genesis — BNB Chain × OpenSea</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEXLION — Hand-Drawn Ink Pride | BNB Chain × OpenSea</title>
   <style>
     :root {
-      --bg: #090806;
-      --card: #12100c;
-      --ink: #f7f4eb;
-      --muted: #b6ae9b;
+      --bg: #070706;
+      --panel: #100f0c;
+      --panel-2: #16140f;
+      --line: #282317;
+      --ink: #040403;
       --gold: #f5b700;
       --gold-2: #ffd43b;
-      --ok: #22c55e;
-      --info: #38bdf8;
-      --err: #ef4444;
-      --line: rgba(245, 183, 0, 0.28);
+      --gold-soft: rgba(245, 183, 0, 0.14);
+      --text: #f7f4eb;
+      --muted: #a69e8a;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --red: #ef4444;
+      --opensea: #2081E2;
+      --opensea-hover: #1868B7;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background: radial-gradient(circle at 50% 0%, #241b09 0%, var(--bg) 58%);
-      color: var(--ink);
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
+      background:
+        radial-gradient(circle at 75% 8%, rgba(245,183,0,0.09), transparent 42%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 6px),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
     }
-    a { color: var(--gold-2); text-decoration: none; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 70px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
     .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7,7,6,0.92); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
     }
-    .brand { font-weight: 900; letter-spacing: 0.08em; font-size: 18px; }
-    .brand span { color: var(--gold); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.7px; }
+    .brand-logo {
+      width: 30px; height: 30px; border-radius: 6px; object-fit: cover;
+      border: 2px solid var(--gold); box-shadow: 2px 2px 0 var(--ink);
+      background: #14110a; display: block;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line);
-      background: var(--card); color: var(--ink); font-weight: 700; cursor: pointer;
-      font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--gold); color: #090805; font-weight: 800; font-size: 13px;
+      padding: 9px 14px; border-radius: 8px; border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink); cursor: pointer; transition: 0.15s ease;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #120e05; border: none; }
-    .hero { padding: 38px 0 24px; }
-    .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(245, 183, 0, 0.08);
-      color: var(--gold-2); font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    .btn:hover { background: var(--gold-2); transform: translate(-1px, -1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-ghost {
+      background: var(--panel); color: var(--text); border: 1.5px solid var(--line);
+      box-shadow: 2px 2px 0 var(--ink); font-weight: 600;
     }
-    .hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5.2vw, 50px); line-height: 1.05; }
-    .sub { color: var(--muted); max-width: 720px; line-height: 1.6; }
-    .panel {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 22px; margin-top: 20px;
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .opensea-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 18px;
+      background-color: var(--opensea); color: #FFFFFF;
+      font-size: 13px; font-weight: 700; border-radius: 8px;
+      border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    input {
-      flex: 1; min-width: 240px; padding: 13px 15px; border-radius: 12px;
-      border: 1px solid var(--line); background: #0b0a08; color: var(--ink);
-      font-size: 15px; font-family: monospace;
+    .opensea-btn:hover { background-color: var(--opensea-hover); transform: translate(-1px, -1px); }
+    .hero { padding: 42px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 28px; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.1px;
+      color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(245,183,0,0.35);
+      padding: 5px 10px; border-radius: 6px; margin-bottom: 14px;
     }
-    .toast { margin-top: 14px; padding: 13px 15px; border-radius: 12px; font-size: 14px; }
-    .toast.ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45); }
-    .toast.info { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); }
-    .toast.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); }
-    .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .phase-box { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: #0d0b08; }
-    .phase-box b { color: var(--gold-2); font-size: 15px; }
-    .phase-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 10px; margin-top: 14px;
+    .hero h1 { font-size: 46px; line-height: 1.05; font-weight: 900; letter-spacing: -1px; margin-bottom: 14px; }
+    .hero h1 span.accent { color: var(--gold); }
+    .hero p.lead { color: var(--muted); font-size: 15px; max-width: 560px; margin-bottom: 20px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 540px; }
+    .kpi {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 10px; padding: 12px 14px;
     }
-    .grid img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px;
-      border: 1px solid var(--line); background: #0b0a08;
+    .kpi b { display: block; font-size: 18px; color: var(--gold); }
+    .kpi span { font-size: 11px; color: var(--muted); }
+    .showcase-frame {
+      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
+      border: 2px solid rgba(245,183,0,0.65); border-radius: 16px; padding: 14px;
+      box-shadow: 6px 6px 0 var(--ink), 0 20px 50px rgba(0,0,0,0.65);
     }
-    footer {
-      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 13px; display: flex; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px;
+    .showcase-art {
+      width: 100%; aspect-ratio: 4/4.3; border-radius: 12px;
+      background: #0d0c09; border: 2px solid var(--ink);
+      position: relative; overflow: hidden;
     }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 999; backdrop-filter: blur(6px);
+    .showcase-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .showcase-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 18px 14px 12px;
+      background: linear-gradient(to top, rgba(7,7,6,0.95), rgba(7,7,6,0.62) 65%, transparent);
+      text-align: left;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: min(500px, 100%); background: #100e0a; border: 1px solid var(--line);
-      border-radius: 20px; padding: 16px; position: relative;
+    .showcase-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; font-size: 12px; color: var(--muted);
     }
-    .modal-close {
-      position: absolute; top: 10px; right: 10px; width: 36px; height: 36px;
-      border-radius: 999px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8);
-      color: var(--ink); font-size: 20px; cursor: pointer; z-index: 2;
+    .showcase-foot strong { color: var(--text); display: block; font-size: 13px; }
+    .sec { padding: 44px 0; border-top: 1.5px solid var(--line); }
+    .sec-tag { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; }
+    .sec-title { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 680px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .box {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 12px; padding: 18px;
     }
-    .card-img-wrap { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-    .card-img-wrap img { width: 100%; display: block; height: auto; }
-    .modal-meta { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
-    .modal-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .mini-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; color: var(--gold);
+      background: var(--gold-soft); padding: 3px 8px; border-radius: 5px; margin-bottom: 10px;
+    }
+    .box h3 { font-size: 16px; margin-bottom: 6px; }
+    .box p { font-size: 13px; color: var(--muted); }
+    .supply-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px;
+    }
+    .supply-card {
+      background: var(--panel-2); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 10px; padding: 14px;
+    }
+    .supply-card.featured {
+      border-color: rgba(245,183,0,0.65);
+      background: linear-gradient(160deg, #1b170e 0%, #100f0c 100%);
+    }
+    .supply-card b { display: block; font-size: 18px; color: var(--gold); margin-bottom: 2px; }
+    .supply-card .s-tier { font-size: 12px; font-weight: 800; color: var(--text); display: block; margin-bottom: 3px; }
+    .supply-card span { font-size: 11px; color: var(--muted); display: block; }
+    .art-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter-pill {
+      background: var(--panel); color: var(--muted); border: 1.5px solid var(--line);
+      box-shadow: 2px 2px 0 var(--ink); border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s ease;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      border-color: var(--gold); color: var(--gold); background: var(--gold-soft);
+    }
+    .art-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+    .art-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 9px; overflow: hidden; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .art-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .art-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+    .art-mini-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 6px; background: #0c0b08; border-top: 1px solid var(--line);
+    }
+    .art-id { font-size: 10px; font-weight: 900; color: var(--text); }
+    .art-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+    .art-dot.genesis, .art-dot.legendary { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+    .art-dot.mythic { background: #c084fc; }
+    .art-dot.rare { background: var(--blue); }
+    .art-modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 4, 3, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .art-modal-backdrop.open { display: flex; }
+    .art-modal {
+      background: linear-gradient(160deg, #1b170e 0%, #0d0c09 100%);
+      border: 2px solid var(--gold); box-shadow: 8px 8px 0 var(--ink);
+      border-radius: 16px; max-width: 680px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+    }
+    .art-modal-img-wrap {
+      background: #090806; border-right: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-modal-img-wrap img { width: 100%; height: 100%; max-height: 360px; object-fit: cover; display: block; }
+    .art-modal-info { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .art-badge {
+      display: inline-block; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 5px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,183,0,0.45);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .modal-detail-box {
+      background: #0a0907; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 12px; margin: 12px 0; font-size: 12px; color: var(--muted);
+    }
+    .modal-detail-box div { margin-bottom: 6px; }
+    .modal-detail-box div:last-child { margin-bottom: 0; }
+    .modal-detail-box b { color: var(--text); }
+    .modal-nav { display: flex; gap: 8px; justify-content: space-between; margin-top: 10px; }
+    .checker-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    .form-card {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+    }
+    .f-group { margin-bottom: 14px; }
+    .f-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .f-input {
+      width: 100%; background: #090907; border: 1.5px solid var(--line); color: var(--text);
+      padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .f-input:focus { border-color: var(--gold); }
+    .note-tiny { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .pass-preview {
+      background: linear-gradient(155deg, #1b170e 0%, #0c0b08 100%);
+      border: 2px solid rgba(245,183,0,0.6); box-shadow: 5px 5px 0 var(--ink);
+      border-radius: 14px; padding: 18px;
+    }
+    .pass-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .pass-title { font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.8px; }
+    .tier-pill {
+      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px;
+      background: rgba(245,183,0,0.18); color: var(--gold); border: 1px solid rgba(245,183,0,0.4);
+    }
+    .tier-pill.gtd { background: rgba(34,197,94,0.18); color: var(--green); border-color: var(--green); }
+    .tier-pill.fcfs { background: rgba(56,189,248,0.18); color: var(--blue); border-color: var(--blue); }
+    .pass-user { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .pass-avatar {
+      width: 48px; height: 48px; border-radius: 10px; background: var(--gold);
+      color: #090805; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px;
+      border: 2px solid var(--ink);
+    }
+    .pass-meta { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
+    .ref-box {
+      background: #090907; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 10px;
+      font-size: 11px; color: var(--muted); word-break: break-all; margin: 10px 0 12px;
+    }
+    .card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .collab-box {
+      background: var(--panel); border: 1.5px solid var(--line); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px; padding: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .collab-box h3 { font-size: 18px; margin-bottom: 4px; }
+    .collab-box p { font-size: 13px; color: var(--muted); max-width: 620px; }
+    .toast { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+    .toast.ok { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
+    .toast.err { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+    .foot {
+      border-top: 1.5px solid var(--line); padding: 20px 0 36px; margin-top: 36px;
+      font-size: 12px; color: var(--muted);
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .foot-links { display: flex; gap: 16px; }
+    .foot-links a:hover { color: var(--gold); }
+    @media (max-width: 980px) {
+      .art-grid { grid-template-columns: repeat(5, 1fr); }
+      .supply-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .hero-grid, .grid-3, .checker-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .art-grid { grid-template-columns: repeat(3, 1fr); }
+      .art-modal { grid-template-columns: 1fr; }
+      .art-modal-img-wrap { border-right: none; border-bottom: 1.5px solid var(--line); }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav">
-      <div class="brand">HEXLION <span>GENESIS</span></div>
-      <div class="row">
-        <a class="btn" href="#checker">Eligibility</a>
-        <a class="btn" href="#phases">Mint Phases</a>
-        <a class="btn" href="#collabs">Collabs</a>
-        <a class="btn gold" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">OpenSea</a>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="./1.png" alt="HexLion Genesis #1 Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <span>HEXLION</span>
+      </a>
+      <div class="nav-links">
+        <a href="#art-preview">Art &amp; Supply</a>
+        <a href="#phases">Mint Phases</a>
+        <a href="#eligibility">Checker</a>
+        <a href="#collab">Collab</a>
       </div>
-    </nav>
-
-    <section class="hero">
-      <div class="badge">BNB CHAIN × OPENSEA • 1,111 SUPPLY</div>
-      <h1>HexLion Genesis</h1>
-      <p class="sub">
-        Waitlist signups are closed. Check your EVM wallet below for <b>Dec 26, 2026 (UTC)</b> — GTD, FCFS, or Public.
-      </p>
-      <div class="row" style="margin-top:18px">
-        <a class="btn gold" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">View on OpenSea</a>
-        <a class="btn" href="#checker">Check Wallet Eligibility</a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a>
+        <a class="opensea-btn" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M45 0C20.147 0 0 20.147 0 45C0 69.853 20.147 90 45 90C69.853 90 90 69.853 90 45C90 20.147 69.853 0 45 0ZM22.203 46.512L22.392 46.215L34.101 27.912C34.272 27.642 34.677 27.678 34.803 27.975C36.756 32.352 38.43 37.782 37.656 41.094C37.332 42.453 36.423 44.298 35.406 46.026C35.271 46.278 35.127 46.53 34.974 46.764C34.893 46.89 34.758 46.962 34.605 46.962H22.572C22.221 46.962 22.005 46.575 22.203 46.512ZM74.385 52.848C74.385 53.028 74.277 53.19 74.115 53.262C73.116 53.685 69.696 55.26 68.283 57.222C64.647 62.28 61.866 69.516 55.665 69.516H29.439C20.898 69.516 13.977 62.595 13.977 54.054V53.775C13.977 53.532 14.175 53.334 14.418 53.334H31.23C31.509 53.334 31.716 53.577 31.689 53.856C31.581 54.837 31.743 55.854 32.166 56.781C33.039 58.68 34.992 59.895 37.08 59.895H44.784V53.874H37.161C36.819 53.874 36.621 53.478 36.828 53.199C36.891 53.118 36.963 53.028 37.035 52.929C37.584 52.164 38.367 51.021 39.15 49.707C39.681 48.816 40.212 47.871 40.662 46.962C40.752 46.791 40.842 46.611 40.923 46.44C41.058 46.152 41.184 45.873 41.292 45.594C41.445 45.225 41.58 44.856 41.688 44.496C42.066 43.254 42.264 42.048 42.264 40.869C42.264 40.401 42.237 39.924 42.192 39.447C42.165 39.15 42.129 38.844 42.084 38.538C42.048 38.268 41.994 37.989 41.94 37.701C41.859 37.242 41.751 36.774 41.625 36.297C41.589 36.153 41.553 36.018 41.508 35.874C41.328 35.199 41.112 34.515 40.878 33.831C40.149 31.689 39.24 29.556 38.331 27.642C38.187 27.336 38.043 27.039 37.908 26.751C37.656 26.229 37.413 25.734 37.188 25.275C37.098 25.095 37.008 24.915 36.918 24.753C36.837 24.591 36.756 24.438 36.684 24.294C36.54 24.024 36.774 23.709 37.071 23.79L43.524 25.545H43.533L44.343 25.77L44.784 25.896V22.971C44.784 21.747 45.774 20.757 46.998 20.757C47.61 20.757 48.159 21.009 48.564 21.405C48.96 21.81 49.212 22.359 49.212 22.971V27.111L50.931 27.588C51.03 27.615 51.12 27.669 51.201 27.732C51.408 27.894 51.831 28.236 52.38 28.722C52.812 29.109 53.334 29.592 53.892 30.15C55.026 31.293 56.295 32.751 57.339 34.398C57.627 34.848 57.897 35.316 58.149 35.784C58.284 36.045 58.419 36.306 58.536 36.567C58.779 37.089 58.986 37.62 59.148 38.151C59.229 38.403 59.292 38.655 59.355 38.907C59.463 39.375 59.535 39.843 59.571 40.311C59.589 40.536 59.598 40.761 59.598 40.986C59.598 41.481 59.553 41.976 59.463 42.471C59.418 42.741 59.355 43.002 59.283 43.263C59.139 43.794 58.941 44.316 58.707 44.829C58.545 45.18 58.365 45.522 58.167 45.855C57.996 46.143 57.816 46.422 57.618 46.692C57.483 46.89 57.339 47.079 57.195 47.259C57.033 47.466 56.862 47.664 56.691 47.853C56.43 48.141 56.16 48.42 55.89 48.672C55.665 48.888 55.431 49.095 55.206 49.284C54.99 49.464 54.783 49.635 54.585 49.788C54.441 49.905 54.297 50.013 54.171 50.103C54.099 50.157 54.018 50.202 53.937 50.229C53.883 50.247 53.829 50.256 53.775 50.256H49.212V53.874H54.558C55.773 53.874 56.943 53.442 57.861 52.65C58.176 52.38 58.518 52.083 58.869 51.759C60.75 50.022 63.369 47.34 65.502 44.325C65.565 44.235 65.664 44.172 65.772 44.145L73.845 42.192C74.124 42.12 74.385 42.336 74.385 42.624V52.848Z" fill="currentColor"/>
+          </svg>
+          <span>OpenSea</span>
+        </a>
       </div>
-    </section>
+    </div>
+  </nav>
 
-    <section id="checker" class="panel">
-      <h2 style="margin:0 0 8px">Eligibility &amp; Phase Checker</h2>
-      <p class="sub" style="margin:0 0 14px">
-        GTD aur FCFS wallets ke liye card popup open hoga; non-eligible wallets ke liye Public status inline show hoga.
-      </p>
-      <div class="row">
-        <input id="checkQuery" type="text" placeholder="0x..." autocomplete="off" onkeydown="if(event.key==='Enter')checkEligibility()" />
-        <button id="checkBtn" class="btn gold" type="button" onclick="checkEligibility()">Check Wallet</button>
-      </div>
-      <div id="checkResult"></div>
-    </section>
-        <section id="phases" class="panel">
-      <h2 style="margin:0 0 12px">Mint Phases — Dec 26, 2026 (UTC)</h2>
-      <div class="phases">
-        <div class="phase-box"><b>Team</b><div class="phase-meta">15:30 UTC • 51 per wallet</div></div>
-        <div class="phase-box"><b>GTD / Pride List</b><div class="phase-meta">16:00 UTC • 1 per wallet</div></div>
-        <div class="phase-box"><b>FCFS / OA</b><div class="phase-meta">17:30 UTC • 1 per wallet</div></div>
-        <div class="phase-box"><b>Public Mint</b><div class="phase-meta">After 17:30 UTC • Remaining supply</div></div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2 style="margin:0 0 8px">Genesis Preview</h2>
-      <div id="artGrid" class="grid"></div>
-    </section>
-
-    <section id="collabs" class="panel">
-      <h2 style="margin:0 0 8px">Collabs &amp; Giveaways</h2>
-      <p class="sub" style="margin:0">
-        Collab partners and giveaway winners are synced directly to the sheet. Collabs:
-        <a href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">t.me/Hexlion_cm</a>.
-      </p>
-    </section>
-
-    <footer>
-      <div>HexLion Genesis • BNB Chain</div>
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <a href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">OpenSea</a> ·
-        <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB</a> ·
-        <a href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">Telegram</a>
+        <span class="eyebrow">HAND-DRAWN INK • BNB CHAIN × OPENSEA</span>
+        <h1>A NEW BREED.<br><span class="accent">A NEW PRIDE.</span></h1>
+        <p class="lead">
+          1,111 raw hand-drawn comic ink Lion NFTs crafted with crosshatching and screenprint grain for BNB Chain, launching on OpenSea.
+          Waitlist submissions are closed for finalization — use the checker below to confirm your GTD, FCFS, or Public status and download your card.
+        </p>
+        <div class="hero-cta">
+          <a class="opensea-btn" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M45 0C20.147 0 0 20.147 0 45C0 69.853 20.147 90 45 90C69.853 90 90 69.853 90 45C90 20.147 69.853 0 45 0ZM22.203 46.512L22.392 46.215L34.101 27.912C34.272 27.642 34.677 27.678 34.803 27.975C36.756 32.352 38.43 37.782 37.656 41.094C37.332 42.453 36.423 44.298 35.406 46.026C35.271 46.278 35.127 46.53 34.974 46.764C34.893 46.89 34.758 46.962 34.605 46.962H22.572C22.221 46.962 22.005 46.575 22.203 46.512ZM74.385 52.848C74.385 53.028 74.277 53.19 74.115 53.262C73.116 53.685 69.696 55.26 68.283 57.222C64.647 62.28 61.866 69.516 55.665 69.516H29.439C20.898 69.516 13.977 62.595 13.977 54.054V53.775C13.977 53.532 14.175 53.334 14.418 53.334H31.23C31.509 53.334 31.716 53.577 31.689 53.856C31.581 54.837 31.743 55.854 32.166 56.781C33.039 58.68 34.992 59.895 37.08 59.895H44.784V53.874H37.161C36.819 53.874 36.621 53.478 36.828 53.199C36.891 53.118 36.963 53.028 37.035 52.929C37.584 52.164 38.367 51.021 39.15 49.707C39.681 48.816 40.212 47.871 40.662 46.962C40.752 46.791 40.842 46.611 40.923 46.44C41.058 46.152 41.184 45.873 41.292 45.594C41.445 45.225 41.58 44.856 41.688 44.496C42.066 43.254 42.264 42.048 42.264 40.869C42.264 40.401 42.237 39.924 42.192 39.447C42.165 39.15 42.129 38.844 42.084 38.538C42.048 38.268 41.994 37.989 41.94 37.701C41.859 37.242 41.751 36.774 41.625 36.297C41.589 36.153 41.553 36.018 41.508 35.874C41.328 35.199 41.112 34.515 40.878 33.831C40.149 31.689 39.24 29.556 38.331 27.642C38.187 27.336 38.043 27.039 37.908 26.751C37.656 26.229 37.413 25.734 37.188 25.275C37.098 25.095 37.008 24.915 36.918 24.753C36.837 24.591 36.756 24.438 36.684 24.294C36.54 24.024 36.774 23.709 37.071 23.79L43.524 25.545H43.533L44.343 25.77L44.784 25.896V22.971C44.784 21.747 45.774 20.757 46.998 20.757C47.61 20.757 48.159 21.009 48.564 21.405C48.96 21.81 49.212 22.359 49.212 22.971V27.111L50.931 27.588C51.03 27.615 51.12 27.669 51.201 27.732C51.408 27.894 51.831 28.236 52.38 28.722C52.812 29.109 53.334 29.592 53.892 30.15C55.026 31.293 56.295 32.751 57.339 34.398C57.627 34.848 57.897 35.316 58.149 35.784C58.284 36.045 58.419 36.306 58.536 36.567C58.779 37.089 58.986 37.62 59.148 38.151C59.229 38.403 59.292 38.655 59.355 38.907C59.463 39.375 59.535 39.843 59.571 40.311C59.589 40.536 59.598 40.761 59.598 40.986C59.598 41.481 59.553 41.976 59.463 42.471C59.418 42.741 59.355 43.002 59.283 43.263C59.139 43.794 58.941 44.316 58.707 44.829C58.545 45.18 58.365 45.522 58.167 45.855C57.996 46.143 57.816 46.422 57.618 46.692C57.483 46.89 57.339 47.079 57.195 47.259C57.033 47.466 56.862 47.664 56.691 47.853C56.43 48.141 56.16 48.42 55.89 48.672C55.665 48.888 55.431 49.095 55.206 49.284C54.99 49.464 54.783 49.635 54.585 49.788C54.441 49.905 54.297 50.013 54.171 50.103C54.099 50.157 54.018 50.202 53.937 50.229C53.883 50.247 53.829 50.256 53.775 50.256H49.212V53.874H54.558C55.773 53.874 56.943 53.442 57.861 52.65C58.176 52.38 58.518 52.083 58.869 51.759C60.75 50.022 63.369 47.34 65.502 44.325C65.565 44.235 65.664 44.172 65.772 44.145L73.845 42.192C74.124 42.12 74.385 42.336 74.385 42.624V52.848Z" fill="currentColor"/>
+            </svg>
+            <span>Mint on OpenSea</span>
+          </a>
+          <a class="btn" href="#eligibility">Check Eligibility</a>
+          <a class="btn btn-ghost" href="https://x.com/HexLionBNB" target="_blank" rel="noopener">Follow on X</a>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><b>1,111</b><span>Total Supply</span></div>
+          <div class="kpi"><b>DEC 26</b><span>15:30 UTC Launch</span></div>
+          <div class="kpi"><b>BNB × OS</b><span>Finalizing Lists</span></div>
+        </div>
       </div>
-    </footer>
-  </div>
+      <div class="showcase-frame">
+        <div class="showcase-art">
+          <img id="genesisLionImg" src="./1.png" alt="Genesis Pride #0001 Hand-Drawn Lion" class="showcase-img" onerror="this.src='./1.png'" />
+          <div class="showcase-overlay">
+            <div style="font-size:10px; letter-spacing:1.2px; color:var(--gold); font-weight:800;">GENESIS PRIDE PASS</div>
+            <div style="font-size:17px; font-weight:900; margin-top:2px;">HEX-LION #0001 • GENESIS</div>
+          </div>
+        </div>
+        <div class="showcase-foot">
+          <div><strong>GENESIS PRIDE #0001</strong><span>Hand-Drawn Ink Collection</span></div>
+          <div style="text-align:right;"><strong>1,111 Supply</strong><span>BNB Chain</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div id="passModalBackdrop" class="modal-backdrop" onclick="closePassModal(event)">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Eligibility Phase Card">
-      <button class="modal-close" type="button" aria-label="Close" onclick="closePassModal()">&times;</button>
-      <div class="card-img-wrap">
-        <img id="phaseCardImg" src="./gtd-card.png" alt="HexLion Genesis Eligibility Card" />
+  <section class="sec" id="art-preview">
+    <div class="container">
+      <div class="sec-tag">01 / HAND-DRAWN INK ARTWORK &amp; SUPPLY</div>
+      <h2 class="sec-title">50-PIECE COLLECTION PREVIEW (#1–#50)</h2>
+      <p class="sec-sub">
+        Click any compact Lion card below to inspect full artwork, rarity tier, and trait details from the live collection.
+      </p>
+
+      <div class="art-filter-bar" id="artFilterBar">
+        <button class="filter-pill active" onclick="filterArtGrid('ALL', this)">All (50)</button>
+        <button class="filter-pill" onclick="filterArtGrid('TOP', this)">Genesis &amp; Legendary (5)</button>
+        <button class="filter-pill" onclick="filterArtGrid('Mythic', this)">Mythic</button>
+        <button class="filter-pill" onclick="filterArtGrid('Rare', this)">Rare</button>
+        <button class="filter-pill" onclick="filterArtGrid('Common', this)">Common</button>
       </div>
-      <div id="modalMeta" class="modal-meta"></div>
-      <div class="modal-actions">
-        <button class="btn gold" type="button" style="flex:1" onclick="shareCardOnX()">Share on X</button>
-        <a class="btn" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">OpenSea</a>
+
+      <div class="art-grid" id="artGrid"></div>
+
+      <div class="supply-grid">
+        <div class="supply-card featured"><b>1</b><span class="s-tier">Genesis</span><span>#1 Pride Core</span></div>
+        <div class="supply-card featured"><b>4</b><span class="s-tier">Legendary</span><span>#2–#5 (5 w/ Genesis)</span></div>
+        <div class="supply-card"><b>~60</b><span class="s-tier">Mythic</span><span>High-rarity ink</span></div>
+        <div class="supply-card"><b>~250</b><span class="s-tier">Rare</span><span>Mid-tier ink</span></div>
+        <div class="supply-card"><b>~796</b><span class="s-tier">Common</span><span>1,111 Total Supply</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="art-modal-backdrop" id="artModalBackdrop" onclick="closeArtModal(event)">
+    <div class="art-modal" onclick="event.stopPropagation()">
+      <div class="art-modal-img-wrap">
+        <img id="modalArtImg" src="./1.png" alt="HexLion Artwork" />
+      </div>
+      <div class="art-modal-info">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="art-badge" id="modalArtRarity">GENESIS</span>
+            <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="closeArtModal()">✕</button>
+          </div>
+          <h3 style="font-size:20px; margin-top:10px;" id="modalArtTitle">HEXLION #0001</h3>
+          <p style="font-size:12px; color:var(--gold); margin-top:2px;" id="modalArtSubtitle">HexLion #0001</p>
+          <div class="modal-detail-box">
+            <div><b>Traits &amp; Mood:</b> <span id="modalArtTraits">Headgear: None | Eyewear: None | Outfit: Ornate gold/dark gear | Expression: Iconic stare | Fur: Golden mane &amp; fur</span></div>
+            <div><b>Art Medium:</b> Hand-drawn comic ink, crosshatching &amp; screenprint grain</div>
+            <div><b>Network:</b> BNB Chain × OpenSea (1,111 Supply)</div>
+          </div>
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="stepArtModal(-1)">← Prev</button>
+          <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="stepArtModal(1)">Next →</button>
+        </div>
       </div>
     </div>
   </div>
+    <section class="sec" id="phases">
+    <div class="container">
+      <div class="sec-tag">02 / LAUNCH SCHEDULE (DEC 26, UTC)</div>
+      <h2 class="sec-title">MINT PHASES</h2>
+      <p class="sec-sub">Allowlists are being finalized for launch on OpenSea. Check your wallet or handle below before mint opens.</p>
+      <div class="grid-3">
+        <div class="box">
+          <span class="mini-tag">15:30 UTC • TEAM</span>
+          <h3>Team Allocation</h3>
+          <p>51 total per wallet for core collection setup and pre-launch verification.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">16:00 UTC • GTD</span>
+          <h3>Pride List (Guaranteed)</h3>
+          <p>1 per wallet for verified GTD holders, top referrers, and locked partner allocations.</p>
+        </div>
+        <div class="box">
+          <span class="mini-tag">17:30 UTC • FCFS &amp; PUBLIC</span>
+          <h3>FCFS / OA → Public</h3>
+          <p>1 per wallet for FCFS / OA allowlist, followed by Public mint until 1,111 is reached.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="eligibility">
+    <div class="container">
+      <div class="sec-tag">03 / ELIGIBILITY &amp; PASS CHECKER</div>
+      <h2 class="sec-title">CHECK YOUR TIER &amp; CARD</h2>
+      <p class="sec-sub">
+        Waitlist signups and public rankings are closed for finalization. Enter your EVM wallet or @handle to check GTD, FCFS, or Public status and pull your Waitlisted Card.
+      </p>
+
+      <div class="checker-grid">
+        <div class="form-card">
+          <div class="f-group">
+            <label for="checkQuery">Wallet Address (0x...) or X Username (@handle)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="checkQuery" class="f-input" type="text" placeholder="Enter 0x address or @handle" onkeydown="if(event.key==='Enter') checkEligibility()" />
+              <button class="btn" id="checkBtn" onclick="checkEligibility()">Check</button>
+            </div>
+          </div>
+          <div id="checkResult"></div>
+          <div class="note-tiny">Cards are generated for any checked wallet/handle whether in GTD, FCFS, or Public.</div>
+        </div>
+
+        <div>
+          <div class="pass-preview" id="passPreviewBox">
+            <div class="pass-head">
+              <span class="pass-title">HEXLION • WAITLISTED CARD</span>
+              <span class="tier-pill" id="cardTierBadge">PUBLIC</span>
+            </div>
+            <div class="pass-user">
+              <div class="pass-avatar" id="cardAvatar">HL</div>
+              <div>
+                <div style="font-weight:800; font-size:15px;" id="cardHandle">@YourXHandle</div>
+                <div style="font-size:12px; color:var(--muted);" id="cardLionLabel">Auto Lion: #1 • Wallet Hidden</div>
+              </div>
+            </div>
+            <div class="pass-meta" id="cardStats">PASS #HL-0000 • STATUS: CHECK TO VERIFY</div>
+            <div class="ref-box" id="cardRefLink">https://opensea.io/collection/hexlion-genesis</div>
+            <div class="card-btns">
+              <button class="btn" style="padding:8px 12px; font-size:12px;" onclick="openPassModal()">View &amp; Download Card</button>
+              <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="shareCardOnX()">Post on X</button>
+              <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="copyOpenSeaLink()">Copy Link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="art-modal-backdrop" id="passModalBackdrop" onclick="closePassModal(event)">
+    <div class="art-modal" style="grid-template-columns:1fr; max-width:600px;" onclick="event.stopPropagation()">
+      <div style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="art-badge">WAITLISTED PASS READY</span>
+          <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="closePassModal()">✕</button>
+        </div>
+        <canvas id="passModalCanvas" width="1200" height="630" style="width:100%; border-radius:12px; border:1.5px solid var(--line); display:block; background:#090806;"></canvas>
+        <div class="card-btns" style="margin-top:12px;">
+          <button class="btn" style="flex:1;" onclick="downloadPassCard()">Download PNG</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="shareCardOnX()">Post on X</button>
+          <a class="opensea-btn" style="flex:1; justify-content:center;" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener noreferrer">OpenSea</a>
+        </div>
+        <div class="note-tiny">Tip: Attach downloaded PNG when posting on X.</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="collab">
+    <div class="container">
+      <div class="sec-tag">04 / PROJECT COLLABORATIONS</div>
+      <h2 class="sec-title">COLLAB MANAGER</h2>
+      <p class="sec-sub">For last-minute launch coordination or partner questions on Telegram, reach out directly to our Collab Manager.</p>
+      <div class="collab-box">
+        <div>
+          <span class="mini-tag">TELEGRAM COLLABS</span>
+          <h3>Connect with @Hexlion_cm</h3>
+          <p>Message our Collab Manager on Telegram for final allowlist and launch coordination.</p>
+        </div>
+        <a class="btn" href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">Message on Telegram (t.me/Hexlion_cm)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="container foot-inner">
+      <div>© 2026 HexLion. All rights reserved.</div>
+      <div class="foot-links">
+        <a href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener noreferrer">OpenSea</a>
+        <a href="https://x.com/HexLionBNB" target="_blank" rel="noopener">@HexLionBNB on X</a>
+      </div>
+    </div>
+  </footer>
     <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
     const OPENSEA_URL = 'https://opensea.io/collection/hexlion-genesis';
-    const PHASE_CARDS = { GTD: './gtd-card.png', FCFS: './fcfs-card.png' };
-
+    const CARD_BG_URL = './card-bg.png';
+    const TOP_250_GTD_LIMIT = 250;
     let entriesCache = [];
-    let currentResult = null;
+    let currentCardEntry = null;
+    let cachedCardBg = null;
 
-    function shortWallet(w) {
-      const s = String(w || '').trim();
-      return /^0x[a-fA-F0-9]{40}$/.test(s) ? `${s.slice(0, 6)}...${s.slice(-4)}` : s;
+    function normHandle(raw) {
+      const s = String(raw || '').trim().replace(/^@+/, '');
+      return s ? '@' + s : '';
     }
-
-    function normalizeTier(raw) {
-      const t = String(raw || '').trim().toUpperCase();
-      if (t === 'GTD') return 'GTD';
-      if (t === 'FCFS' || t === 'OA') return 'FCFS';
-      return 'PUBLIC';
+    function computeTierForRank(rank, sheetTier) {
+      const explicit = String(sheetTier || '').trim();
+      if (explicit.toUpperCase() === 'FCFS') return 'FCFS';
+      if (explicit.toUpperCase() === 'GTD') return 'GTD';
+      if (rank && rank <= TOP_250_GTD_LIMIT) return 'GTD';
+      return explicit || 'Public';
     }
-
+    function getRankedEntries() {
+      const sorted = entriesCache.slice().sort((a, b) => {
+        const refDiff = Number(b.referrals || 0) - Number(a.referrals || 0);
+        if (refDiff !== 0) return refDiff;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
+      return sorted.map((item, idx) => ({
+        ...item,
+        rank: idx + 1,
+        effectiveTier: computeTierForRank(idx + 1, item.tier)
+      }));
+    }
+    function findRankedRecord(walletOrHandle) {
+      const q = String(walletOrHandle || '').trim().toLowerCase();
+      if (!q) return null;
+      const cleanQ = q.replace(/^@+/, '');
+      return getRankedEntries().find(r => {
+        const w = String(r.wallet || '').trim().toLowerCase();
+        const h = String(r.handle || '').trim().toLowerCase().replace(/^@+/, '');
+        const id = String(r.id || '').trim().toLowerCase();
+        return w === q || h === cleanQ || id === q;
+      }) || null;
+    }
+    function pickLionIdForEntry(entry) {
+      const key = String((entry && (entry.handle || entry.wallet || entry.id)) || '1').toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % 100000;
+      const topPicks = [1, 2, 3, 4, 5, 6, 7, 21, 25, 29, 33, 37, 41, 45, 49];
+      const pool = [...topPicks, ...Array.from({ length: 50 }, (_, i) => i + 1)];
+      return pool[hash % pool.length];
+    }
+    function applyTierBadge(tier) {
+      const t = (tier || 'Public').toUpperCase();
+      const badge = document.getElementById('cardTierBadge');
+      badge.textContent = t;
+      badge.className = 'tier-pill';
+      if (t === 'GTD') badge.classList.add('gtd');
+      if (t === 'FCFS') badge.classList.add('fcfs');
+    }
+    function renderPassFromEntry(e) {
+      currentCardEntry = e;
+      const h = e.handle || '@CheckedWallet';
+      const t = (e.effectiveTier || e.tier || 'Public').toUpperCase();
+      const refs = Number(e.referrals || 0);
+      const rankText = e.rank ? `RANK #${e.rank}` : 'UNLISTED';
+      const lionId = pickLionIdForEntry(e);
+      document.getElementById('cardAvatar').textContent = h.replace('@', '').slice(0, 2).toUpperCase() || 'HL';
+      document.getElementById('cardHandle').textContent = h;
+      document.getElementById('cardLionLabel').textContent = `Auto Lion: #${lionId} • Wallet Hidden`;
+      document.getElementById('cardStats').textContent = `PASS #${e.id || 'HL-CHECK'} • ${rankText} • ${refs} REFS`;
+      document.getElementById('cardRefLink').textContent = OPENSEA_URL;
+      applyTierBadge(t);
+    }
     async function syncFromSheet() {
       try {
         const res = await fetch(`${API_URL}?t=${Date.now()}`);
         const data = await res.json();
         const rows = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
-        entriesCache = rows.filter(r => r && r.wallet);
+        entriesCache = rows.filter(r => r && (r.wallet || r.handle));
       } catch (err) {
         console.error('Sheet sync error:', err);
       }
     }
-
-    function findWalletTier(wallet) {
-      const q = String(wallet || '').trim().toLowerCase();
-      const hit = entriesCache.find(r => String(r.wallet || '').trim().toLowerCase() === q);
-      return hit ? normalizeTier(hit.tier) : 'PUBLIC';
-    }
-
     async function checkEligibility() {
-      const wallet = document.getElementById('checkQuery').value.trim();
+      const rawQ = document.getElementById('checkQuery').value.trim();
       const box = document.getElementById('checkResult');
-      if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
-        box.innerHTML = '<div class="toast err">Please enter a valid 0x EVM wallet address.</div>';
+      if (!rawQ) {
+        box.innerHTML = '<div class="toast err">Enter a 0x wallet address or @handle.</div>';
         return;
       }
-
       const btn = document.getElementById('checkBtn');
-      if (btn) btn.disabled = true;
-      box.innerHTML = '<div class="toast info">Checking sheet eligibility...</div>';
-
+      btn.disabled = true;
       await syncFromSheet();
-      const tier = findWalletTier(wallet);
-      currentResult = { wallet, tier };
-
-      if (tier === 'GTD' || tier === 'FCFS') {
-        const timing = tier === 'GTD' ? '16:00 UTC (Pride List)' : '17:30 UTC (FCFS / OA)';
-        box.innerHTML = `<div class="toast ok">Eligible for <b>${tier} PHASE</b> — ${timing}.</div>`;
-        openPhaseCard(wallet, tier, timing);
+      const found = findRankedRecord(rawQ.toLowerCase());
+      if (found) {
+        renderPassFromEntry(found);
+        box.innerHTML = `<div class="toast ok">Matched <b>${found.handle || rawQ}</b> — Status: <b>${found.effectiveTier}</b> (Rank #${found.rank})</div>`;
+        openPassModal(found);
       } else {
-        box.innerHTML =
-          `<div class="toast info"><b>Public Mint Only</b> — ${shortWallet(wallet)} is not on the GTD or FCFS list. ` +
-          `Public mint opens after 17:30 UTC on <a href="${OPENSEA_URL}" target="_blank" rel="noopener">OpenSea</a>.</div>`;
+        const fallbackEntry = {
+          id: 'HL-PUB',
+          handle: rawQ.startsWith('0x') ? `${rawQ.slice(0, 6)}...${rawQ.slice(-4)}` : (normHandle(rawQ) || rawQ),
+          wallet: rawQ.startsWith('0x') ? rawQ : '',
+          tier: 'Public',
+          effectiveTier: 'Public',
+          referrals: 0,
+          rank: null
+        };
+        renderPassFromEntry(fallbackEntry);
+        box.innerHTML = '<div class="toast ok">Not on GTD/FCFS sheet — Card generated for <b>Public</b> phase.</div>';
+        openPassModal(fallbackEntry);
       }
-      if (btn) btn.disabled = false;
+      btn.disabled = false;
     }
-
-    function openPhaseCard(wallet, tier, timing) {
-      const img = document.getElementById('phaseCardImg');
-      if (img) img.src = PHASE_CARDS[tier] || PHASE_CARDS.GTD;
-      const meta = document.getElementById('modalMeta');
-      if (meta) meta.innerHTML = `Wallet: <b>${shortWallet(wallet)}</b> • ${tier} PHASE • ${timing}`;
-      document.getElementById('passModalBackdrop').classList.add('open');
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
     }
+    async function renderCardCanvas(canvasEl, entry) {
+      if (!canvasEl) return;
+      const ctx = canvasEl.getContext('2d');
+      const W = canvasEl.width, H = canvasEl.height;
+      ctx.clearRect(0, 0, W, H);
 
+      if (!cachedCardBg) cachedCardBg = await loadImageSafe(CARD_BG_URL);
+      if (cachedCardBg) {
+        ctx.drawImage(cachedCardBg, 0, 0, W, H);
+      } else {
+        ctx.fillStyle = '#090806'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, W - 48, H - 48);
+      }
+
+      const lionId = pickLionIdForEntry(entry);
+      const lionImg = await loadImageSafe(`./${lionId}.png`);
+      if (lionImg) {
+        const fx = 696, fy = 158, fw = 324, fh = 324;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(fx, fy, fw, fh);
+        ctx.clip();
+        const scale = Math.max(fw / lionImg.width, fh / lionImg.height);
+        const dw = lionImg.width * scale, dh = lionImg.height * scale;
+        ctx.drawImage(lionImg, fx + (fw - dw) / 2, fy + (fh - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+
+      const handle = (entry && entry.handle) || document.getElementById('cardHandle').textContent || '@YourXHandle';
+      const passId = (entry && entry.id) || 'HL-PUB';
+      const rank = entry && entry.rank ? `#${entry.rank}` : 'PUBLIC';
+      const refs = entry ? Number(entry.referrals || 0) : 0;
+      const tier = ((entry && (entry.effectiveTier || entry.tier)) || document.getElementById('cardTierBadge').textContent || 'Public').toUpperCase();
+
+      ctx.fillStyle = '#f7f4eb';
+      ctx.font = '900 30px Inter, sans-serif';
+      ctx.fillText(handle, 174, 204);
+
+      ctx.fillStyle = '#ffd43b';
+      ctx.font = '800 25px Inter, sans-serif';
+      ctx.fillText(`${passId}   •   ${refs} REFS`, 174, 294);
+
+      ctx.fillStyle = '#f7f4eb';
+      ctx.font = '800 26px Inter, sans-serif';
+      ctx.fillText(entry && entry.rank ? `RANK ${rank}` : 'PHASE: PUBLIC', 174, 386);
+
+      ctx.fillStyle = tier === 'GTD' ? '#22c55e' : (tier === 'FCFS' ? '#38bdf8' : '#f5b700');
+      ctx.font = '900 26px Inter, sans-serif';
+      ctx.fillText(tier, 174, 478);
+
+      ctx.fillStyle = '#f7f4eb';
+      ctx.font = '700 22px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(OPENSEA_URL, W / 2, 594);
+      ctx.textAlign = 'left';
+    }
+    function openPassModal(entry) {
+      const backdrop = document.getElementById('passModalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('open');
+      renderCardCanvas(document.getElementById('passModalCanvas'), entry || currentCardEntry);
+    }
     function closePassModal(e) {
       if (!e || e.target.id === 'passModalBackdrop') {
         document.getElementById('passModalBackdrop').classList.remove('open');
       }
     }
-
-    function shareCardOnX() {
-      if (!currentResult) return;
-      const { wallet, tier } = currentResult;
-      const timing = tier === 'GTD' ? '16:00 UTC (GTD)' : '17:30 UTC (FCFS/OA)';
-      const text = encodeURIComponent(
-        `Eligible for HexLion Genesis ${tier} PHASE (${timing}) on Dec 26 — Wallet: ${shortWallet(wallet)}\n` +
-        `BNB Chain × OpenSea: ${OPENSEA_URL}`
-      );
-      window.open(`https://x.com/intent/tweet?text=${text}`, '_blank', 'noopener');
+    async function downloadPassCard() {
+      const temp = document.createElement('canvas');
+      temp.width = 1200; temp.height = 630;
+      await renderCardCanvas(temp, currentCardEntry);
+      const link = document.createElement('a');
+      link.download = 'hexlion-waitlist-pass.png';
+      link.href = temp.toDataURL('image/png');
+      link.click();
     }
+    function shareCardOnX() {
+      const h = document.getElementById('cardHandle').textContent;
+      const tier = document.getElementById('cardTierBadge').textContent;
+      const txt = encodeURIComponent(
+        `HexLion Genesis status check (${h}) — Tier: ${tier}.\n` +
+        `1,111 hand-inked Lions on BNB Chain × OpenSea.\n` +
+        `${OPENSEA_URL} @HexLionBNB`
+      );
+      window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank', 'noopener');
+    }
+    function copyOpenSeaLink() {
+      navigator.clipboard.writeText(OPENSEA_URL);
+      alert('OpenSea link copied!');
+    }
+          const COLLECTION_50 = [
+      { id: 1, img: './1.png', rarity: 'Genesis', title: 'HexLion #0001', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate gold/dark gear | Expression: Iconic stare | Fur: Golden mane & fur' },
+      { id: 2, img: './2.png', rarity: 'Legendary', title: 'HexLion #0002', traits: 'Headgear: None | Eyewear: None | Outfit: Ornate dark & gold mantle | Expression: Commanding gaze | Fur: Royal gold & obsidian mane' },
+      { id: 3, img: './3.png', rarity: 'Legendary', title: 'HexLion #0003', traits: 'Headgear: None | Eyewear: None | Outfit: Armored shoulder guards | Expression: Fierce roar | Fur: Crimson & copper mane' },
+      { id: 4, img: './4.png', rarity: 'Legendary', title: 'HexLion #0004', traits: 'Headgear: Futuristic cyan visor | Eyewear: Visor | Outfit: Tech streetwear jacket | Expression: Sharp stare | Fur: Midnight charcoal & cyan spikes' },
+      { id: 5, img: './5.png', rarity: 'Legendary', title: 'HexLion #0005', traits: 'Headgear: None | Eyewear: None | Outfit: Talisman collar & robe | Expression: Calm gaze | Fur: Ivory silver & violet-plum mane' },
+      { id: 6, img: './6.png', rarity: 'Mythic', title: 'HexLion #0006', traits: 'Headgear: Visor on forehead | Eyewear: Visor | Outfit: Tactical rig | Expression: Focused / moody | Fur: Deep slate-grey & dark mane' },
+      { id: 7, img: './7.png', rarity: 'Mythic', title: 'HexLion #0007', traits: 'Headgear: None | Eyewear: Amber shades | Outfit: Dark jacket | Expression: Sharp focus | Fur: Deep indigo-slate fur & mane' },
+      { id: 8, img: './8.png', rarity: 'Rare', title: 'HexLion #0008', traits: 'Headgear: Cobalt/dark headphones | Eyewear: None | Outfit: Dark hoodie | Expression: Relaxed look | Fur: Slate-blue-grey fur & mane' },
+      { id: 9, img: './9.png', rarity: 'Rare', title: 'HexLion #0009', traits: 'Headgear: Mustard bucket hat | Eyewear: None | Outfit: Utility vest | Expression: Calm cool stare | Fur: Olive-brown fur & mane' },
+      { id: 10, img: './10.png', rarity: 'Rare', title: 'HexLion #0010', traits: 'Headgear: Charcoal knit beanie | Eyewear: None | Outfit: Heavy work jacket | Expression: Sharp side-eye | Fur: Ochre-gold fur & curls' },
+      { id: 11, img: './11.png', rarity: 'Rare', title: 'HexLion #0011', traits: 'Headgear: None | Eyewear: None | Outfit: Terracotta knit scarf & dark overshirt | Expression: Calm serious look | Fur: Sand-tan fur & tousled mane' },
+      { id: 12, img: './12.png', rarity: 'Rare', title: 'HexLion #0012', traits: 'Headgear: None | Eyewear: None | Outfit: Brass chain, tee & open flannel | Expression: Crooked grin | Fur: Charcoal-black fur & spiky mane' },
+      { id: 13, img: './13.png', rarity: 'Rare', title: 'HexLion #0013', traits: 'Headgear: Tilted mint-green cap | Eyewear: None | Outfit: Dark zip hoodie | Expression: Confident smirk | Fur: Rust-gold fur & curls' },
+      { id: 14, img: './14.png', rarity: 'Common', title: 'HexLion #0014', traits: 'Headgear: Neck bandana | Eyewear: None | Outfit: Red & black hoodie | Expression: Sharp smirk | Fur: Burnt-orange fur & swept-back mane' },
+      { id: 15, img: './15.png', rarity: 'Common', title: 'HexLion #0015', traits: 'Headgear: None | Eyewear: None | Outfit: Silver chain & charcoal bomber jacket | Expression: Unbothered eyes | Fur: Ash-grey fur & messy spiky mane' },
+      { id: 16, img: './16.png', rarity: 'Common', title: 'HexLion #0016', traits: 'Headgear: None | Eyewear: None | Outfit: Work overshirt over dark tee | Expression: Grin | Fur: Sand-cream fur & layered mane' },
+      { id: 17, img: './17.png', rarity: 'Common', title: 'HexLion #0017', traits: 'Headgear: Brow scar | Eyewear: None | Outfit: Offwhite cropped jacket | Expression: Fierce roar | Fur: Rust-red fur & jagged mane' },
+      { id: 18, img: './18.png', rarity: 'Common', title: 'HexLion #0018', traits: 'Headgear: Olive-khaki field cap | Eyewear: None | Outfit: Dark utility shirt | Expression: Calm stare | Fur: Slate-grey fur & short mane' },
+      { id: 19, img: './19.png', rarity: 'Rare', title: 'HexLion #0019', traits: 'Headgear: None | Eyewear: None | Outfit: Forest-green zip windbreaker | Expression: Confident smirk | Fur: Copper-tan fur & tousled mane' },
+      { id: 20, img: './20.png', rarity: 'Rare', title: 'HexLion #0020', traits: 'Headgear: Burgundy knit beanie | Eyewear: None | Outfit: Dark tee & open jacket | Expression: Laid-back look | Fur: Ash-silver fur & messy curls' },
+      { id: 21, img: './21.png', rarity: 'Mythic', title: 'HexLion #0021', traits: 'Headgear: Cobalt & ink comic mask | Eyewear: None | Outfit: Dark streetwear collar | Expression: Intense focus | Fur: Ember-gold fur & dark mane streaks' },
+      { id: 22, img: './22.png', rarity: 'Common', title: 'HexLion #0022', traits: 'Headgear: Charcoal snapback cap | Eyewear: None | Outfit: Olive crewneck tee | Expression: Calm gaze | Fur: Dusty-brown fur & short mane' },
+      { id: 23, img: './23.png', rarity: 'Rare', title: 'HexLion #0023', traits: 'Headgear: None | Eyewear: None | Outfit: Slate-blue bomber jacket & dark shirt | Expression: Confident grin | Fur: Honey-amber fur & messy layered mane' },
+      { id: 24, img: './24.png', rarity: 'Rare', title: 'HexLion #0024', traits: 'Headgear: None | Eyewear: None | Outfit: Rust-orange hoodie | Expression: Unbothered eyes | Fur: Warm-sand fur & tousled mane' },
+      { id: 25, img: './25.png', rarity: 'Mythic', title: 'HexLion #0025', traits: 'Headgear: None | Eyewear: Crimson comic visor | Outfit: Dark tactical jacket | Expression: Intense focus | Fur: Smoked-bronze fur & dark mane' },
+      { id: 26, img: './26.png', rarity: 'Common', title: 'HexLion #0026', traits: 'Headgear: Navy-blue dad cap | Eyewear: None | Outfit: Charcoal henley shirt | Expression: Calm stare | Fur: Taupe-grey fur & short mane' },
+      { id: 27, img: './27.png', rarity: 'Common', title: 'HexLion #0027', traits: 'Headgear: None | Eyewear: None | Outfit: Olive utility vest & black tee | Expression: Unbothered look | Fur: Ochre-tan fur & tousled short mane' },
+      { id: 28, img: './28.png', rarity: 'Rare', title: 'HexLion #0028', traits: 'Headgear: None | Eyewear: None | Outfit: Dark ink & mustard varsity jacket | Expression: Confident smirk | Fur: Russet-red fur & thick messy mane' },
+      { id: 29, img: './29.png', rarity: 'Mythic', title: 'HexLion #0029', traits: 'Headgear: Amber-lens comic goggles | Eyewear: None | Outfit: High-collar ink coat | Expression: Intense focus | Fur: Obsidian-ash fur & silver-streaked mane' },
+      { id: 30, img: './30.png', rarity: 'Common', title: 'HexLion #0030', traits: 'Headgear: Navy cap | Eyewear: None | Outfit: Dark street collar | Mood: Overcast mood | Setting: Light rain streaks, comic ink & screenprint grain' },
+      { id: 31, img: './31.png', rarity: 'Common', title: 'HexLion #0031', traits: 'Headgear: None | Eyewear: None | Outfit: Dusty trail scarf, rugged collar | Mood: Soft haze | Setting: Warm dusk light, comic ink & screenprint grain' },
+      { id: 32, img: './32.png', rarity: 'Rare', title: 'HexLion #0032', traits: 'Headgear: None | Eyewear: Retro arcade visor (cyan-gold trim) | Outfit: Dark tactical collar | Mood: Night mist | Setting: Comic ink & screenprint grain' },
+      { id: 33, img: './33.png', rarity: 'Mythic', title: 'HexLion #0033', traits: 'Headgear: Rugged hood | Eyewear: None | Outfit: Explorer harness, brass compass charm | Mood: Intense | Setting: Thunderstrike storm, comic ink & screenprint grain' },
+      { id: 34, img: './34.png', rarity: 'Common', title: 'HexLion #0034', traits: 'Headgear: Dark knit beanie | Eyewear: None | Outfit: Rugged collar | Expression: Calm expression | Setting: Morning frost specks, comic ink & screenprint grain' },
+      { id: 35, img: './35.png', rarity: 'Common', title: 'HexLion #0035', traits: 'Headgear: Weathered bandana | Eyewear: None | Outfit: Utility strap | Expression: Slight smirk | Setting: Bright noon sun, comic ink & screenprint grain' },
+      { id: 36, img: './36.png', rarity: 'Rare', title: 'HexLion #0036', traits: 'Headgear: Retro arcade headset | Eyewear: None | Outfit: Brass arcade token charm | Mood: Wind-swept mane | Setting: Twilight breeze, comic ink & screenprint grain' },
+      { id: 37, img: './37.png', rarity: 'Mythic', title: 'HexLion #0037', traits: 'Headgear: Vintage adventure goggles | Eyewear: Goggles | Outfit: Reinforced expedition collar | Expression: Fierce roar | Setting: Monsoon downpour, comic ink & screenprint grain' },
+      { id: 38, img: './38.png', rarity: 'Common', title: 'HexLion #0038', traits: 'Headgear: None | Eyewear: None | Outfit: Dark hoodie collar, lit cigarette with curling smoke | Expression: Calm street expression | Setting: Night ink shading, comic ink & screenprint grain' },
+      { id: 39, img: './39.png', rarity: 'Common', title: 'HexLion #0039', traits: 'Headgear: Dark cap | Eyewear: None | Outfit: Rugged collar | Expression: Steady gaze | Setting: Warm sunset ink tones, light dust streaks, comic ink & screenprint grain' },
+      { id: 40, img: './40.png', rarity: 'Rare', title: 'HexLion #0040', traits: 'Headgear: None | Eyewear: Retro arcade goggles | Outfit: Tactical collar, short cigar with curling smoke | Expression: Confident smirk | Setting: Halftone scanlines, comic ink & screenprint grain' },
+      { id: 41, img: './41.png', rarity: 'Mythic', title: 'HexLion #0041', traits: 'Headgear: None | Eyewear: None | Outfit: Heavy explorer shoulder strap, brass buckle | Expression: Sharp glare | Setting: Storm clouds with lightning & rain, comic ink & screenprint grain' },
+      { id: 42, img: './42.png', rarity: 'Common', title: 'HexLion #0042', traits: 'Headgear: None | Eyewear: None | Outfit: Striped cloth scarf, dark collar | Expression: Steady side-eye | Setting: Pale dawn light, faint morning mist, comic ink & screenprint grain' },
+      { id: 43, img: './43.png', rarity: 'Common', title: 'HexLion #0043', traits: 'Headgear: Weathered expedition cap | Eyewear: None | Outfit: Rugged collar | Expression: Calm expression | Setting: Rust-orange dusk, subtle dust lines, comic ink & screenprint grain' },
+      { id: 44, img: './44.png', rarity: 'Rare', title: 'HexLion #0044', traits: 'Headgear: None | Eyewear: None | Outfit: Retro arcade badge (cyan ink accents), dark utility jacket | Expression: Sharp focused brow | Setting: Night rain, comic ink & screenprint grain' },
+      { id: 45, img: './45.png', rarity: 'Mythic', title: 'HexLion #0045', traits: 'Headgear: None | Eyewear: None | Outfit: Reinforced adventure harness with brass ring | Expression: Bold battle-ready | Setting: Wind-whipped mane, high-wind storm, comic ink & screenprint grain' },
+      { id: 46, img: './46.png', rarity: 'Common', title: 'HexLion #0046', traits: 'Headgear: Muted olive utility hood | Eyewear: None | Outfit: Dark collar | Expression: Quiet observant | Setting: Thick morning mist, comic ink & screenprint grain' },
+      { id: 47, img: './47.png', rarity: 'Common', title: 'HexLion #0047', traits: 'Headgear: None | Eyewear: None | Outfit: Worn sand-tan neckwrap, rugged strap | Expression: Confident half-smile | Setting: Golden hour light, light drifting dust, comic ink & screenprint grain' },
+      { id: 48, img: './48.png', rarity: 'Rare', title: 'HexLion #0048', traits: 'Headgear: None | Eyewear: None | Outfit: Retro arcade patch (amber-cyan trim), dark street jacket | Expression: Sharp narrowed stare | Setting: Midnight drizzle, comic ink & screenprint grain' },
+      { id: 49, img: './49.png', rarity: 'Mythic', title: 'HexLion #0049', traits: 'Headgear: None | Eyewear: None | Outfit: Heavy adventure coat, brass compass clip | Expression: Grit-teeth battle expression | Setting: Rain-soaked mane, squall rain, comic ink & screenprint grain' },
+      { id: 50, img: './50.png', rarity: 'Common', title: 'HexLion #0050', traits: 'Headgear: None | Eyewear: None | Outfit: Dark knit scarf, utility collar | Expression: Calm side-glance | Setting: Light frost haze, cool overcast ink shading, comic ink & screenprint grain' }
+    ];
 
-    (function renderArtGrid() {
+    let activeArtFilter = 'ALL';
+    let currentModalIndex = 0;
+
+    function renderArtGrid() {
       const grid = document.getElementById('artGrid');
       if (!grid) return;
-      const ids = [3, 4, 5, 6, 7, 8, 9, 21, 25, 30, 40, 50];
-      grid.innerHTML = ids.map(id => `<img src="./${id}.png" alt="HexLion #${id}" loading="lazy" />`).join('');
-    })();
+      const list = COLLECTION_50.filter(item => {
+        if (activeArtFilter === 'ALL') return true;
+        if (activeArtFilter === 'TOP') return item.rarity === 'Genesis' || item.rarity === 'Legendary';
+        return item.rarity === activeArtFilter;
+      });
+      grid.innerHTML = list.map(item => `
+        <div class="art-card" onclick="openArtModal(${item.id})" title="Click to inspect #${item.id} (${item.rarity})">
+          <img src="${item.img}" alt="HexLion #${item.id}" loading="lazy" onerror="this.style.opacity='0.35'" />
+          <div class="art-mini-bar">
+            <span class="art-id">#${item.id}</span>
+            <span class="art-dot ${item.rarity.toLowerCase()}"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function filterArtGrid(filter, btnEl) {
+      activeArtFilter = filter;
+      document.querySelectorAll('#artFilterBar .filter-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderArtGrid();
+    }
+    function openArtModal(id) {
+      const idx = COLLECTION_50.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      currentModalIndex = idx;
+      const item = COLLECTION_50[idx];
+      document.getElementById('modalArtImg').src = item.img;
+      document.getElementById('modalArtRarity').textContent = item.rarity.toUpperCase();
+      document.getElementById('modalArtTitle').textContent = `HEXLION #${String(item.id).padStart(4, '0')}`;
+      document.getElementById('modalArtSubtitle').textContent = item.title;
+      document.getElementById('modalArtTraits').textContent = item.traits;
+      document.getElementById('artModalBackdrop').classList.add('open');
+    }
+    function stepArtModal(dir) {
+      currentModalIndex = (currentModalIndex + dir + COLLECTION_50.length) % COLLECTION_50.length;
+      openArtModal(COLLECTION_50[currentModalIndex].id);
+    }
+    function closeArtModal(e) {
+      if (!e || e.target.id === 'artModalBackdrop') document.getElementById('artModalBackdrop').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      const artBackdrop = document.getElementById('artModalBackdrop');
+      const passBackdrop = document.getElementById('passModalBackdrop');
+      if (passBackdrop && passBackdrop.classList.contains('open') && e.key === 'Escape') { closePassModal(); return; }
+      if (!artBackdrop || !artBackdrop.classList.contains('open')) return;
+      if (e.key === 'Escape') closeArtModal();
+      if (e.key === 'ArrowRight') stepArtModal(1);
+      if (e.key === 'ArrowLeft') stepArtModal(-1);
+    });
+    renderArtGrid();
+    syncFromSheet();
   </script>
 </body>
 </html>
