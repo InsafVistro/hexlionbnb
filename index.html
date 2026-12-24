@@ -12,9 +12,6 @@
       --muted: #b6ae9b;
       --gold: #f5b700;
       --gold-2: #ffd43b;
-      --ok: #22c55e;
-      --info: #38bdf8;
-      --err: #ef4444;
       --line: rgba(245, 183, 0, 0.28);
     }
     * { box-sizing: border-box; }
@@ -40,7 +37,6 @@
       background: var(--card); color: var(--ink); font-weight: 700; cursor: pointer;
       font-size: 14px;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #120e05; border: none; }
     .hero { padding: 38px 0 24px; }
     .badge {
@@ -49,25 +45,21 @@
       color: var(--gold-2); font-size: 12px; font-weight: 700; margin-bottom: 14px;
     }
     .hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5.2vw, 50px); line-height: 1.05; }
-    .sub { color: var(--muted); max-width: 720px; line-height: 1.6; }
+    .sub { color: var(--muted); max-width: 760px; line-height: 1.65; }
     .panel {
       background: var(--card); border: 1px solid var(--line); border-radius: 18px;
       padding: 22px; margin-top: 20px;
     }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    input {
-      flex: 1; min-width: 240px; padding: 13px 15px; border-radius: 12px;
-      border: 1px solid var(--line); background: #0b0a08; color: var(--ink);
-      font-size: 15px; font-family: monospace;
-    }
-    .toast { margin-top: 14px; padding: 13px 15px; border-radius: 12px; font-size: 14px; line-height: 1.5; }
-    .toast.ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45); }
-    .toast.info { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); }
-    .toast.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); }
     .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .phase-box { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: #0d0b08; }
     .phase-box b { color: var(--gold-2); font-size: 15px; }
     .phase-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .meta-strip {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #0d0b08;
+      color: var(--gold-2); font-size: 14px; font-weight: 700;
+    }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
       gap: 10px; margin-top: 14px;
@@ -81,25 +73,6 @@
       color: var(--muted); font-size: 13px; display: flex; justify-content: space-between;
       flex-wrap: wrap; gap: 10px;
     }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 999; backdrop-filter: blur(6px);
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: min(500px, 100%); background: #100e0a; border: 1px solid var(--line);
-      border-radius: 20px; padding: 16px; position: relative;
-    }
-    .modal-close {
-      position: absolute; top: 10px; right: 10px; width: 36px; height: 36px;
-      border-radius: 999px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8);
-      color: var(--ink); font-size: 20px; cursor: pointer; z-index: 2;
-    }
-    .card-img-wrap { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-    .card-img-wrap img { width: 100%; display: block; height: auto; }
-    .modal-meta { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
-    .modal-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -107,7 +80,7 @@
     <nav class="nav">
       <div class="brand">HEXLION <span>GENESIS</span></div>
       <div class="row">
-        <a class="btn" href="#checker">Eligibility</a>
+        <a class="btn" href="#about">About</a>
         <a class="btn" href="#phases">Mint Phases</a>
         <a class="btn" href="#collabs">Collabs</a>
         <a class="btn gold" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">OpenSea</a>
@@ -118,25 +91,27 @@
       <div class="badge">BNB CHAIN × OPENSEA • 1,111 SUPPLY</div>
       <h1>HexLion Genesis</h1>
       <p class="sub">
-        Waitlist signups are closed. Check your EVM wallet below for <b>Dec 26, 2026 (UTC)</b> — GTD, FCFS, or Public.
+        Hexlion Genesis is a 1,111-piece archive on BNB Chain where ink does the heavy lifting. Built with hand drawn comic linework, dense crosshatching and screenprint grain, it rejects cookie cutter layer swaps, every lion enters with its own camera angle, tension and tier across Common, Rare, Mythic and unmarked secret variants.
       </p>
+      <p class="sub">
+        Designed for buyers who read metadata before chasing noise and holders get structured access to curated partner allowlists, snapshot based recognition for rare and secret tag editions and direct input on trait standards and future drops.
+      </p>
+      <div class="meta-strip">Supply: 1,111 | Chain: BNB Chain</div>
       <div class="row" style="margin-top:18px">
-        <a class="btn gold" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">View on OpenSea</a>
-        <a class="btn" href="#checker">Check Wallet Eligibility</a>
+        <a class="btn gold" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">Check on OpenSea</a>
+        <a class="btn" href="#phases">View Mint Phases</a>
       </div>
     </section>
 
-    <section id="checker" class="panel">
-      <h2 style="margin:0 0 8px">Eligibility &amp; Phase Checker</h2>
-      <p class="sub" style="margin:0 0 14px">
-        GTD aur FCFS wallets ke liye card popup open hoga; jo wallets sheet mein GTD/FCFS mein nahi hain unke liye inline <b>Not Eligible</b> status show hoga.
+    <section id="about" class="panel">
+      <h2 style="margin:0 0 8px">Collection Overview</h2>
+      <p class="sub" style="margin:0 0 12px">
+        Hexlion Genesis is a 1,111-piece archive on BNB Chain where ink does the heavy lifting. Built with hand drawn comic linework, dense crosshatching and screenprint grain, it rejects cookie cutter layer swaps, every lion enters with its own camera angle, tension and tier across Common, Rare, Mythic and unmarked secret variants.
       </p>
-      <div class="row">
-        <input id="checkQuery" type="text" placeholder="0x..." autocomplete="off" onkeydown="if(event.key==='Enter')checkEligibility()" />
-        <button id="checkBtn" class="btn gold" type="button" onclick="checkEligibility()">Check Wallet</button>
-      </div>
-      <div id="syncStatus" class="phase-meta" style="margin-top:10px">Sheet sync: connecting...</div>
-      <div id="checkResult"></div>
+      <p class="sub" style="margin:0">
+        Designed for buyers who read metadata before chasing noise and holders get structured access to curated partner allowlists, snapshot based recognition for rare and secret tag editions and direct input on trait standards and future drops.
+      </p>
+      <div class="meta-strip">Supply: 1,111 | Chain: BNB Chain</div>
     </section>
 
     <section id="phases" class="panel">
@@ -147,9 +122,11 @@
         <div class="phase-box"><b>FCFS / OA</b><div class="phase-meta">17:30 UTC • 1 per wallet</div></div>
         <div class="phase-box"><b>Public Mint</b><div class="phase-meta">18:30 UTC • Remaining supply</div></div>
       </div>
+      <div class="row" style="margin-top:16px">
+        <a class="btn gold" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">Verify &amp; Mint on OpenSea</a>
+      </div>
     </section>
-
-    <section class="panel">
+        <section class="panel">
       <h2 style="margin:0 0 8px">Genesis Preview</h2>
       <div id="artGrid" class="grid"></div>
     </section>
@@ -157,7 +134,7 @@
     <section id="collabs" class="panel">
       <h2 style="margin:0 0 8px">Collabs &amp; Giveaways</h2>
       <p class="sub" style="margin:0">
-        Collab partners and giveaway winners are synced directly to the sheet. Collabs:
+        Collab partners and giveaway winners are verified directly on OpenSea. Collabs:
         <a href="https://t.me/Hexlion_cm" target="_blank" rel="noopener">t.me/Hexlion_cm</a>.
       </p>
     </section>
@@ -172,128 +149,7 @@
     </footer>
   </div>
 
-  <div id="passModalBackdrop" class="modal-backdrop" onclick="closePassModal(event)">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Eligibility Phase Card">
-      <button class="modal-close" type="button" aria-label="Close" onclick="closePassModal()">&times;</button>
-      <div class="card-img-wrap">
-        <img id="phaseCardImg" src="./gtd-card.png" alt="HexLion Genesis Eligibility Card" />
-      </div>
-      <div id="modalMeta" class="modal-meta"></div>
-      <div class="modal-actions">
-        <button class="btn gold" type="button" style="flex:1" onclick="shareCardOnX()">Share on X</button>
-        <a class="btn" href="https://opensea.io/collection/hexlion-genesis" target="_blank" rel="noopener">OpenSea</a>
-      </div>
-    </div>
-  </div>
-    <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbz91Nz5vQVHu0pisdWGj9FkdtxTeVmKZJtO-ZtlNUZDzlOHNwqfFqTm191qPHDjCR4/exec';
-    const OPENSEA_URL = 'https://opensea.io/collection/hexlion-genesis';
-    const PHASE_CARDS = { GTD: './gtd-card.png', FCFS: './fcfs-card.png' };
-
-    let entriesCache = [];
-    let currentResult = null;
-    let isSyncing = false;
-
-    function shortWallet(w) {
-      const s = String(w || '').trim();
-      return /^0x[a-fA-F0-9]{40}$/.test(s) ? `${s.slice(0, 6)}...${s.slice(-4)}` : s;
-    }
-
-    function normalizeTier(raw) {
-      const t = String(raw || '').trim().toUpperCase();
-      if (t === 'GTD') return 'GTD';
-      if (t === 'FCFS' || t === 'OA') return 'FCFS';
-      return 'NOT_ELIGIBLE';
-    }
-
-    function updateSyncLabel(text) {
-      const el = document.getElementById('syncStatus');
-      if (el) el.textContent = text;
-    }
-
-    async function syncFromSheet() {
-      if (isSyncing) return;
-      isSyncing = true;
-      try {
-        const res = await fetch(`${API_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
-        const rows = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
-        entriesCache = rows.filter(r => r && r.wallet);
-        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        updateSyncLabel(`Sheet sync: live (${entriesCache.length} wallets • updated ${timeStr})`);
-      } catch (err) {
-        console.error('Sheet sync error:', err);
-        updateSyncLabel('Sheet sync: retrying on next check...');
-      } finally {
-        isSyncing = false;
-      }
-    }
-
-    function findWalletTier(wallet) {
-      const q = String(wallet || '').trim().toLowerCase();
-      const hit = entriesCache.find(r => String(r.wallet || '').trim().toLowerCase() === q);
-      return hit ? normalizeTier(hit.tier) : 'NOT_ELIGIBLE';
-    }
-
-    async function checkEligibility() {
-      const wallet = document.getElementById('checkQuery').value.trim();
-      const box = document.getElementById('checkResult');
-      if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
-        box.innerHTML = '<div class="toast err">Please enter a valid 0x EVM wallet address.</div>';
-        return;
-      }
-
-      const btn = document.getElementById('checkBtn');
-      if (btn) btn.disabled = true;
-      box.innerHTML = '<div class="toast info">Syncing latest sheet &amp; checking eligibility...</div>';
-
-      await syncFromSheet();
-      const tier = findWalletTier(wallet);
-      currentResult = { wallet, tier };
-
-      if (tier === 'GTD' || tier === 'FCFS') {
-        const timing = tier === 'GTD' ? '16:00 UTC (Pride List)' : '17:30 UTC (FCFS / OA)';
-        box.innerHTML = `<div class="toast ok">Eligible for <b>${tier} PHASE</b> — ${timing}.</div>`;
-        openPhaseCard(wallet, tier, timing);
-      } else {
-        box.innerHTML =
-          `<div class="toast info"><b>Not Eligible</b> — ${shortWallet(wallet)} is not on the GTD or FCFS list. ` +
-          `Public mint opens at 18:30 UTC on <a href="${OPENSEA_URL}" target="_blank" rel="noopener">OpenSea</a>.</div>`;
-      }
-      if (btn) btn.disabled = false;
-    }
-
-    function openPhaseCard(wallet, tier, timing) {
-      const img = document.getElementById('phaseCardImg');
-      if (img) img.src = `${PHASE_CARDS[tier] || PHASE_CARDS.GTD}?t=${Date.now()}`;
-      const meta = document.getElementById('modalMeta');
-      if (meta) meta.innerHTML = `Wallet: <b>${shortWallet(wallet)}</b> • ${tier} PHASE • ${timing}`;
-      document.getElementById('passModalBackdrop').classList.add('open');
-    }
-
-    function closePassModal(e) {
-      if (!e || e.target.id === 'passModalBackdrop') {
-        document.getElementById('passModalBackdrop').classList.remove('open');
-      }
-    }
-
-    function shareCardOnX() {
-      if (!currentResult) return;
-      const { wallet, tier } = currentResult;
-      const timing = tier === 'GTD' ? '16:00 UTC (GTD)' : '17:30 UTC (FCFS/OA)';
-      const text = encodeURIComponent(
-        `Eligible for HexLion Genesis ${tier} PHASE (${timing}) on Dec 26 — Wallet: ${shortWallet(wallet)}\n` +
-        `BNB Chain × OpenSea: ${OPENSEA_URL}`
-      );
-      window.open(`https://x.com/intent/tweet?text=${text}`, '_blank', 'noopener');
-    }
-
-    syncFromSheet();
-    setInterval(syncFromSheet, 30000);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) syncFromSheet();
-    });
-
+  <script>
     (function renderArtGrid() {
       const grid = document.getElementById('artGrid');
       if (!grid) return;
